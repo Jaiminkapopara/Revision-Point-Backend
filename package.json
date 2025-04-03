@@ -1,0 +1,37 @@
+{
+  "name": "revision_point",
+  "version": "1.0.0",
+  "description": "This is the backend for exam prep system for primary students",
+  "main": "server.js",
+  "author": "jaimin",
+  "license": "ISC",
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development nodemon server.js",
+    "start": "cross-env NODE_ENV=production node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.775.0",
+    "@aws-sdk/s3-request-presigner": "^3.775.0",
+    "bcrypt": "^5.1.1",
+    "colorette": "^2.0.20",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "date-fns": "^4.1.0",
+    "dotenv-flow": "^4.1.0",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0",
+    "nodemon": "^3.1.9",
+    "rate-limiter-flexible": "^5.0.5",
+    "source-map-support": "^0.5.21",
+    "uuid": "^11.0.5",
+    "winston": "^3.17.0"
+  }
+}
