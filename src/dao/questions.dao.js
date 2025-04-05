@@ -139,7 +139,7 @@ const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
             }))
         }
 
-        questionObject.isBookmarked = questionBookmarks.find(bookmark => bookmark.question_id === question.question_id)
+        questionObject.isBookmarked = questionBookmarks.find(bookmark => bookmark.question_id === question.question_id)?.bookmark_id ? true : false
 
         finalResult.push(questionObject)
     }

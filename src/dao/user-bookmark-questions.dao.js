@@ -35,14 +35,14 @@ const createUserBookmarkQuestion = async (bookmarkData, userId) => {
     return result;
 }
 
-const deleteBookmarkQuestion = async (bookmarkId, userId) => {
-    if(!bookmarkId) throw new Error("bookmarkId is required to delete bookmark question.");
+const deleteBookmarkQuestion = async (questionId, userId) => {
+    if(!questionId) throw new Error("questionId is required to delete bookmark question.");
     if(!userId) throw new Error("userId is required to delete bookmark question.");
 
-    const sql = `DELETE FROM user_bookmark_question WHERE bookmark_id =? AND user_id =?`;
-    const result = await query(sql, [bookmarkId, userId]);
+    const sql = `DELETE FROM user_bookmark_question WHERE question_id =? AND user_id =?`;
+    const result = await query(sql, [questionId, userId]);
 
-    if (!result.affectedRows) throw new Error(`bookmark with ${bookmarkId} not found in deleteBookmarkQuestion.`);
+    if (!result.affectedRows) throw new Error(`bookmark with ${questionId} not found in deleteBookmarkQuestion.`);
     
     return result;
 }
