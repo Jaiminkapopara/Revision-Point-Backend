@@ -14,7 +14,7 @@ app.use(helmet()); // Security headers
 app.use(compression()); // Gzip compression
 app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'HEAD'],
-    origin: ['http://localhost:3000'],
+    origin: ['http://localhost:3000', 'https://revision-point.vercel.app'],
     credentials: true
 })); // Enable CORS
 app.use(express.json()); // JSON parser

@@ -178,3 +178,21 @@
     "timestamp": "2025-04-05T16:34:24.205Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-06T05:36:13.601Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-06T05:36:21.242Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user dude (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-04-06T07:01:22.065Z",
+    "meta": {}
+}
