@@ -9,6 +9,9 @@ import logger from './src/utils/logger.util.js';
 
 const app = express();
 
+// 🔥 Trust proxy (important for hosting like Render, Vercel etc)
+app.set('trust proxy', true);
+
 // Middleware
 app.use(helmet()); // Security headers
 app.use(compression()); // Gzip compression
