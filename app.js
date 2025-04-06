@@ -12,6 +12,19 @@ const app = express();
 // 🔥 Trust proxy (important for hosting like Render, Vercel etc)
 app.set('trust proxy', true);
 
+// CORS preflight handler
+app.options('*', cors({
+    origin: ['http://localhost:3000', 'https://revision-point.vercel.app'],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'HEAD']
+}));
+
+// Force Allow Credentials
+app.use((req, res, next) => {
+    res.header('Access-Control-Allow-Credentials', 'true');
+    next();
+});
+
 // Middleware
 app.use(helmet()); // Security headers
 app.use(compression()); // Gzip compression
