@@ -50,6 +50,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev')); // HTTP request logging
 
 // Routes
+app.use('/', (req, res) => res.status(200).json({ message: 'Revision Point API' }));
 app.use('/api', rootRoutes);
 
 // Global Error Handler
