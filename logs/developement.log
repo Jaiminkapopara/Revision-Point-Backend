@@ -196,3 +196,15 @@
     "timestamp": "2025-04-06T07:01:22.065Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-06T07:59:01.961Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-06T07:59:02.377Z",
+    "meta": {}
+}
