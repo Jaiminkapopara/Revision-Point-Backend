@@ -1,0 +1,16 @@
+import express from "express";
+import { authenticationHandler, authorizationHandler } from "../middlewares/auth.middleware.js";
+import { asyncHandler } from "../utils/asyncHandler.util.js";
+import { Roles } from "../enum/roles.enum.js";
+import { paperGroupsControllers } from "../controllers/paper-groups.controllers.js";
+
+const router = express.Router();
+
+router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperGroupsControllers.getAllPaperGroups))
+router.get('/active', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperGroupsControllers.getActivePaperGroups))
+router.get('/:paperGroupId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperGroupsControllers.getPaperGroupById))
+router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperGroupsControllers.createPaperGroup))
+router.put("/:paperGroupId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperGroupsControllers.updatePaperGroup))
+router.delete("/:paperGroupId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperGroupsControllers.deletePaperGroup))
+
+export default router;

@@ -9,10 +9,10 @@ import logger from './src/utils/logger.util.js';
 
 const app = express();
 
-// 🔥 Trust proxy (important)
+// Trust proxy (important for Render)
 app.set('trust proxy', true);
 
-// CORS Setup 🔥🔥
+// CORS Setup
 const allowedOrigins = ['http://localhost:3000', 'https://revision-point.vercel.app'];
 
 app.use(cors({
@@ -23,8 +23,9 @@ app.use(cors({
             callback(new Error('Not allowed by CORS'));
         }
     },
-    credentials: true,
+    credentials: true, // Allow cookies to be sent
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'HEAD'],
+    // allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization'],
 }));
 
 // Set additional CORS headers manually (optional but safe)
@@ -48,10 +49,11 @@ app.use(express.json()); // JSON parser
 app.use(cookieParser()); // Cookie parser
 app.use(express.urlencoded({ extended: true })); 
 app.use(morgan('dev')); // HTTP request logging
+// app.options('*', cors());
 
 // Routes
-app.use('/', (req, res) => res.status(200).json({ message: 'Revision Point API' }));
 app.use('/api', rootRoutes);
+app.get('/', (req, res) => res.status(200).json({ message: 'Revision Point API' }));
 
 // Global Error Handler
 app.use((err, req, res, next) => {

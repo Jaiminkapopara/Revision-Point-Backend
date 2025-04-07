@@ -23,9 +23,11 @@ import { v4 as uuidv4 } from 'uuid';
 //     paper_image_path VARCHAR(255) NULL,
 //     is_premium TINYINT(1) DEFAULT 1,  
 //     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+//     paper_group_id VARCHAR(255) NOT NULL,
 
 //     CONSTRAINT fk_paper_board FOREIGN KEY (board_id) REFERENCES education_boards(education_board_id),
 //     CONSTRAINT fk_paper_subject FOREIGN KEY (subject_id) REFERENCES subjects(subject_id),
+//     CONSTRAINT fk_paper_group FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
 //     CONSTRAINT fk_paper_created_by FOREIGN KEY (created_by) REFERENCES users(user_id),
 //     CONSTRAINT fk_paper_updated_by FOREIGN KEY (updated_by) REFERENCES users(user_id)
 // );
@@ -35,7 +37,8 @@ const getAllAcademicPapers = async () => {
     const sql = `SELECT 
                     ap.*,
                     eb.board_name,
-                    s.subject_name 
+                    s.subject_name,
+                    pg.paper_group_title
                  FROM academic_papers ap
                  LEFT JOIN 
                     education_boards eb 
@@ -43,6 +46,9 @@ const getAllAcademicPapers = async () => {
                  LEFT JOIN 
                     subjects s 
                     ON ap.subject_id = s.subject_id
+                 LEFT JOIN 
+                    paper_groups pg
+                    ON pg.paper_group_id = ap.paper_group_id
                  `;
     const result = await query(sql);
     return result;
@@ -52,7 +58,8 @@ const getActiveAcademicPapers = async () => {
     const sql = `SELECT 
                     ap.*,
                     eb.board_name,
-                    s.subject_name 
+                    s.subject_name,
+                    pg.paper_group_title
                  FROM academic_papers ap
                  LEFT JOIN 
                     education_boards eb 
@@ -60,6 +67,9 @@ const getActiveAcademicPapers = async () => {
                  LEFT JOIN 
                     subjects s 
                     ON ap.subject_id = s.subject_id
+                 LEFT JOIN 
+                    paper_groups pg
+                    ON pg.paper_group_id = ap.paper_group_id
                  WHERE ap.status = 'active'`;
     const result = await query(sql);
     return result;
@@ -71,7 +81,8 @@ const getAcademicPaperById = async (paperId) => {
     const sql = `SELECT 
                     ap.*,
                     eb.board_name,
-                    s.subject_name 
+                    s.subject_name,
+                    pg.paper_group_title
                  FROM academic_papers ap
                  LEFT JOIN 
                     education_boards eb 
@@ -79,6 +90,9 @@ const getAcademicPaperById = async (paperId) => {
                  LEFT JOIN 
                     subjects s 
                     ON ap.subject_id = s.subject_id
+                 LEFT JOIN 
+                    paper_groups pg
+                    ON pg.paper_group_id = ap.paper_group_id
                  WHERE ap.paper_id =?`;
     const result = await query(sql, [paperId]);
 
@@ -100,9 +114,10 @@ const createAcademicPaper = async (academicPaperData, userId) => {
     if (!academicPaperData.paper_type) throw new Error("paperType is required to create a new paper.");
     if (!academicPaperData.status) throw new Error("status is required to create a new paper.");
     if(!academicPaperData.is_premium) throw new Error("is_premium is required to create a new paper.")
+    if(!academicPaperData.paper_group_id) throw new Error("paper group is required to create a new paper.")
 
-    const sql = `INSERT INTO academic_papers (paper_id, created_by, paper_title, paper_description, board_id, subject_id, paper_year, difficulty_level, paper_type, duration, total_marks, paper_image_path, is_premium, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-    const result = await query(sql, [academicPaperData.paper_id, userId, academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id, academicPaperData.subject_id, academicPaperData.paper_year, academicPaperData.difficulty_level, academicPaperData.paper_type, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status]);
+    const sql = `INSERT INTO academic_papers (paper_id, created_by, paper_title, paper_description, board_id, subject_id, paper_year, difficulty_level, paper_type, duration, total_marks, paper_image_path, is_premium, status, paper_group_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+    const result = await query(sql, [academicPaperData.paper_id, userId, academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id, academicPaperData.subject_id, academicPaperData.paper_year, academicPaperData.difficulty_level, academicPaperData.paper_type, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, academicPaperData.paper_group_id]);
     return result;
 }
 
@@ -120,11 +135,10 @@ const updateAcademicPaper = async (paperId, academicPaperData, userId) => {
     if (!academicPaperData.paper_type) throw new Error("paperType is required to update academicPaper.");
     if (!academicPaperData.status) throw new Error("status is required to update academicPaper.");
     if(!academicPaperData.is_premium) throw new Error("is_premium is required to update academicPaper.")
+    if(!academicPaperData.paper_group_id) throw new Error("paper group is required to update paper.")
 
-        console.log("academicPaperData.paper_image_path", academicPaperData.paper_image_path)
-        
-    const sql = `UPDATE academic_papers SET paper_title =?, paper_description =?, board_id =?, subject_id =?, paper_year =?, difficulty_level =?, paper_type =?, duration =?, total_marks =?, paper_image_path =?, is_premium =?, status =?, updated_by =? WHERE paper_id =?`;
-    const result = await query(sql, [academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id, academicPaperData.subject_id, academicPaperData.paper_year, academicPaperData.difficulty_level, academicPaperData.paper_type, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, userId, paperId]);
+    const sql = `UPDATE academic_papers SET paper_title =?, paper_description =?, board_id =?, subject_id =?, paper_year =?, difficulty_level =?, paper_type =?, duration =?, total_marks =?, paper_image_path =?, is_premium =?, status =?, updated_by =?, paper_group_id =? WHERE paper_id =?`;
+    const result = await query(sql, [academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id, academicPaperData.subject_id, academicPaperData.paper_year, academicPaperData.difficulty_level, academicPaperData.paper_type, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, userId, academicPaperData.paper_group_id, paperId]);
         
     if (!result.affectedRows) throw new Error(`paper with ${paperId} not found in updateAcademicPaper.`);
 
