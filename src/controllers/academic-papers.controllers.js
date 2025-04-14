@@ -12,6 +12,11 @@ const getActiveAcademicPapers = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "active academic papers fetched successfully.", result)
 }
 
+const getActiveAcademicPapersByGroupId = async (req, res) => {
+    const result = await academicPapersServices.getActiveAcademicPapersByGroupId(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "active academic papers fetched successfully by paper group id.", result)
+}
+
 const getAcademicPaperById = async (req, res) => {
     const result = await academicPapersServices.getAcademicPaperById(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "academic paper fetched successfully by paper id.", result)
@@ -35,6 +40,7 @@ const deleteAcademicPaper = async (req, res) => {
 export const academicPapersControllers = {
     getAllAcademicPapers,
     getActiveAcademicPapers,
+    getActiveAcademicPapersByGroupId,
     getAcademicPaperById,
     createAcademicPaper,
     updateAcademicPaper,

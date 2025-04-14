@@ -3,14 +3,17 @@ import { authenticationHandler, authorizationHandler } from "../middlewares/auth
 import { asyncHandler } from "../utils/asyncHandler.util.js";
 import { Roles } from "../enum/roles.enum.js";
 import { paperGroupsControllers } from "../controllers/paper-groups.controllers.js";
+import multer from "multer";
+
+const upload = multer();
 
 const router = express.Router();
 
 router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperGroupsControllers.getAllPaperGroups))
-router.get('/active', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperGroupsControllers.getActivePaperGroups))
+router.get('/active', asyncHandler(paperGroupsControllers.getActivePaperGroups))
 router.get('/:paperGroupId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperGroupsControllers.getPaperGroupById))
-router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperGroupsControllers.createPaperGroup))
-router.put("/:paperGroupId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperGroupsControllers.updatePaperGroup))
+router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN)), upload.single('paper_group_image_path[]')], asyncHandler(paperGroupsControllers.createPaperGroup))
+router.put("/:paperGroupId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN)), upload.single('paper_group_image_path[]')], asyncHandler(paperGroupsControllers.updatePaperGroup))
 router.delete("/:paperGroupId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperGroupsControllers.deletePaperGroup))
 
 export default router;

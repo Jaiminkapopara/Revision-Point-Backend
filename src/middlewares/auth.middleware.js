@@ -13,7 +13,9 @@ export const authenticationHandler = (req, res, next) => {
         let finalToken;
 
         if (token || user) {
-            if (!token || !user) {
+            if (!token && !user) {
+                res.clearCookie('token');
+                res.clearCookie('user');
                 return res.status(401).json({ success: false, message: "No token provided." });
             }
             finalToken = token;
@@ -34,7 +36,13 @@ export const authenticationHandler = (req, res, next) => {
         req.user = decoded; // Attach decoded user to request
         next();
     } catch (error) {
-        return res.status(403).json({ success: false, message: "Failed to authenticate token." });
+        res.clearCookie('token');
+        res.clearCookie('user');
+
+        if (error.name === "TokenExpiredError") {
+            return res.status(401).json({ success: false, message: "Token expired." });
+        }
+        return res.status(401).json({ success: false, message: "Failed to authenticate token." });
     }
 };
 
@@ -55,7 +63,7 @@ export const authorizationHandler = (...allowedRoles) => {
             return res.status(400).json({ success: false, message: "user not found." })
         }
 
-        if (!allowedRoles.includes(req.user.user_type) && !allowedRoles.includes(!userData[0].user_type)) {
+        if (!allowedRoles.includes(req.user.user_type) && !allowedRoles.includes(userData[0].user_type)) {
             return res.status(403).json({ success: false, message: "Access denied. Insufficient permissions." });
         }
         next();

@@ -1,7 +1,7 @@
 import envKeys from "../config/env.config.js";
 import { academicPapersDao } from "../dao/academic-papers.dao.js";
 import { v4 as uuidv4 } from 'uuid';
-import { uploadObject } from "./aws/s3.service.js";
+import { generateSignedUrl, uploadObject } from "./aws/s3.service.js";
 
 const getAllAcademicPapers = async (req) => {
     const academicPapers = await academicPapersDao.getAllAcademicPapers()
@@ -10,6 +10,18 @@ const getAllAcademicPapers = async (req) => {
 
 const getActiveAcademicPapers = async (req) => {
     const activeAcademicPapers = await academicPapersDao.getActiveAcademicPapers()
+    return activeAcademicPapers;
+}
+
+const getActiveAcademicPapersByGroupId = async (req) => {
+    const { paperGroupId } = req.params;
+
+    const activeAcademicPapers = await academicPapersDao.getActiveAcademicPapersByGroupId(paperGroupId)
+
+    if (activeAcademicPapers?.[0]?.paper_image_path) {
+        activeAcademicPapers[0].paper_image_path = await generateSignedUrl(envKeys.S3_BUCKET_NAME, activeAcademicPapers[0].paper_image_path)
+    }
+
     return activeAcademicPapers;
 }
 
@@ -83,6 +95,7 @@ const deleteAcademicPaper = async (req) => {
 export const academicPapersServices = {
     getAllAcademicPapers,
     getActiveAcademicPapers,
+    getActiveAcademicPapersByGroupId,
     getAcademicPaperById,
     createAcademicPaper,
     updateAcademicPaper,

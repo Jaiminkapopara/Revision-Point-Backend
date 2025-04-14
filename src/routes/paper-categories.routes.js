@@ -7,7 +7,7 @@ import { paperCategoriesControllers } from "../controllers/paper-categories.cont
 const router = express.Router();
 
 router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperCategoriesControllers.getAllPaperCategories))
-router.get('/active', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperCategoriesControllers.getActivePaperCategories))
+router.get('/active', asyncHandler(paperCategoriesControllers.getActivePaperCategories))
 router.get('/:paperCategoryId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperCategoriesControllers.getPaperCategoryById))
 router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperCategoriesControllers.createPaperCategory))
 router.put("/:paperCategoryId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperCategoriesControllers.updatePaperCategory))

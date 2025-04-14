@@ -12,6 +12,7 @@ import { v4 as uuidv4 } from "uuid";
 //     paper_category_id VARCHAR(255) NOT NULL,
 //     paper_group_title VARCHAR(50) NOT NULL,
 //     paper_group_description TEXT NULL,
+//     paper_group_image_path VARCHAR(255) NULL,
 //     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
 
 //     CONSTRAINT fk_paper_category_group FOREIGN KEY (paper_category_id) REFERENCES paper_categories(paper_category_id),
@@ -73,7 +74,7 @@ const createPaperGroup = async (groupData, useId) => {
       "created by user id is required to create a new paper group."
     );
 
-  const sql = `INSERT INTO paper_groups (paper_group_id, paper_group_title, paper_group_description, paper_category_id, status, created_by) VALUES (?,?,?,?,?,?)`;
+  const sql = `INSERT INTO paper_groups (paper_group_id, paper_group_title, paper_group_description, paper_category_id, status, created_by, paper_group_image_path) VALUES (?,?,?,?,?,?,?)`;
   const result = await query(sql, [
     uuidv4(),
     groupData.paper_group_title,
@@ -81,6 +82,7 @@ const createPaperGroup = async (groupData, useId) => {
     groupData.paper_category_id,
     groupData.status,
     useId,
+    groupData.paper_group_image_path,
   ]);
   return result;
 };
@@ -94,13 +96,14 @@ const updatePaperGroup = async (paperGroupId, groupData, useId) => {
     throw new Error("paper group title is required to update a paper group.");
   if (!useId) throw new Error("userId is required to update a board.");
 
-  const sql = `UPDATE paper_groups SET paper_group_title =?, paper_group_description =?, paper_category_id =?, updated_by =?, status =? WHERE paper_group_id =?`;
+  const sql = `UPDATE paper_groups SET paper_group_title =?, paper_group_description =?, paper_category_id =?, updated_by =?, status =?, paper_group_image_path =? WHERE paper_group_id =?`;
   const result = await query(sql, [
     groupData.paper_group_title,
     groupData.paper_group_description,
     groupData.paper_category_id,
     useId,
     groupData.status,
+    groupData.paper_group_image_path,
     paperGroupId,
   ]);
 
