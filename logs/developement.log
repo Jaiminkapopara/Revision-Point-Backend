@@ -2430,3 +2430,15 @@
     "timestamp": "2025-04-17T17:13:59.604Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-17T17:16:03.904Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-17T17:16:04.002Z",
+    "meta": {}
+}
