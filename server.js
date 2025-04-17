@@ -8,36 +8,38 @@ const server = app.listen(envKeys.PORT, () => {
     logger.info(`Server running on http://localhost:${envKeys.PORT}`);
 });
 
-//  🛑 Graceful Shutdown Handler (SIGTERM, SIGINT)
-const gracefulShutdown = (signal) => {
-    logger.warn(`Received ${signal}. Shutting down server...`);
+// //  🛑 Graceful Shutdown Handler (SIGTERM, SIGINT)
+// const gracefulShutdown = (signal) => {
+//     logger.warn(`Received ${signal}. Shutting down server...`);
 
-    server.close((closeError) => {
-        if (closeError) {
-            logger.error('Error occurred during server shutdown', { meta: closeError })
-        }
+//     server.close((closeError) => {
+//         if (closeError) {
+//             logger.error('Error occurred during server shutdown', { meta: closeError })
+//         }
 
-        logger.info('Server closed.');
-        process.exit(0);
-    });
+//         logger.info('Server closed.');
+//         process.exit(0);
+//     });
 
-    // Force exit if connections don't close in time
-    setTimeout(() => {
-        logger.error('Forcefully shutting down...');
-        process.exit(1);
-    }, 5000);
-};
+//     // Force exit if connections don't close in time
+//     setTimeout(() => {
+//         logger.error('Forcefully shutting down...');
+//         process.exit(1);
+//     }, 5000);
+// };
 
-// Listen for termination signals (Docker, PM2, Kubernetes)
-process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
-process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+// // Listen for termination signals (Docker, PM2, Kubernetes)
+// process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+// process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 
 // Handle Uncaught Errors
 process.on('uncaughtException', (err) => {
     logger.error(`Uncaught Exception: ${err.message}`);
+    console.error(err);
     process.exit(1);
 });
 
 process.on('unhandledRejection', (reason) => {
     logger.error(`Unhandled Rejection: ${reason}`);
+    console.error(reason);
 });
