@@ -4,7 +4,7 @@ import compression from 'compression';
 import cors from 'cors';
 import morgan from 'morgan';
 import cookieParser from "cookie-parser";
-import rootRoutes from './src/routes/index.js'
+// import rootRoutes from './src/routes/index.js'
 import logger from './src/utils/logger.util.js';
 
 const app = express();
@@ -52,7 +52,7 @@ app.use(morgan('dev')); // HTTP request logging
 // app.options('*', cors());
 
 // Routes
-app.use('/api', rootRoutes);
+// app.use('/api', rootRoutes);
 app.get('/', (req, res) => res.status(200).json({ message: 'Revision Point API' }));
 
 // Global Error Handler

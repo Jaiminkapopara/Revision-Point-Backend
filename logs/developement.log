@@ -2736,3 +2736,15 @@
     "timestamp": "2025-04-18T16:50:32.513Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-18T16:53:20.407Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T16:53:21.689Z",
+    "meta": {}
+}
