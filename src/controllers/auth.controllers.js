@@ -26,8 +26,8 @@ const userSignIn = async (req, res) => {
         // sameSite: "strict", // CSRF protection
         sameSite: "none", 
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-        domain: '.revision-point.vercel.app', // send cookie to specific domain
-        path: "/", // Available across entire app
+        // domain: '.revision-point.vercel.app', // send cookie to specific domain
+        // path: "/", // Available across entire app
     });
 
     res.cookie('user', JSON.stringify(user), {
@@ -36,8 +36,8 @@ const userSignIn = async (req, res) => {
         // sameSite: "strict", // CSRF protection
         sameSite: "none", 
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-        domain: '.revision-point.vercel.app', // send cookie to specific domain
-        path: "/", // Available across entire app
+        // domain: '.revision-point.vercel.app', // send cookie to specific domain
+        // path: "/", // Available across entire app
     });
 
     httpResponse(req, res, HTTPStatusCode.Ok, "Sign in successful.") 
