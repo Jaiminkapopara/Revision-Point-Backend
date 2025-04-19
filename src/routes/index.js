@@ -1,9 +1,9 @@
 import express from 'express';
-// import authRoutes from './auth.routes.js';
-// import educationBoardsRoutes from './education-boards.routes.js'
-// import subjectsRoutes from './subjects.routes.js'
-// import academicPaperRoutes from './academic-papers.routes.js'
-// import questionsRoutes from './questions.routes.js'
+import authRoutes from './auth.routes.js';
+import educationBoardsRoutes from './education-boards.routes.js'
+import subjectsRoutes from './subjects.routes.js'
+import academicPaperRoutes from './academic-papers.routes.js'
+import questionsRoutes from './questions.routes.js'
 import questionSolutionsRoutes from './question-solutions.routes.js'
 import questionHintsRoutes from './question-hints.routes.js'
 import questionEquationsRoutes from './question-equations.routes.js'
@@ -18,12 +18,12 @@ import paperGroupsRoutes from './paper-groups.routes.js'
 
 const router = express.Router();
 
-// router.use('/auth', authRoutes)
+router.use('/auth', authRoutes)
 router.use('/users', userRoutes)
-// router.use('/education-boards', educationBoardsRoutes)
-// router.use('/subjects', subjectsRoutes)
-// router.use('/academic-papers', academicPaperRoutes)
-// router.use('/questions', questionsRoutes)
+router.use('/education-boards', educationBoardsRoutes)
+router.use('/subjects', subjectsRoutes)
+router.use('/academic-papers', academicPaperRoutes)
+router.use('/questions', questionsRoutes)
 // question options
 // fill_in_blank_answer
 router.use('/question-solutions', questionSolutionsRoutes)

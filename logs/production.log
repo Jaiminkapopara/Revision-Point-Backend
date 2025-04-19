@@ -1,0 +1,426 @@
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:15:09.968Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-04-18T17:15:10.113Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:15:44.230Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:16:47.077Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:17:19.226Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:18:12.339Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:18:33.295Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:18:39.368Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-04-18T17:18:39.391Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:18:51.383Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:19:25.948Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:19:41.658Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:19:49.934Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:21:00.521Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:22:42.026Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:23:16.037Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:24:04.515Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:24:48.013Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:24:52.488Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:25:40.591Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:44:31.925Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-18T17:44:41.496Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:44:54.231Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-18T17:45:04.063Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:45:10.537Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-18T17:45:20.477Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:45:30.580Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-18T17:45:40.589Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:45:46.919Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-18T17:45:54.796Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-18T17:46:10.454Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-18T17:46:20.029Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:06:02.607Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:06:08.609Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:09:40.831Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:09:47.503Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:11:54.664Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:12:01.646Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:15:05.184Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:15:15.506Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:17:57.149Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:18:06.476Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:18:26.669Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:25.345Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:25.347Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:25.489Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:25.492Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:52.247Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:52.247Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:52.255Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:20:52.257Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:27:22.492Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:27:28.651Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:35:37.513Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-19T15:35:38.953Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.paper_groups' doesn't exist",
+    "timestamp": "2025-04-19T15:36:10.550Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.paper_groups' doesn't exist",
+    "timestamp": "2025-04-19T15:36:10.551Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.paper_categories' doesn't exist",
+    "timestamp": "2025-04-19T15:36:11.417Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.paper_categories' doesn't exist",
+    "timestamp": "2025-04-19T15:36:11.418Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:36:53.488Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:37:02.995Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:38:01.138Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:38:10.557Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:38:22.395Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-04-19T15:38:31.800Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-19T15:38:58.318Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-19T15:38:59.236Z",
+    "meta": {}
+}

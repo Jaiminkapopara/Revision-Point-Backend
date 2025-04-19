@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "dev": "cross-env NODE_ENV=development nodemon server.js",
-    "start": "cross-env NODE_ENV=production node server.js"
+    "start": "cross-env NODE_ENV=production nodemon server.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.775.0",
