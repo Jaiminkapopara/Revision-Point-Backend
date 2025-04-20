@@ -15,6 +15,9 @@ import standardsRoutes from './standards.routes.js'
 import schoolsRoutes from './schools.routes.js'
 import paperCategoriesRoutes from './paper-categories.routes.js'
 import paperGroupsRoutes from './paper-groups.routes.js'
+import revisionCoinsRoutes from './revision-coins.routes.js'
+import revisionCoinTransactionsRoutes from './revision-coin-transactions.routes.js'
+import purchaseHistoryRoutes from './purchase-history.routes.js'
 
 const router = express.Router();
 
@@ -37,5 +40,8 @@ router.use('/standards', standardsRoutes)
 router.use('/schools', schoolsRoutes)
 router.use('/paper-categories', paperCategoriesRoutes)
 router.use('/paper-groups', paperGroupsRoutes)
+router.use('/coins', revisionCoinsRoutes)
+router.use('/revision-coin-transactions', revisionCoinTransactionsRoutes)
+router.use('/purchase-history', purchaseHistoryRoutes)
 
 export default router;

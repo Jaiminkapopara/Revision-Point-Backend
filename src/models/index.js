@@ -288,3 +288,51 @@
 //     CONSTRAINT fk_bookmark_question FOREIGN KEY (question_id) REFERENCES questions(question_id) ON DELETE CASCADE
 // );
 
+
+
+// CREATE TABLE revision_coins (
+//     coin_id VARCHAR(255) PRIMARY KEY,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+//     user_id VARCHAR(255) NULL,
+//     coins INT NOT NULL DEFAULT 0, 
+
+//     CONSTRAINT fk_coin_user FOREIGN KEY (user_id) REFERENCES users(user_id)
+// );
+
+
+
+// CREATE TABLE revision_coin_transactions (
+//     transaction_id VARCHAR(255) PRIMARY KEY,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+//     user_id VARCHAR(255) NULL,
+//     coins INT NOT NULL DEFAULT 0,
+//     transaction_type enum('earn', 'spend') NOT NULL,
+//     source enum('game','purchase','redeem','bonus') NOT NULL,
+//     paper_group_id VARCHAR(255) NULL,
+
+//     CONSTRAINT fk_coin_transaction_paper_group FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
+//     CONSTRAINT fk_coin_transaction_user FOREIGN KEY (user_id) REFERENCES users(user_id)
+// );
+
+
+
+// CREATE TABLE paper_purchase_history (
+//     paper_purchase_id VARCHAR(255) PRIMARY KEY,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+//     user_id VARCHAR(255) NULL,
+//     purchase_method enum('money', 'coin') NULL,
+//     amount VARCHAR(255) NULL,
+//     coins_spent INT NULL,
+//     paper_group_id VARCHAR(255) NULL,
+
+//     CONSTRAINT fk_paper_purchase_paper_group FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
+//     CONSTRAINT fk_paper_purchase_coin_user FOREIGN KEY (user_id) REFERENCES users(user_id),
+//     CHECK (
+//         (purchase_method='money' AND amount IS NOT NULL AND coins_spent IS NULL)
+//         OR
+//         (purchase_method='coin'  AND coins_spent   IS NOT NULL AND amount IS NULL)
+//     )
+// );
