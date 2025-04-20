@@ -23,22 +23,35 @@ const userSignIn = async (req, res) => {
     res.cookie('token', token, {
         httpOnly: true,
         secure: true,
-        // sameSite: "strict", // CSRF protection
-        sameSite: "none", 
+        sameSite: 'None',
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-        // domain: '.revision-point.vercel.app', // send cookie to specific domain
-        // path: "/", // Available across entire app
-    });
+      });
 
     res.cookie('user', JSON.stringify(user), {
-        // httpOnly: true, (not httpOnly so frontend can read)
         secure: true,
-        // sameSite: "strict", // CSRF protection
-        sameSite: "none", 
+        sameSite: "None", 
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-        // domain: '.revision-point.vercel.app', // send cookie to specific domain
-        // path: "/", // Available across entire app
     });
+
+    // res.cookie('token', token, {
+    //     httpOnly: true,
+    //     secure: true,
+    //     // sameSite: "strict", // CSRF protection
+    //     sameSite: "none", 
+    //     maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
+    //     // domain: '.revision-point.vercel.app', // send cookie to specific domain
+    //     // path: "/", // Available across entire app
+    // });
+
+    // res.cookie('user', JSON.stringify(user), {
+    //     // httpOnly: true, (not httpOnly so frontend can read)
+    //     secure: true,
+    //     // sameSite: "strict", // CSRF protection
+    //     sameSite: "none", 
+    //     maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
+    //     // domain: '.revision-point.vercel.app', // send cookie to specific domain
+    //     // path: "/", // Available across entire app
+    // });
 
     httpResponse(req, res, HTTPStatusCode.Ok, "Sign in successful.") 
 }
