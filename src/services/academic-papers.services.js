@@ -2,6 +2,7 @@ import envKeys from "../config/env.config.js";
 import { academicPapersDao } from "../dao/academic-papers.dao.js";
 import { v4 as uuidv4 } from 'uuid';
 import { generateSignedUrl, uploadObject } from "./aws/s3.service.js";
+import { userBookmarkPapersDao } from "../dao/user-bookmark-papers.dao.js";
 
 const getAllAcademicPapers = async (req) => {
     const academicPapers = await academicPapersDao.getAllAcademicPapers()
@@ -18,8 +19,22 @@ const getActiveAcademicPapersByGroupId = async (req) => {
 
     const activeAcademicPapers = await academicPapersDao.getActiveAcademicPapersByGroupId(paperGroupId)
 
-    if (activeAcademicPapers?.[0]?.paper_image_path) {
-        activeAcademicPapers[0].paper_image_path = await generateSignedUrl(envKeys.S3_BUCKET_NAME, activeAcademicPapers[0].paper_image_path)
+    const bookmarkedPapers = await userBookmarkPapersDao.getUserBookmarkPapers(req.user.user_id)
+
+    for(const paper of activeAcademicPapers) {
+        if (paper.paper_image_path) {
+            paper.paper_image_path = await generateSignedUrl(envKeys.S3_BUCKET_NAME, paper.paper_image_path)
+        }
+
+        const isBookmarked = bookmarkedPapers.find(bookmark => bookmark.paper_id === paper.paper_id)
+        if (isBookmarked) {
+            paper.is_bookmarked = true;
+            paper.bookmark_id = isBookmarked.bookmark_id
+        } else {
+            paper.is_bookmarked = false;
+            paper.bookmark_id = null
+        }
+
     }
 
     return activeAcademicPapers;

@@ -317,7 +317,7 @@
 // );
 
 
-
+// INFO: only store success full transaction papers 
 // CREATE TABLE paper_purchase_history (
 //     paper_purchase_id VARCHAR(255) PRIMARY KEY,
 //     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -335,4 +335,31 @@
 //         OR
 //         (purchase_method='coin'  AND coins_spent   IS NOT NULL AND amount IS NULL)
 //     )
+// );
+
+
+// CREATE TABLE user_paper_group_access (
+//     paper_group_access_id VARCHAR(255) PRIMARY KEY,
+//     user_id VARCHAR(255) NOT NULL,
+//     paper_group_id VARCHAR(255) NOT NULL,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+//     CONSTRAINT fk_upga_user FOREIGN KEY (user_id) REFERENCES users(user_id),
+//     CONSTRAINT fk_upga_pg FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
+//     UNIQUE(user_id, paper_group_id)
+// );
+
+
+// INFO store all possible payment status 
+// CREATE TABLE payment_gateway_response (
+//     payment_response_id VARCHAR(255) PRIMARY KEY,
+//     user_id VARCHAR(255),
+//     paper_group_id VARCHAR(255),
+//     gateway_name VARCHAR(255),
+//     status ENUM('pending', 'success', 'failed', 'refunded', 'cancelled') NOT NULL,
+//     response_json JSON,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+//     CONSTRAINT fk_response_pg FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
+//     CONSTRAINT fk_payment_response_user FOREIGN KEY (user_id) REFERENCES users(user_id)
 // );
