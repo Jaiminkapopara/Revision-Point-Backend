@@ -22,9 +22,15 @@ const updateCoin = async (req, res) => {
     return httpResponse(req, res, HTTPStatusCode.Ok, "Coins updated successfully", result);
 }   
 
+const updateCoinsHistory = async (req, res) => {
+    const result = await revisionCoinsServices.updateCoinsHistory(req);
+    return httpResponse(req, res, HTTPStatusCode.Ok, "Coins history updated successfully", result);
+}
+
 export const revisionCoinsControllers = {
     getAllUserCoins,
     getCoinByUserId,
     createCoin,
-    updateCoin
+    updateCoin,
+    updateCoinsHistory
 }

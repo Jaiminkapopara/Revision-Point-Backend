@@ -32,11 +32,17 @@ const deletePaperGroup = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "paper group deleted successfully", result)
 }
 
+const purchasePaperGroupByCoin = async (req, res) => {
+    const result = await paperGroupsServices.purchasePaperGroupByCoin(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "paper group purchased successfully", result)
+}
+
 export const paperGroupsControllers = {
     getAllPaperGroups,
     getActivePaperGroups,
     getPaperGroupById,
     createPaperGroup,
     updatePaperGroup,
-    deletePaperGroup
+    deletePaperGroup,
+    purchasePaperGroupByCoin
 } 

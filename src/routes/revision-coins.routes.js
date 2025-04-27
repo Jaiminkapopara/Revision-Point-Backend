@@ -7,8 +7,10 @@ import { revisionCoinsControllers } from "../controllers/revision-coins.controll
 const router = express.Router();
 
 router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(revisionCoinsControllers.getAllUserCoins))
-router.get('/:userId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(revisionCoinsControllers.getCoinByUserId))
+router.get('/user', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(revisionCoinsControllers.getCoinByUserId))
 router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(revisionCoinsControllers.createCoin))
-router.put('/:userId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(revisionCoinsControllers.updateCoin))
+router.put('/user', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(revisionCoinsControllers.updateCoin))
+
+router.put('/user/history', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(revisionCoinsControllers.updateCoinsHistory))
 
 export default router;

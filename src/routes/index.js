@@ -18,6 +18,7 @@ import paperGroupsRoutes from './paper-groups.routes.js'
 import revisionCoinsRoutes from './revision-coins.routes.js'
 import revisionCoinTransactionsRoutes from './revision-coin-transactions.routes.js'
 import purchaseHistoryRoutes from './purchase-history.routes.js'
+import paperAccessRoutes from './user-paper-group-access.routes.js'
 
 const router = express.Router();
 
@@ -43,5 +44,6 @@ router.use('/paper-groups', paperGroupsRoutes)
 router.use('/coins', revisionCoinsRoutes)
 router.use('/revision-coin-transactions', revisionCoinTransactionsRoutes)
 router.use('/purchase-history', purchaseHistoryRoutes)
+router.use('/paper-access', paperAccessRoutes)
 
 export default router;

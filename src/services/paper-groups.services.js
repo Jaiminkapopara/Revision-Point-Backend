@@ -1,6 +1,10 @@
 import envKeys from "../config/env.config.js";
 import { paperGroupDao } from "../dao/paper-groups.dao.js";
+import { purchaseHistoryDao } from "../dao/purchase-history.dao.js";
+import { revisionCoinTransactionsDao } from "../dao/revision-coin-transactions.dao.js";
 import { generateSignedUrl, uploadObject } from "./aws/s3.service.js";
+import { userPaperGroupAccessDao } from "../dao/user-paper-group-access.dao.js";
+import { convertPriceToCoins } from "../utils/priceToCoinConverter.js";
 
 const getAllPaperGroups = async (req) => {
     const paperGroups = await paperGroupDao.getAllPaperGroups();
@@ -32,7 +36,7 @@ const getPaperGroupById = async (req) => {
 const createPaperGroup = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
-    const { paper_category_id, paper_group_title, paper_group_description, status } = req.body;
+    const { paper_category_id, paper_group_title, paper_group_description, status, price } = req.body;
 
     if (!paper_category_id || !paper_group_title || !status) {
         throw new Error("paper group title, category and status are required to create a new paper group");
@@ -49,7 +53,7 @@ const createPaperGroup = async (req) => {
         paper_group_image_path = key;
     }
 
-    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path };
+    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path, price };
     const result = await paperGroupDao.createPaperGroup(groupData, userId);
     return result;
 }
@@ -58,7 +62,7 @@ const updatePaperGroup = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
     const { paperGroupId } = req.params;
-    const { paper_category_id, paper_group_title, paper_group_description, status } = req.body;
+    const { paper_category_id, paper_group_title, paper_group_description, status, price } = req.body;
 
     if (!paper_category_id || !paper_group_title || !status || !userId || !paperGroupId) {
         throw new Error("paper group title, category, status, paper group id and user id are required to update a paper group");
@@ -75,7 +79,7 @@ const updatePaperGroup = async (req) => {
         paper_group_image_path = key;
     }
 
-    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path };
+    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path, price };
     const result = await paperGroupDao.updatePaperGroup(paperGroupId, groupData, userId);
     return result;
 }
@@ -92,6 +96,27 @@ const deletePaperGroup = async (req) => {
     return result;
 }
 
+const purchasePaperGroupByCoin = async (req) => {
+    const userId = req.user.user_id;
+    const { paper_group_id } = req.body;
+
+    if (!paper_group_id) {
+        throw new Error("paper group id is required to purchase a paper group");
+    }
+    if (!userId) {
+        throw new Error("user id is required to purchase a paper group");
+    }
+
+    const [existingPaperGroup] = await paperGroupDao.getPaperGroupById(paper_group_id); 
+
+    await userPaperGroupAccessDao.createPaperGroupAccess({paper_group_id: paper_group_id}, userId);
+
+    await purchaseHistoryDao.createPurchaseHistory({purchase_method: "coin", amount: null, coins_spent: convertPriceToCoins(Number(existingPaperGroup.price)), paper_group_id: paper_group_id}, userId);
+
+    await revisionCoinTransactionsDao.createRevisionCoinTransaction({ coins: 10, transaction_type: "purchase", source: "paper_group", paper_group_id: paper_group_id }, userId);
+
+}
+
 export const paperGroupsServices = {
     getAllPaperGroups,
     getActivePaperGroups,
@@ -99,4 +124,5 @@ export const paperGroupsServices = {
     createPaperGroup,
     updatePaperGroup,
     deletePaperGroup,
+    purchasePaperGroupByCoin
 }

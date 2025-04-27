@@ -16,7 +16,7 @@ import { v4 as uuidv4 } from 'uuid';
 // );
 
 const getAllRevisionCoinTransactions = async () => {
-    const result = await query("SELECT * FROM revision_coin_transactions");
+    const result = await query("SELECT rct.*, paper_groups.paper_group_title FROM revision_coin_transactions rct LEFT JOIN paper_groups ON paper_groups.paper_group_id = rct.paper_group_id");
     return result;
 };
 
@@ -31,7 +31,6 @@ const createRevisionCoinTransaction = async (transactionData, userId) => {
     if(!transactionData.coins) throw new Error("coins is required to create coin transaction.");
     if(!transactionData.transaction_type) throw new Error("transaction_type is required to create coin transaction.");
     if(!transactionData.source) throw new Error("source is required to create coin transaction.");
-    if(!transactionData.paper_group_id) throw new Error("paper group id is required to create coin transaction.");
 
     const sql = "INSERT INTO revision_coin_transactions (transaction_id, user_id, coins, transaction_type, source, paper_group_id) VALUES (?, ?, ?, ?, ?, ?)";
     const result = await query(sql, [uuidv4(), userId, transactionData.coins, transactionData.transaction_type, transactionData.source, transactionData.paper_group_id]);

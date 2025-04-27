@@ -1,3 +1,4 @@
+import { revisionCoinsDao } from "../dao/revision-coins.dao.js";
 import { userDao } from "../dao/user.dao.js";
 import { hashPassword, comparePassword } from "../utils/bcrypt.util.js";
 import { generateToken } from "../utils/jwt.util.js"
@@ -57,6 +58,7 @@ const signInService = async (req) => {
     }
 
     const userResult = await userDao.getUser(userData);
+    const userCoins = await revisionCoinsDao.getCoinByUserId(userResult.user_id);
 
     const isPasswordMatch = await comparePassword(password, userResult.password_hash)
 
@@ -66,7 +68,7 @@ const signInService = async (req) => {
 
     const jwtToken = generateToken(userResult)
 
-    return { token: jwtToken, userData: userResult}
+    return { token: jwtToken, userData: {...userResult, coins: userCoins[0].coins} };
 }
 
 export const authServices = {

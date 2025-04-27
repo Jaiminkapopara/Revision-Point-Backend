@@ -17,7 +17,9 @@ const userSignIn = async (req, res) => {
         user_name: userData.user_name,
         email: userData.email,
         user_type: userData.user_type,
-        status: userData.status
+        status: userData.status,
+        whatsapp_number: userData.whatsapp_number,
+        coins: userData.coins
     }
 
     res.cookie('token', token, {
@@ -25,11 +27,11 @@ const userSignIn = async (req, res) => {
         secure: true,
         sameSite: 'None',
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-      });
+    });
 
     res.cookie('user', JSON.stringify(user), {
         secure: true,
-        sameSite: "None", 
+        sameSite: "None",
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
     });
 
@@ -53,10 +55,27 @@ const userSignIn = async (req, res) => {
     //     // path: "/", // Available across entire app
     // });
 
-    httpResponse(req, res, HTTPStatusCode.Ok, "Sign in successful.") 
+    httpResponse(req, res, HTTPStatusCode.Ok, "Sign in successful.", user)
+}
+
+const userSignOut = async (req, res) => {
+    res.cookie('token', "", {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'None',
+        expires: new Date(0),
+    });
+
+    res.cookie('user', "", {
+        secure: true,
+        sameSite: "None",
+        expires: new Date(0),
+    });
+    httpResponse(req, res, HTTPStatusCode.Ok, "Sign out successful.")
 }
 
 export const authControllers = {
     userSignUp,
-    userSignIn
+    userSignIn,
+    userSignOut
 }

@@ -6,5 +6,6 @@ const router = express.Router();
 
 router.post('/sign-up', asyncHandler(authControllers.userSignUp))
 router.post('/sign-in', asyncHandler(authControllers.userSignIn))
+router.post('/sign-out', asyncHandler(authControllers.userSignOut))
 
 export default router;
