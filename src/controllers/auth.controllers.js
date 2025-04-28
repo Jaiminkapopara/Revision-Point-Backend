@@ -25,13 +25,13 @@ const userSignIn = async (req, res) => {
     res.cookie('token', token, {
         httpOnly: true,
         secure: true,
-        sameSite: 'None',
+        sameSite: 'none',
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
     });
 
     res.cookie('user', JSON.stringify(user), {
         secure: true,
-        sameSite: "None",
+        sameSite: "none",
         maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
     });
 
