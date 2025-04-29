@@ -11,8 +11,8 @@ import { v4 as uuidv4 } from 'uuid';
 //     coins_spent INT NULL,
 //     paper_group_id VARCHAR(255) NULL,
 
-//     CONSTRAINT fk_paper_purchase_paper_group FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
-//     CONSTRAINT fk_paper_purchase_coin_user FOREIGN KEY (user_id) REFERENCES users(user_id),
+//     CONSTRAINT fk_purchase_paper_group FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
+//     CONSTRAINT fk_purchase_coin_user FOREIGN KEY (user_id) REFERENCES users(user_id),
 //     CHECK (
 //         (purchase_method='money' AND amount IS NOT NULL AND coins_spent IS NULL)
 //         OR
@@ -26,18 +26,19 @@ const getAllUserPurchasesHistory = async () => {
 }
 
 const getPurchaseHistoryByUserId = async (userId) => {
-    const sql = `SELECT * FROM purchase_history WHERE user_id = ?`;
+    const sql = `SELECT ph.*, paper_groups.paper_group_title FROM purchase_history ph LEFT JOIN paper_groups ON paper_groups.paper_group_id = ph.paper_group_id WHERE ph.user_id = ?`;
     return await query(sql, [userId]);
 }
 
 const createPurchaseHistory = async (historyData, userId) => {
+    console.log("historyData", historyData)
     if (!userId) throw new Error("userId is required to create purchase history.");
     if (!historyData.purchase_method) throw new Error("purchase_method is required to create purchase history.");
-    if (!historyData.amount || !historyData.coins_spent) throw new Error("amount or coins spent is required to create purchase history.");
+    if (!historyData.amount && !historyData.coins_spent) throw new Error("amount or coins spent is required to create purchase history.");
     if (!historyData.paper_group_id) throw new Error("paper group id is required to create purchase history.");
 
     const sql = "INSERT INTO purchase_history (paper_purchase_id, user_id, purchase_method, amount, coins_spent, paper_group_id) VALUES (?, ?, ?, ?, ?, ?)";
-    const result = await query(sql, [uuidv4(), userId, purchaseMethod, amount, coinsSpent, paperGroupId]);
+    const result = await query(sql, [uuidv4(), userId, historyData.purchase_method, historyData.amount, historyData.coins_spent, historyData.paper_group_id]);
 
     if (result.affectedRows === 0) throw new Error("Error while creating purchase history.");
     return result;

@@ -5,6 +5,7 @@ import { revisionCoinTransactionsDao } from "../dao/revision-coin-transactions.d
 import { generateSignedUrl, uploadObject } from "./aws/s3.service.js";
 import { userPaperGroupAccessDao } from "../dao/user-paper-group-access.dao.js";
 import { convertPriceToCoins } from "../utils/priceToCoinConverter.js";
+import { revisionCoinsDao } from "../dao/revision-coins.dao.js";
 
 const getAllPaperGroups = async (req) => {
     const paperGroups = await paperGroupDao.getAllPaperGroups();
@@ -12,8 +13,28 @@ const getAllPaperGroups = async (req) => {
 }
 
 const getActivePaperGroups = async (req) => {
+    const userId = req?.user?.user_id;
+    let finalResult = null
+
     const activePaperGroups = await paperGroupDao.getActivePaperGroups();
-    return activePaperGroups;
+
+    if (userId && activePaperGroups?.length > 0) {
+        const paperGroupAccess = await userPaperGroupAccessDao.getUserPaperGroupAccess(userId);
+        if (paperGroupAccess?.length > 0) {
+            finalResult = activePaperGroups.map(paper => {
+                const currentPaperGroupAccess = paperGroupAccess.find(access => access.paper_group_id === paper.paper_group_id)
+                if (currentPaperGroupAccess) {
+                    return {
+                        ...paper,
+                        is_purchased: true
+                    }
+                } else {
+                    return paper
+                }
+            })
+        }
+    }
+    return userId ? finalResult : activePaperGroups;
 }
 
 const getPaperGroupById = async (req) => {
@@ -107,13 +128,28 @@ const purchasePaperGroupByCoin = async (req) => {
         throw new Error("user id is required to purchase a paper group");
     }
 
-    const [existingPaperGroup] = await paperGroupDao.getPaperGroupById(paper_group_id); 
+    const existingCoins = await revisionCoinsDao.getCoinByUserId(userId);
 
-    await userPaperGroupAccessDao.createPaperGroupAccess({paper_group_id: paper_group_id}, userId);
+    if (existingCoins.length === 0) throw new Error("No coins found for the user.");
 
-    await purchaseHistoryDao.createPurchaseHistory({purchase_method: "coin", amount: null, coins_spent: convertPriceToCoins(Number(existingPaperGroup.price)), paper_group_id: paper_group_id}, userId);
+    const existingPaperGroup = await paperGroupDao.getPaperGroupById(paper_group_id);
 
-    await revisionCoinTransactionsDao.createRevisionCoinTransaction({ coins: 10, transaction_type: "purchase", source: "paper_group", paper_group_id: paper_group_id }, userId);
+    if (existingCoins[0].coins < existingPaperGroup.price) {
+        throw new Error("You don't have enough coins to purchase this paper group.");
+    }
+
+    await userPaperGroupAccessDao.createPaperGroupAccess({ paper_group_id: paper_group_id }, userId);
+
+    const totalCoins = Number(existingCoins[0].coins) - Number(convertPriceToCoins(Number(existingPaperGroup.price)));
+    if (typeof totalCoins !== "number") throw new Error("Error while calculating total coins.");
+
+    await revisionCoinsDao.updateCoin(userId, totalCoins);
+
+    await purchaseHistoryDao.createPurchaseHistory({ purchase_method: "coin", amount: null, coins_spent: convertPriceToCoins(Number(existingPaperGroup.price)), paper_group_id: paper_group_id }, userId);
+
+    await revisionCoinTransactionsDao.createRevisionCoinTransaction({ coins: convertPriceToCoins(Number(existingPaperGroup.price)), transaction_type: "spend", source: "purchase", paper_group_id: paper_group_id }, userId);
+
+    return
 
 }
 

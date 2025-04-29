@@ -3150,3 +3150,533 @@
     "timestamp": "2025-04-28T15:52:08.902Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T16:47:44.738Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T16:47:46.137Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T16:50:50.782Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T16:50:51.714Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error (intermediate value) is not iterable",
+    "timestamp": "2025-04-28T16:54:42.504Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "(intermediate value) is not iterable",
+    "timestamp": "2025-04-28T16:54:42.505Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T16:59:32.291Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T16:59:33.402Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '?,?)' at line 1",
+    "timestamp": "2025-04-28T16:59:39.865Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '?,?)' at line 1",
+    "timestamp": "2025-04-28T16:59:39.867Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:01:09.891Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:01:10.848Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'paper_group_access_id' in 'field list'",
+    "timestamp": "2025-04-28T17:01:15.446Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'paper_group_access_id' in 'field list'",
+    "timestamp": "2025-04-28T17:01:15.448Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:02:06.769Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:02:07.737Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error amount or coins spent is required to create purchase history.",
+    "timestamp": "2025-04-28T17:02:13.476Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "amount or coins spent is required to create purchase history.",
+    "timestamp": "2025-04-28T17:02:13.477Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:04:21.484Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:04:22.460Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-fc2dea57-a5f0-4357-85e1-e03' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:04:25.174Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-fc2dea57-a5f0-4357-85e1-e03' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:04:25.177Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error amount or coins spent is required to create purchase history.",
+    "timestamp": "2025-04-28T17:06:36.913Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "amount or coins spent is required to create purchase history.",
+    "timestamp": "2025-04-28T17:06:36.914Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:07:08.312Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:07:09.246Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:13:13.165Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:13:14.074Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error purchaseMethod is not defined",
+    "timestamp": "2025-04-28T17:13:41.003Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "purchaseMethod is not defined",
+    "timestamp": "2025-04-28T17:13:41.005Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:17:30.537Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:17:31.498Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-2536f854-7126-4406-870b-fda' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:17:35.681Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-2536f854-7126-4406-870b-fda' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:17:35.684Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.purchase_history' doesn't exist",
+    "timestamp": "2025-04-28T17:18:42.897Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.purchase_history' doesn't exist",
+    "timestamp": "2025-04-28T17:18:42.897Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:19:24.703Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:19:25.656Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:21:23.765Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:21:24.672Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Data truncated for column 'transaction_type' at row 1",
+    "timestamp": "2025-04-28T17:24:27.677Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Data truncated for column 'transaction_type' at row 1",
+    "timestamp": "2025-04-28T17:24:27.679Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-2536f854-7126-4406-870b-fda' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:26:52.809Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-2536f854-7126-4406-870b-fda' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:26:52.810Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:28:48.892Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:28:49.591Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Data truncated for column 'transaction_type' at row 1",
+    "timestamp": "2025-04-28T17:28:59.614Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Data truncated for column 'transaction_type' at row 1",
+    "timestamp": "2025-04-28T17:28:59.615Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:30:35.433Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:30:36.187Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-2536f854-7126-4406-870b-fda' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:31:38.843Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-2536f854-7126-4406-870b-fda' for key 'user_paper_group_access.user_id'",
+    "timestamp": "2025-04-28T17:31:38.845Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Data truncated for column 'source' at row 1",
+    "timestamp": "2025-04-28T17:32:29.538Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Data truncated for column 'source' at row 1",
+    "timestamp": "2025-04-28T17:32:29.539Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-groups/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:33:24.661Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:33:25.371Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:55:57.063Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:55:57.954Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:57:48.766Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:57:49.419Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T17:58:52.137Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T17:58:52.808Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T18:04:14.684Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T18:04:15.403Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T18:36:53.011Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T18:36:53.761Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot read properties of undefined (reading 'user_id')",
+    "timestamp": "2025-04-28T18:38:40.578Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot read properties of undefined (reading 'user_id')",
+    "timestamp": "2025-04-28T18:38:40.580Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot read properties of undefined (reading 'user_id')",
+    "timestamp": "2025-04-28T18:42:39.236Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot read properties of undefined (reading 'user_id')",
+    "timestamp": "2025-04-28T18:42:39.236Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot read properties of undefined (reading 'user_id')",
+    "timestamp": "2025-04-28T18:42:45.081Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot read properties of undefined (reading 'user_id')",
+    "timestamp": "2025-04-28T18:42:45.081Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-28T18:43:12.634Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-28T18:43:13.344Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-04-29T16:19:42.060Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-04-29T16:19:49.080Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-04-29T18:12:34.237Z",
+    "meta": {}
+}

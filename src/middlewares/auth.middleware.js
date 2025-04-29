@@ -42,7 +42,7 @@ export const authenticationHandler = (req, res, next) => {
         if (error.name === "TokenExpiredError") {
             return res.status(401).json({ success: false, message: "Token expired." });
         }
-        return res.status(401).json({ success: false, message: "Failed to authenticate token." });
+        return res.status(401).json({ success: false, message: "Failed to authenticate token.", error: "Failed to authenticate token." });
     }
 };
 
@@ -64,7 +64,7 @@ export const authorizationHandler = (...allowedRoles) => {
         }
 
         if (!allowedRoles.includes(req.user.user_type) && !allowedRoles.includes(userData[0].user_type)) {
-            return res.status(403).json({ success: false, message: "Access denied. Insufficient permissions." });
+            return res.status(403).json({ success: false, message: "Access denied. Insufficient permissions.", error: "Access denied. Insufficient permissions." });
         }
         next();
     };

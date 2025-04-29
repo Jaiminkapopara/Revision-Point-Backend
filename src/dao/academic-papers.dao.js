@@ -55,6 +55,7 @@ const getAllAcademicPapers = async () => {
                  LEFT JOIN 
                     schools
                     ON schools.school_id = ap.school_id
+                 ORDER BY ap.created_at DESC
                  `;
     const result = await query(sql);
     return result;
@@ -80,7 +81,8 @@ const getActiveAcademicPapers = async () => {
                  LEFT JOIN 
                     schools
                     ON schools.school_id = ap.school_id
-                 WHERE ap.status = 'active'`;
+                 WHERE ap.status = 'active'
+                 ORDER BY ap.created_at DESC`;
     const result = await query(sql);
     return result;
 }

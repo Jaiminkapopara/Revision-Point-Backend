@@ -21,7 +21,7 @@ const getAllRevisionCoinTransactions = async () => {
 };
 
 const getRevisionCoinTransactionsByUserId = async (userId) => {
-    const sql = "SELECT * FROM revision_coin_transactions WHERE user_id = ?";
+    const sql = "SELECT rct.*, paper_groups.paper_group_title FROM revision_coin_transactions rct LEFT JOIN paper_groups ON paper_groups.paper_group_id = rct.paper_group_id WHERE rct.user_id = ? ORDER BY rct.created_at DESC";
     const result = await query(sql, [userId]);
     return result;
 }

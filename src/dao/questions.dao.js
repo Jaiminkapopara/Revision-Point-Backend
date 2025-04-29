@@ -31,7 +31,7 @@ import { userBookmarkQuestionsDao } from "./user-bookmark-questions.dao.js";
 const getAllQuestionsByPaperId = async (paperId) => {
     if (!paperId) throw new Error("paperId is required to get all questions in getAllQuestionsByPaperId");
 
-    const sql = `SELECT * FROM questions WHERE paper_id =?`;
+    const sql = `SELECT * FROM questions WHERE paper_id =? ORDER BY created_at DESC`;
     const result = await query(sql, [paperId]);
     return result;
 }
@@ -78,6 +78,7 @@ const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
                  LEFT JOIN question_equations qe ON qe.question_id = q.question_id
                  LEFT JOIN question_hints qh ON qh.question_id = q.question_id
                  WHERE paper_id = ?
+                 ORDER BY q.created_at DESC
                     `
     const result = await query(sql, [paperId]);
 

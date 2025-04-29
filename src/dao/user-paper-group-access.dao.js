@@ -31,7 +31,7 @@ const createPaperGroupAccess = async (paperGroupData, useId) => {
     if (!paperGroupData.paper_group_id) throw new Error("standard title is required to create a new paper group access.");
     if (!useId) throw new Error("user id is required to create a new paper group access."); 
 
-    const sql = `INSERT INTO standards (paper_group_access_id, paper_group_id, user_id) VALUES (?,?,?,?,?)`;
+    const sql = `INSERT INTO user_paper_group_access (paper_group_access_id, paper_group_id, user_id) VALUES (?,?,?)`;
     const result = await query(sql, [uuidv4(), paperGroupData.paper_group_id, useId]);
     return result;
 }
