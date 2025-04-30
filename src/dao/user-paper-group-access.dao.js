@@ -13,9 +13,23 @@ import { v4 as uuidv4 } from 'uuid';
 // );
 
 const getUserPaperGroupAccess = async (userId) => {
-    const sql = `SELECT * FROM user_paper_group_access WHERE user_id = ?`;
+    const sql = `SELECT 
+                    upga.*,
+                    paper_groups.*
+                FROM user_paper_group_access upga
+                LEFT JOIN paper_groups ON paper_groups.paper_group_id = upga.paper_group_id 
+                WHERE upga.user_id = ?`;
     const result = await query(sql, [userId]);
     return result;
+}
+
+const getUserPaperGroupAccessByPaperGroupId = async (paperGroupId, userId) => {
+    const sql = `SELECT * FROM user_paper_group_access WHERE paper_group_id = ? AND user_id = ?`;
+    const result = await query(sql, [paperGroupId, userId]);
+
+    if(result.length < 0) throw new Error("paper group access not found.");
+
+    return result[0];
 }
 
 const getPaperAccessByUniqueId = async (paperAccessId) => {
@@ -38,6 +52,7 @@ const createPaperGroupAccess = async (paperGroupData, useId) => {
 
 export const userPaperGroupAccessDao = {
     getUserPaperGroupAccess,
+    getUserPaperGroupAccessByPaperGroupId,
     getPaperAccessByUniqueId,
     createPaperGroupAccess
 }

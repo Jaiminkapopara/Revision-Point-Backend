@@ -7,6 +7,11 @@ const getUserPaperGroupAccess = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "user's paper group access fetched successfully.", result)
 }
 
+const getUserPaperGroupAccessByPaperGroupId = async (req, res) => {
+    const result = await userPaperGroupAccessServices.getUserPaperGroupAccessByPaperGroupId(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "user's paper group access fetched successfully by paper group id.", result)
+}
+
 const getPaperAccessByUniqueId = async (req, res) => {
     const result = await userPaperGroupAccessServices.getPaperAccessByUniqueId(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "paper group access fetched successfully by paper group access id.", result)
@@ -19,6 +24,7 @@ const createPaperGroupAccess = async (req, res) => {
 
 export const userPaperGroupAccessControllers = {
     getUserPaperGroupAccess,
+    getUserPaperGroupAccessByPaperGroupId,
     getPaperAccessByUniqueId,
     createPaperGroupAccess
 }

@@ -84,7 +84,7 @@ const createPaperGroup = async (groupData, useId) => {
     groupData.status,
     useId,
     groupData.paper_group_image_path,
-    price
+    groupData.price
   ]);
   return result;
 };

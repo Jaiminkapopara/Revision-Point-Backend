@@ -123,6 +123,7 @@ const getAcademicPaperById = async (paperId) => {
                     eb.board_name,
                     s.subject_name,
                     pg.paper_group_title,
+                    pg.price,
                     schools.school_name
                  FROM academic_papers ap
                  LEFT JOIN 
