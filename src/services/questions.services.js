@@ -22,12 +22,13 @@ const getAllQuestionsByPaperId = async (req) => {
 
 const getActiveQuestionsByPaperId = async (req) => {
     const { paperId } = req.params;
+    const userId = req.user.user_id;
 
     if (!paperId) {
         throw new Error("paperId is required to get active questions for a given paper");
     }
 
-    const questions = await questionsDao.getActiveQuestionsByPaperId(paperId);
+    const questions = await questionsDao.getActiveQuestionsByPaperId(paperId, userId);
     return questions;
 }
 
@@ -162,6 +163,23 @@ const deleteQuestion = async (req) => {
     return deletedQuestion;
 }
 
+const updateQuestionStatus = async (req) => {
+    const userId = req.user.user_id;
+    const { questionId } = req.params;
+    const { status } = req.body;
+
+    if (!questionId) {
+        throw new Error("questionId is required to update question status.");
+    }
+
+    if (!status) {
+        throw new Error("status is required to update question status.");
+    }
+
+    const updatedQuestionStatus = await questionsDao.updateQuestionStatus(questionId, status, userId);
+    return updatedQuestionStatus;
+}
+
 export const questionsServices = {
     getAllQuestionsByPaperId,
     getActiveQuestionsByPaperId,
@@ -170,4 +188,5 @@ export const questionsServices = {
     createQuestion,
     updateQuestion,
     deleteQuestion,
+    updateQuestionStatus
 }

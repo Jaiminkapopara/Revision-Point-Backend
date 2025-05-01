@@ -37,7 +37,7 @@ const getAllQuestionsByPaperId = async (paperId) => {
 }
 
 const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
-    if(!userId) throw new Error("userId is required to get all questions in getAllQuestionsWithDetailsByPaperId")
+    if (!userId) throw new Error("userId is required to get all questions in getAllQuestionsWithDetailsByPaperId")
     if (!paperId) throw new Error("paperId is required to get all questions in getAllQuestionsWithDetailsByPaperId");
 
     const sql = `SELECT 
@@ -85,10 +85,10 @@ const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
     const questionBookmarks = await userBookmarkQuestionsDao.getUserBookmarkQuestions(userId)
 
     const finalResult = []
-    
+
     for (const question of result) {
         const questionObject = {}
-        
+
         questionObject.questionId = question?.question_id
         questionObject.questionText = question?.question_text
         questionObject.questionImage = question?.question_image
@@ -148,12 +148,118 @@ const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
     return finalResult;
 }
 
-const getActiveQuestionsByPaperId = async (paperId) => {
+const getActiveQuestionsByPaperId = async (paperId, userId) => {
     if (!paperId) throw new Error("paperId is required to get active questions in getActiveQuestionsByPaperId");
+    if (!userId) throw new Error("userId is required to get active questions in getActiveQuestionsByPaperId");
 
-    const sql = `SELECT * FROM questions WHERE paper_id =? AND status = 'active'`;
+    // const sql = `SELECT * FROM questions WHERE paper_id =? AND status = 'active'`;
+
+    const sql = `SELECT 
+                     q.*,
+                     qs.solution_image,
+                     qe.equation_image,
+                     qh.hint_text,
+                     
+                     -- Subquery for Options JSON Array
+                     COALESCE((
+                         SELECT JSON_ARRAYAGG(
+                             JSON_OBJECT(
+                                 'option_id', qo.option_id,
+                                 'option_text', qo.option_text,
+                                 'option_image', qo.option_image,
+                                 'is_correct', qo.is_correct
+                             )
+                         ) 
+                         FROM question_options qo 
+                         WHERE qo.question_id = q.question_id
+                     ), null) AS options,
+                     
+                     -- Subquery for Blanks JSON Array
+                     COALESCE((
+                         SELECT JSON_ARRAYAGG(
+                             JSON_OBJECT(
+                                 'answer_id', qb.answer_id,
+                                 'answer_text', qb.answer_text,
+                                 'sequence_number', qb.sequence_number
+                             )
+                         ) 
+                         FROM fill_in_blank_answers qb 
+                         WHERE qb.question_id = q.question_id
+                     ), null) AS blanks
+                 
+                 FROM questions q
+                 LEFT JOIN question_solutions qs ON qs.question_id = q.question_id
+                 LEFT JOIN question_equations qe ON qe.question_id = q.question_id
+                 LEFT JOIN question_hints qh ON qh.question_id = q.question_id
+                 WHERE paper_id = ? AND status = 'active'
+                 ORDER BY q.created_at DESC
+                    `
     const result = await query(sql, [paperId]);
-    return result;
+
+    const questionBookmarks = await userBookmarkQuestionsDao.getUserBookmarkQuestions(userId)
+
+    const finalResult = []
+
+    for (const question of result) {
+        const questionObject = {}
+
+        questionObject.questionId = question?.question_id
+        questionObject.questionText = question?.question_text
+        questionObject.questionImage = question?.question_image
+        questionObject.questionType = question?.question_type
+        questionObject.questionFormat = 'text'
+        questionObject.questionLevel = question?.difficulty_level
+        questionObject.timeLimit = question?.time_limit
+        questionObject.paperId = question?.paper_id
+        questionObject.topics = question?.topic_ids
+        questionObject.status = question?.status
+        questionObject.solutionImage = question?.solution_image
+        questionObject.equation = question?.equation_image
+        questionObject.hint = question?.hint_text
+        questionObject.options = question?.options
+        questionObject.blanks = question?.blanks
+
+        if (question?.question_image) {
+            questionObject.questionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.question_image)
+            questionObject.questionFormat = 'image'
+        }
+
+        if (question?.solution_image) {
+            questionObject.solutionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.solution_image)
+        }
+
+        if (question?.equation_image) {
+            questionObject.equation = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.equation_image)
+        }
+
+        if (question?.options?.length > 0) {
+            await Promise.all(question.options.map(async (option) => {
+                if (option.option_image) {
+                    option.image = await generateSignedUrl(envKeys.S3_BUCKET_NAME, option.option_image)
+                    option.format = 'image'
+                } else {
+                    option.text = option.option_text
+                    option.format = 'text'
+                    option.isCorrect = option.is_correct
+                }
+                option.optionId = option.option_id
+            }))
+        }
+
+        if (question?.blanks?.length > 0) {
+            await Promise.all(question.blanks.map(async (blank) => {
+                blank.answerText = blank.answer_text
+                blank.sequenceNumber = blank.sequence_number
+                blank.answerId = blank.answer_id
+            }))
+        }
+
+        questionObject.isBookmarked = questionBookmarks.find(bookmark => bookmark.question_id === question.question_id)?.bookmark_id ? true : false
+
+        finalResult.push(questionObject)
+    }
+
+    return finalResult;
 }
 
 const getQuestionById = async (questionId) => {
@@ -212,6 +318,19 @@ const deleteQuestion = async (questionId, userId) => {
     return result;
 }
 
+const updateQuestionStatus = async (questionId, status, userId) => {
+    if (!questionId) throw new Error("questionId is required to update question status.");
+    if (!status) throw new Error("status is required to update question status.");
+    if (!userId) throw new Error("userId is required to update question status.");
+
+    const sql = `UPDATE questions SET status =?, updated_by =? WHERE question_id =?`;
+    const result = await query(sql, [status, userId, questionId]);
+
+    if (!result.affectedRows) throw new Error(`question with ${questionId} not found in updateQuestionStatus`);
+
+    return result;
+}
+
 export const questionsDao = {
     getAllQuestionsByPaperId,
     getActiveQuestionsByPaperId,
@@ -220,4 +339,5 @@ export const questionsDao = {
     createQuestion,
     updateQuestion,
     deleteQuestion,
+    updateQuestionStatus
 };

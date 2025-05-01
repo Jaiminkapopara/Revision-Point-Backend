@@ -37,6 +37,11 @@ const deleteQuestion = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "question deleted successfully", result)
 }
 
+const updateQuestionStatus = async (req, res) => {
+    const result = await questionsServices.updateQuestionStatus(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "question status updated successfully", result)
+}
+
 export const questionsControllers = {
     getAllQuestionsByPaperId,
     getActiveQuestionsByPaperId,
@@ -45,4 +50,5 @@ export const questionsControllers = {
     createQuestion,
     updateQuestion,
     deleteQuestion,
+    updateQuestionStatus
 }
