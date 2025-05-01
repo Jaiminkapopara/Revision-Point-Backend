@@ -1,3 +1,5 @@
+import { verifyToken } from "../utils/jwt.util.js";
+
 export const injectUser = (req, res, next) => {
     try {
         const token = req.cookies.token;
@@ -23,10 +25,6 @@ export const injectUser = (req, res, next) => {
         req.user = decoded; // Attach user
         return next();
     } catch (error) {
-        // Optionally clear cookies if invalid/expired
-        res.clearCookie('token');
-        res.clearCookie('user');
-
         // Still continue without throwing error
         return next();
     }

@@ -38,8 +38,6 @@ export const userAccessPaper = async (req, res, next) => {
 
     const userPaperGroupAccess = await userPaperGroupAccessDao.getUserPaperGroupAccessByPaperGroupId(existingPaper.paper_group_id, req.user.user_id)
 
-    console.log("userPaperGroupAccess", userPaperGroupAccess)
-
     if (!userPaperGroupAccess) {
         return res.status(400).json({ success: false, message: "paper group access not found." })
     }

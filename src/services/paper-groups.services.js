@@ -46,7 +46,6 @@ const getPaperGroupById = async (req) => {
 
     const paperGroup = await paperGroupDao.getPaperGroupById(paperGroupId);
 
-    console.log("paperGroup", paperGroup)
     if (paperGroup?.paper_group_image_path) {
         paperGroup.paper_group_image_path = await generateSignedUrl(envKeys.S3_BUCKET_NAME, paperGroup.paper_group_image_path)
     }
@@ -84,12 +83,18 @@ const updatePaperGroup = async (req) => {
     const file = req.file
     const { paperGroupId } = req.params;
     const { paper_category_id, paper_group_title, paper_group_description, status, price } = req.body;
+    let paper_group_image_path = null;
 
     if (!paper_category_id || !paper_group_title || !status || !userId || !paperGroupId) {
         throw new Error("paper group title, category, status, paper group id and user id are required to update a paper group");
     }
 
-    let paper_group_image_path = null;
+    const existingPaperGroup = await paperGroupDao.getPaperGroupById(paperGroupId);
+
+    if (existingPaperGroup.paper_group_image_path) {
+        paper_group_image_path = existingPaperGroup.paper_group_image_path
+    }
+
     if (file) {
         const fileName = file.originalname;
         const mimeType = file.mimetype;

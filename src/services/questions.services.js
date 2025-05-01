@@ -76,7 +76,6 @@ const createQuestion = async (req) => {
 
     const questionImage = req.files.find(file => file.fieldname.startsWith("questionImage"));
     if (questionImage) {
-        console.log("questionImage", questionImage)
         const fileName = questionImage.originalname;
         const mimeType = questionImage.mimetype;
         const fileData = questionImage.buffer;

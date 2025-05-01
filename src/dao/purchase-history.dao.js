@@ -31,7 +31,6 @@ const getPurchaseHistoryByUserId = async (userId) => {
 }
 
 const createPurchaseHistory = async (historyData, userId) => {
-    console.log("historyData", historyData)
     if (!userId) throw new Error("userId is required to create purchase history.");
     if (!historyData.purchase_method) throw new Error("purchase_method is required to create purchase history.");
     if (!historyData.amount && !historyData.coins_spent) throw new Error("amount or coins spent is required to create purchase history.");
