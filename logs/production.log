@@ -4496,3 +4496,63 @@
     "timestamp": "2025-05-01T18:21:49.469Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-02T16:25:00.867Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-02T16:25:02.332Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-02T16:30:59.855Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-02T16:31:01.131Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-02T16:31:42.379Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-02T16:31:44.327Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-02T16:31:54.956Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-02T16:31:57.430Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-02T16:37:58.478Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-02T16:37:59.866Z",
+    "meta": {}
+}

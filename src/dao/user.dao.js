@@ -34,8 +34,8 @@ const getUserByEmail = async (email) => {
     return result;
 }
 
-const getUserByUserName = async (userName) =>{
-    
+const getUserByUserName = async (userName) => {
+
     if (!userName) throw new Error("User name is required");
 
     const sql = `SELECT * FROM users WHERE user_name =?`;
@@ -43,8 +43,8 @@ const getUserByUserName = async (userName) =>{
     return result;
 }
 
-const getUserById = async (userId) =>{
-    
+const getUserById = async (userId) => {
+
     if (!userId) throw new Error("User id is required");
 
     const sql = `SELECT * FROM users WHERE user_id =?`;
@@ -54,25 +54,28 @@ const getUserById = async (userId) =>{
 
 const createUser = async (userData) => {
 
-    if (!userData.email ||!userData.password || !userData.first_name || !userData.last_name || !userData.user_name || !userData.user_type ){
+    if (!userData.userId) {
+        throw new Error("user id is required to create user.");
+    }
+    if (!userData.email || !userData.password || !userData.first_name || !userData.last_name || !userData.user_name || !userData.user_type) {
         throw new Error("email, password, first name, and user name are required to create user.");
-    } 
+    }
 
     const sql = `INSERT INTO users (user_id, email, password_hash, first_name, last_name, user_name, user_type, whatsapp_number) VALUES (?,?,?,?,?,?,?,?)`;
-    const result = await query(sql, [uuidv4(), userData.email, userData.password, userData.first_name, userData.last_name, userData.user_name, userData.user_type, userData.whatsapp_number]);
+    const result = await query(sql, [userId, userData.email, userData.password, userData.first_name, userData.last_name, userData.user_name, userData.user_type, userData.whatsapp_number]);
     return result;
 }
 
 const getUser = async (userData) => {
 
-    if(!userData.email || !userData.password){
+    if (!userData.email || !userData.password) {
         throw new Error("email and password is required to get user.")
     }
 
     const sql = `SELECT * FROM users WHERE email = ?;`
     const result = await query(sql, [userData.email])
 
-    if(result.length <= 0){
+    if (result.length <= 0) {
         throw new Error("user not found for this email.")
     }
 
