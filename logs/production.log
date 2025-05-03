@@ -4556,3 +4556,69 @@
     "timestamp": "2025-05-02T16:37:59.866Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-03T17:07:06.727Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-03T17:07:08.254Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-03T17:24:56.253Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-05-03T17:24:56.928Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-03T17:25:00.497Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-03T17:25:01.635Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Hiren (hirenbk108@gmail.com)",
+    "timestamp": "2025-05-03T17:27:26.167Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-03T17:29:41.023Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-03T17:29:41.996Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-03T17:30:29.665Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-03T17:30:31.056Z",
+    "meta": {}
+}

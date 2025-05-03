@@ -32,6 +32,8 @@ const getActivePaperGroups = async (req) => {
                     return paper
                 }
             })
+        }else{
+            finalResult = activePaperGroups
         }
     }
     return userId ? finalResult : activePaperGroups;
