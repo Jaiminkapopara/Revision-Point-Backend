@@ -192,7 +192,7 @@ const getActiveQuestionsByPaperId = async (paperId, userId) => {
                  LEFT JOIN question_equations qe ON qe.question_id = q.question_id
                  LEFT JOIN question_hints qh ON qh.question_id = q.question_id
                  WHERE paper_id = ? AND status = 'active'
-                 ORDER BY q.created_at DESC
+                 ORDER BY q.created_at ASC
                     `
     const result = await query(sql, [paperId]);
 

@@ -2802,3 +2802,101 @@
     "timestamp": "2025-04-19T15:14:33.786Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-29T16:10:44.728Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-29T16:10:47.928Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error user not found for this email.",
+    "timestamp": "2025-05-29T16:14:03.387Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "user not found for this email.",
+    "timestamp": "2025-05-29T16:14:03.389Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/auth/sign-in"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error user not found for this email.",
+    "timestamp": "2025-05-29T16:14:31.728Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "user not found for this email.",
+    "timestamp": "2025-05-29T16:14:31.729Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/auth/sign-in"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error user not found for this email.",
+    "timestamp": "2025-05-29T16:14:33.633Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "user not found for this email.",
+    "timestamp": "2025-05-29T16:14:33.633Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/auth/sign-in"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error user not found for this email.",
+    "timestamp": "2025-05-29T16:14:35.323Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "user not found for this email.",
+    "timestamp": "2025-05-29T16:14:35.324Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/auth/sign-in"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user dude (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-05-29T16:14:49.479Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot read properties of undefined (reading 'coins')",
+    "timestamp": "2025-05-29T16:14:49.483Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot read properties of undefined (reading 'coins')",
+    "timestamp": "2025-05-29T16:14:49.483Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/auth/sign-in"
+    }
+}

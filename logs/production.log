@@ -4622,3 +4622,143 @@
     "timestamp": "2025-05-03T17:30:31.056Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-29T16:16:01.785Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-29T16:16:06.028Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-05-29T16:18:05.555Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper group with 34ef7758-72ba-4d38-ab01-822ab281fc9b not found in getPaperGroupById",
+    "timestamp": "2025-05-29T16:19:25.150Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper group with 34ef7758-72ba-4d38-ab01-822ab281fc9b not found in getPaperGroupById",
+    "timestamp": "2025-05-29T16:19:25.152Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/34ef7758-72ba-4d38-ab01-822ab281fc9b"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper group with 34ef7758-72ba-4d38-ab01-822ab281fc9b not found in getPaperGroupById",
+    "timestamp": "2025-05-29T16:19:42.768Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper group with 34ef7758-72ba-4d38-ab01-822ab281fc9b not found in getPaperGroupById",
+    "timestamp": "2025-05-29T16:19:42.769Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/34ef7758-72ba-4d38-ab01-822ab281fc9b"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-29T16:26:50.283Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-29T16:26:51.235Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-29T16:46:08.112Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-29T16:46:11.420Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-29T17:41:57.132Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-29T17:42:00.221Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-05-29T18:18:30.472Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-05-29T18:18:30.944Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-05-29T18:18:34.639Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-05-29T18:18:37.088Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-05-29T18:18:51.797Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-30T15:40:29.967Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-30T15:40:31.465Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-30T16:34:39.392Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-30T16:34:41.388Z",
+    "meta": {}
+}

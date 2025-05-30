@@ -44,7 +44,6 @@ const getQuestionTopicById = async (topicId) => {
  
 const createQuestionTopic = async (topicData, userId) => {
     if(!topicData.topic_name) throw new Error("topic is required to create a new topic.");
-    if(!topicData.topic_description) throw new Error("topic description is required to create a new topic.");
     if(!topicData.status) throw new Error("status is required to create a new topic.");
     if(!userId) throw new Error("userId is required to create a new topic.");
 
