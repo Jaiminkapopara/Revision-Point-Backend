@@ -3,8 +3,8 @@ import { paperCategoriesServices } from "../services/paper-categories.services.j
 import { httpResponse } from "../utils/httpResponse.util.js"
 
 const getAllPaperCategories = async (req, res) => {
-    const result = await  paperCategoriesServices.getAllPaperCategories(req)
-    httpResponse(req, res, HTTPStatusCode.Ok, "all paper category fetched successfully.", result)   
+    const result = await paperCategoriesServices.getAllPaperCategories(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "all paper category fetched successfully.", result)
 }
 
 const getActivePaperCategories = async (req, res) => {
@@ -15,6 +15,11 @@ const getActivePaperCategories = async (req, res) => {
 const getPaperCategoryById = async (req, res) => {
     const result = await paperCategoriesServices.getPaperCategoryById(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "paper category fetched successfully by paper category id.", result)
+}
+
+const getPaperCategoryByPaperType = async (req, res) => {
+    const result = await paperCategoriesServices.getPaperCategoryByPaperType(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "paper category fetched successfully by paper type.", result)
 }
 
 const createPaperCategory = async (req, res) => {
@@ -36,6 +41,7 @@ export const paperCategoriesControllers = {
     getAllPaperCategories,
     getActivePaperCategories,
     getPaperCategoryById,
+    getPaperCategoryByPaperType,
     createPaperCategory,
     updatePaperCategory,
     deletePaperCategory

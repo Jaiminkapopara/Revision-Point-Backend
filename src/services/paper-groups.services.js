@@ -58,10 +58,10 @@ const getPaperGroupById = async (req) => {
 const createPaperGroup = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
-    const { paper_category_id, paper_group_title, paper_group_description, status, price } = req.body;
+    const { paper_category_id, paper_group_title, paper_group_description, status, price, subject_id } = req.body;
 
-    if (!paper_category_id || !paper_group_title || !status) {
-        throw new Error("paper group title, category and status are required to create a new paper group");
+    if (!paper_category_id || !paper_group_title || !status || !subject_id) {
+        throw new Error("paper group title, category, status and subject are required to create a new paper group");
     }
 
     let paper_group_image_path = null;
@@ -75,7 +75,7 @@ const createPaperGroup = async (req) => {
         paper_group_image_path = key;
     }
 
-    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path, price };
+    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path, price, subject_id };
     const result = await paperGroupDao.createPaperGroup(groupData, userId);
     return result;
 }
@@ -84,11 +84,11 @@ const updatePaperGroup = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
     const { paperGroupId } = req.params;
-    const { paper_category_id, paper_group_title, paper_group_description, status, price } = req.body;
+    const { paper_category_id, paper_group_title, paper_group_description, status, price, subject_id } = req.body;
     let paper_group_image_path = null;
 
-    if (!paper_category_id || !paper_group_title || !status || !userId || !paperGroupId) {
-        throw new Error("paper group title, category, status, paper group id and user id are required to update a paper group");
+    if (!paper_category_id || !paper_group_title || !status || !userId || !paperGroupId || !subject_id) {
+        throw new Error("paper group title, category, status, paper group id, user id and subject are required to update a paper group");
     }
 
     const existingPaperGroup = await paperGroupDao.getPaperGroupById(paperGroupId);
@@ -107,7 +107,7 @@ const updatePaperGroup = async (req) => {
         paper_group_image_path = key;
     }
 
-    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path, price };
+    const groupData = { paper_category_id, paper_group_title, paper_group_description, status, paper_group_image_path, price, subject_id };
     const result = await paperGroupDao.updatePaperGroup(paperGroupId, groupData, userId);
     return result;
 }

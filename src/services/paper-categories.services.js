@@ -21,15 +21,26 @@ const getPaperCategoryById = async (req) => {
     return paperCategory;
 }
 
-const createPaperCategory = async (req) => {
-    const userId = req.user.user_id;
-    const { paper_category_title, paper_category_description, status} = req.body;
+const getPaperCategoryByPaperType = async (req) => {
+    const { paperType } = req.params;
 
-    if (!paper_category_title ||!status) {
-        throw new Error("paper category title and status are required to create a new paper category");
+    if (!paperType) {
+        throw new Error("please provide a paperType to get paper category by paper type");
     }
 
-    const categoryData = { paper_category_title, paper_category_description, status };
+    const paperCategory = await paperCategoriesDao.getPaperCategoryByPaperType(paperType);
+    return paperCategory;
+}
+
+const createPaperCategory = async (req) => {
+    const userId = req.user.user_id;
+    const { paper_category_title, paper_category_description, paper_type, age_group, status} = req.body;
+
+    if (!paper_category_title ||!status || !paper_type || !age_group) {
+        throw new Error("paper category title, status, paper type and age group are required to create a new paper category");
+    }
+
+    const categoryData = { paper_category_title, paper_category_description, paper_type, age_group, status };
     const result = await paperCategoriesDao.createPaperCategory(categoryData, userId);
     return result;
 }
@@ -37,13 +48,13 @@ const createPaperCategory = async (req) => {
 const updatePaperCategory = async (req) => {
     const userId = req.user.user_id;
     const { paperCategoryId } = req.params;
-    const { paper_category_title, paper_category_description, status} = req.body;
+    const { paper_category_title, paper_category_description, paper_type, age_group, status} = req.body;
 
-    if(!paper_category_title || !status || !userId || !paperCategoryId ){
-        throw new Error("paper category title, status, paper category id and user id are required to update a paper category");
+    if(!paper_category_title || !status || !paper_type || !age_group || !userId || !paperCategoryId ){
+        throw new Error("paper category title, status, paper type, age group, paper category id and user id are required to update a paper category");
     }
 
-    const categoryData = { paper_category_title, paper_category_description, status };
+    const categoryData = { paper_category_title, paper_category_description, paper_type, age_group, status };
     const result = await paperCategoriesDao.updatePaperCategory(paperCategoryId, categoryData, userId);
     return result;
 }
@@ -64,6 +75,7 @@ export const paperCategoriesServices = {
     getAllPaperCategories,
     getActivePaperCategories,
     getPaperCategoryById,
+    getPaperCategoryByPaperType,
     createPaperCategory,
     updatePaperCategory,
     deletePaperCategory,

@@ -11,6 +11,8 @@ import { v4 as uuidv4 } from 'uuid';
 
 //     paper_category_title VARCHAR(50) NOT NULL,
 //     paper_category_description TEXT NULL, 
+//     paper_type ENUM('past_paper', 'mock', 'assessment') DEFAULT 'past_paper',
+//     age_group VARCHAR(255) NOT NULL,
 //     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
 
 //     CONSTRAINT uq_paper_category_title UNIQUE (paper_category_title), 
@@ -31,7 +33,7 @@ const getActivePaperCategories = async () => {
 }
 
 const getPaperCategoryById = async (paperCategoryId) => {
-    if(!paperCategoryId) throw new Error('paperCategoryId is required to get getPaperCategoryById')
+    if (!paperCategoryId) throw new Error('paperCategoryId is required to get getPaperCategoryById')
 
     const sql = `SELECT * FROM paper_categories WHERE paper_category_id = ?`;
     const result = await query(sql, [paperCategoryId]);
@@ -41,22 +43,35 @@ const getPaperCategoryById = async (paperCategoryId) => {
     return result[0];
 };
 
+const getPaperCategoryByPaperType = async (paperType) => {
+    if (!paperType) throw new Error('paperType is required to get getPaperCategoryByPaperType')
+
+    const sql = `SELECT * FROM paper_categories WHERE paper_type = ? AND status = 'active'`;
+    const result = await query(sql, [paperType]);
+
+    return result;
+}
+
 const createPaperCategory = async (categoryData, useId) => {
     if (!categoryData.paper_category_title) throw new Error("paper category title is required to create a new paper category.");
-    if (!useId) throw new Error("created by user id is required to create a new paper category."); 
+    if (!categoryData.paper_type) throw new Error("paper type is required to create a new paper category.");
+    if (!categoryData.age_group) throw new Error("age group is required to create a new paper category.");
+    if (!useId) throw new Error("created by user id is required to create a new paper category.");
 
-    const sql = `INSERT INTO paper_categories (paper_category_id, paper_category_title, paper_category_description, status, created_by) VALUES (?,?,?,?,?)`;
-    const result = await query(sql, [uuidv4(), categoryData.paper_category_title, categoryData.paper_category_description, categoryData.status, useId]);
+    const sql = `INSERT INTO paper_categories (paper_category_id, paper_category_title, paper_category_description, paper_type, age_group, status, created_by) VALUES (?,?,?,?,?,?,?)`;
+    const result = await query(sql, [uuidv4(), categoryData.paper_category_title, categoryData.paper_category_description, categoryData.paper_type, categoryData.age_group, categoryData.status, useId]);
     return result;
 }
 
 const updatePaperCategory = async (paperCategoryId, categoryData, useId) => {
     if (!paperCategoryId) throw new Error("paperCategoryId is required to update paper category.");
     if (!categoryData.paper_category_title) throw new Error("paper category title is required to update a paper category.");
+    if (!categoryData.paper_type) throw new Error("paper type is required to update a paper category.");
+    if (!categoryData.age_group) throw new Error("age group is required to update a paper category.");
     if (!useId) throw new Error("userId is required to update a board.");
-    
-    const sql = `UPDATE paper_categories SET paper_category_title =?, paper_category_description =?, updated_by =?, status =? WHERE paper_category_id =?`;
-    const result = await query(sql, [categoryData.paper_category_title, categoryData.paper_category_description, useId, categoryData.status, paperCategoryId]);
+
+    const sql = `UPDATE paper_categories SET paper_category_title =?, paper_category_description =?, paper_type =?, age_group =?, updated_by =?, status =? WHERE paper_category_id =?`;
+    const result = await query(sql, [categoryData.paper_category_title, categoryData.paper_category_description, categoryData.paper_type, categoryData.age_group, useId, categoryData.status, paperCategoryId]);
 
     if (!result.affectedRows) throw new Error(`paper category with ${paperCategoryId} not found in updatePaperCategory`);
     return result;
@@ -65,7 +80,7 @@ const updatePaperCategory = async (paperCategoryId, categoryData, useId) => {
 const deletePaperCategory = async (paperCategoryId, useId) => {
     if (!paperCategoryId) throw new Error("paperCategoryId is required to delete a paper category.");
     if (!useId) throw new Error("userId is required to delete a paper category.");
-    
+
     const sql = `DELETE FROM paper_categories WHERE paper_category_id =?`;
     const result = await query(sql, [paperCategoryId]);
 
@@ -77,7 +92,8 @@ export const paperCategoriesDao = {
     getAllPaperCategories,
     getActivePaperCategories,
     getPaperCategoryById,
+    getPaperCategoryByPaperType,
     createPaperCategory,
     updatePaperCategory,
     deletePaperCategory,
- };
+};

@@ -4762,3 +4762,1669 @@
     "timestamp": "2025-05-30T16:34:41.388Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-30T16:54:48.340Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-30T16:54:49.290Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-30T16:55:13.612Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-30T16:55:14.622Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-30T16:58:33.079Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-30T16:58:34.291Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-05-30T17:57:36.619Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-05-30T17:57:47.740Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-05-30T17:57:47.743Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/education-boards/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T16:11:36.685Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T16:11:37.933Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T16:39:49.548Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T16:39:50.565Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T16:42:49.059Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T16:42:50.013Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T16:48:00.795Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T16:48:01.612Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:34:53.493Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:34:54.381Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:40:42.842Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:40:43.769Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:48:27.778Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:48:28.640Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:52:41.173Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:52:42.031Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:54:05.757Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:54:06.692Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:56:55.084Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:56:55.911Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:57:09.795Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:57:10.680Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:57:47.500Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:57:48.330Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:57:59.880Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:58:00.709Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:58:19.753Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:58:20.615Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:58:24.278Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:58:25.174Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T17:58:43.689Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T17:58:44.553Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T17:59:34.337Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T17:59:34.338Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T17:59:59.179Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T17:59:59.180Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:01:24.638Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:01:24.639Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:01:25.456Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:01:25.457Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T18:01:54.102Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T18:01:54.916Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:02:48.382Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:02:48.384Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:02:48.690Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:02:48.691Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:02:49.308Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:02:49.309Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/academic"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:02:49.540Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:02:49.541Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/academic"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:02:58.786Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:02:58.786Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:02:59.024Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:02:59.025Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:03:09.190Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:03:09.191Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:03:09.506Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:03:09.507Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:03:50.749Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:03:50.750Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:03:50.976Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:03:50.977Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:03:50.986Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:03:50.987Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:03:51.458Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:03:51.459Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:23.471Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:23.472Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:04:23.697Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:04:23.697Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:23.725Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:23.726Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:04:24.155Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:04:24.155Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:34.851Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:34.852Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:04:34.869Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:04:34.869Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/Past%20Paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:35.094Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:04:35.094Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:04:35.097Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paperType is invalid in getPaperGroupByPaperType",
+    "timestamp": "2025-05-31T18:04:35.097Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/Past%20Paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:00.260Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:00.261Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:00.516Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:00.517Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:06.773Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:06.773Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:07.035Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:07.035Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:13.631Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:13.631Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:13.849Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pc.subject_id' in 'on clause'",
+    "timestamp": "2025-05-31T18:05:13.849Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:13.867Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:13.867Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:14.317Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:14.317Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:14.768Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:14.768Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:15.229Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.paper_type' in 'where clause'",
+    "timestamp": "2025-05-31T18:05:15.230Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/paper-type/past_paper"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-05-31T18:11:00.624Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-05-31T18:11:01.488Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T04:45:59.150Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T04:46:00.707Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:10:31.215Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:10:32.463Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:11:56.543Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:11:57.465Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:14:21.265Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:14:22.184Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:15:34.809Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:15:35.777Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:16:31.925Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:16:32.946Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:18:31.696Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:18:32.602Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:20:44.611Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:20:45.547Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:23:21.838Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:23:22.780Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:23:57.827Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:23:58.761Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:24:45.900Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:24:45.902Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:24:51.867Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:24:51.868Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:25:17.652Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:25:17.653Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:26:08.079Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:26:08.950Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:26:34.603Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:26:35.533Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:27:05.256Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:27:06.195Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:27:20.981Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:27:21.880Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:27:24.222Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:27:25.079Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:27:40.659Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:27:41.521Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:28:07.958Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:28:07.960Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:28:49.682Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:28:49.683Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:29:39.790Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:29:39.790Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'paper_type' in 'where clause'",
+    "timestamp": "2025-06-01T05:29:40.019Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'paper_type' in 'where clause'",
+    "timestamp": "2025-06-01T05:29:40.019Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:29:44.092Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'pg.subject_id' in 'on clause'",
+    "timestamp": "2025-06-01T05:29:44.093Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'paper_type' in 'where clause'",
+    "timestamp": "2025-06-01T05:29:44.322Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'paper_type' in 'where clause'",
+    "timestamp": "2025-06-01T05:29:44.323Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:31:28.816Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:31:29.797Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:44:04.479Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:44:05.378Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper category with past_paper not found in getPaperCategoryByPaperType",
+    "timestamp": "2025-06-01T05:50:09.464Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper category with past_paper not found in getPaperCategoryByPaperType",
+    "timestamp": "2025-06-01T05:50:09.466Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper category with past_paper not found in getPaperCategoryByPaperType",
+    "timestamp": "2025-06-01T05:51:15.338Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper category with past_paper not found in getPaperCategoryByPaperType",
+    "timestamp": "2025-06-01T05:51:15.340Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T05:52:19.307Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T05:52:20.237Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:05:11.352Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:05:11.354Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-categories/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:06:08.496Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:06:08.497Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-categories/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:09:34.666Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:09:34.667Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-categories/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:09:53.203Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:09:53.204Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-categories/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:44:06.300Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper type is required to create a new paper category.",
+    "timestamp": "2025-06-01T07:44:06.301Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/paper-categories/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T07:57:49.125Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T07:57:50.008Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T07:59:32.905Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T07:59:33.726Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-06-01T10:13:32.383Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-06-01T10:13:33.675Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:25:04.054Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:25:04.958Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:26:05.226Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:26:06.104Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:28:07.576Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:28:08.450Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:30:11.626Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:30:12.581Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:31:57.185Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:31:58.126Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:32:53.814Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:32:54.739Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:45:42.641Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:45:43.603Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:46:46.563Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:46:47.402Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T10:46:58.976Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T10:46:59.917Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-01T11:59:44.106Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-01T11:59:44.464Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-01T11:59:44.466Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-06-01T12:00:46.036Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:03:07.615Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:03:08.473Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error boardId is required to create a new paper.",
+    "timestamp": "2025-06-01T12:12:21.985Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "boardId is required to create a new paper.",
+    "timestamp": "2025-06-01T12:12:21.987Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:24:01.900Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:24:02.834Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'topics' in 'field list'",
+    "timestamp": "2025-06-01T12:25:11.361Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'topics' in 'field list'",
+    "timestamp": "2025-06-01T12:25:11.364Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Column 'paper_year' cannot be null",
+    "timestamp": "2025-06-01T12:33:28.620Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Column 'paper_year' cannot be null",
+    "timestamp": "2025-06-01T12:33:28.621Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:34:18.823Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:34:19.673Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"academic_papers\", CONSTRAINT \"fk_paper_board\" FOREIGN KEY (\"board_id\") REFERENCES \"education_boards\" (\"education_board_id\"))",
+    "timestamp": "2025-06-01T12:35:10.930Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"academic_papers\", CONSTRAINT \"fk_paper_board\" FOREIGN KEY (\"board_id\") REFERENCES \"education_boards\" (\"education_board_id\"))",
+    "timestamp": "2025-06-01T12:35:10.931Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:37:35.190Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:37:36.065Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"academic_papers\", CONSTRAINT \"fk_paper_board\" FOREIGN KEY (\"board_id\") REFERENCES \"education_boards\" (\"education_board_id\"))",
+    "timestamp": "2025-06-01T12:37:50.293Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"academic_papers\", CONSTRAINT \"fk_paper_board\" FOREIGN KEY (\"board_id\") REFERENCES \"education_boards\" (\"education_board_id\"))",
+    "timestamp": "2025-06-01T12:37:50.295Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:38:51.152Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:38:52.116Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"academic_papers\", CONSTRAINT \"fk_paper_board\" FOREIGN KEY (\"board_id\") REFERENCES \"education_boards\" (\"education_board_id\"))",
+    "timestamp": "2025-06-01T12:39:03.375Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"academic_papers\", CONSTRAINT \"fk_paper_board\" FOREIGN KEY (\"board_id\") REFERENCES \"education_boards\" (\"education_board_id\"))",
+    "timestamp": "2025-06-01T12:39:03.377Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:40:24.614Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:40:25.520Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:41:16.044Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:41:16.913Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-01T12:41:36.514Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-01T12:41:37.398Z",
+    "meta": {}
+}

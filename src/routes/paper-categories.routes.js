@@ -9,6 +9,7 @@ const router = express.Router();
 router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperCategoriesControllers.getAllPaperCategories))
 router.get('/active', asyncHandler(paperCategoriesControllers.getActivePaperCategories))
 router.get('/:paperCategoryId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperCategoriesControllers.getPaperCategoryById))
+router.get('/paper-type/:paperType', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(paperCategoriesControllers.getPaperCategoryByPaperType))
 router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperCategoriesControllers.createPaperCategory))
 router.put("/:paperCategoryId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperCategoriesControllers.updatePaperCategory))
 router.delete("/:paperCategoryId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(paperCategoriesControllers.deletePaperCategory))
