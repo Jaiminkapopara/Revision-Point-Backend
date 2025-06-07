@@ -6428,3 +6428,1619 @@
     "timestamp": "2025-06-01T12:41:37.398Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-02T15:55:41.785Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-02T15:55:48.224Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-02T16:48:13.495Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-02T16:48:13.806Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-02T16:48:13.913Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-02T16:48:13.929Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-02T16:48:13.980Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T15:43:26.567Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T15:43:35.848Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T16:51:57.671Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: Got timeout reading communication packets",
+    "timestamp": "2025-06-03T16:52:29.045Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T16:53:32.389Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T16:53:33.564Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-03T17:06:26.089Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-03T17:06:49.115Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:07:29.969Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:07:34.234Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:26:15.340Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:26:16.543Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:26:34.775Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:26:35.690Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:29:41.231Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:29:42.124Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:30:36.835Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:30:37.734Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:31:05.929Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:31:06.754Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:32:01.645Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:32:02.493Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:32:25.455Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:32:26.350Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:32:45.650Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:32:46.602Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:33:02.272Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:33:03.154Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:33:12.012Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:33:13.000Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:33:33.800Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:33:34.777Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:33:52.640Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:33:53.718Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:34:16.932Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:34:17.776Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:34:34.982Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:34:35.991Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:40:08.867Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:40:09.759Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:40:18.947Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:40:21.088Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:40:38.011Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:40:38.890Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:40:59.146Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:40:59.979Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:41:14.008Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:41:14.900Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.user_academic_paper_access' doesn't exist",
+    "timestamp": "2025-06-03T17:50:40.939Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.user_academic_paper_access' doesn't exist",
+    "timestamp": "2025-06-03T17:50:40.940Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T17:54:28.915Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T17:54:30.425Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:00:09.529Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:00:10.421Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:00:14.168Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:00:15.160Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:18:27.474Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:18:29.234Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:25:23.802Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:25:24.710Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:26:05.109Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:26:05.968Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:26:38.174Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:26:39.014Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:26:48.715Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:26:49.523Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:30:12.277Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:30:14.678Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:30:15.536Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:30:54.861Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:30:55.750Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-03T18:31:42.316Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-03T18:31:43.149Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-04T15:11:51.561Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T15:54:41.569Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T15:54:43.032Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T16:36:53.702Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T16:36:55.975Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error coins is required to update coin.",
+    "timestamp": "2025-06-04T16:37:02.322Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "coins is required to update coin.",
+    "timestamp": "2025-06-04T16:37:02.324Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T16:41:25.539Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T16:41:27.390Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T16:41:30.595Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T16:41:30.597Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T16:45:18.647Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T16:45:20.225Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T16:45:23.029Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T16:45:23.030Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T16:45:55.835Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T16:45:56.751Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error coins is required to update coin.",
+    "timestamp": "2025-06-04T16:56:05.360Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "coins is required to update coin.",
+    "timestamp": "2025-06-04T16:56:05.362Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:02:37.871Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:02:40.875Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:02:43.747Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:02:43.749Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:03:29.950Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:03:30.915Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:03:42.274Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:03:43.223Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:03:45.085Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:03:45.932Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:04:04.417Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:04:04.419Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:06:23.152Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:06:24.140Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:06:32.176Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:06:33.015Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:06:41.028Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:06:41.031Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:13:29.078Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:13:29.958Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:15:02.019Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:15:02.938Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error revisionCoinTransactionsDao is not defined",
+    "timestamp": "2025-06-04T17:15:45.046Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "revisionCoinTransactionsDao is not defined",
+    "timestamp": "2025-06-04T17:15:45.049Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:18:17.396Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:18:18.464Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:18:23.704Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:18:24.623Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:18:30.756Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Duplicate entry '0ca63b93-4c0d-44ce-bab8-22a59b19247a-6318ea28-b8e5-4ef1-90d9-970' for key 'user_academic_paper_access.user_id'",
+    "timestamp": "2025-06-04T17:18:30.759Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/academic-papers/purchase/coin"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:22:10.778Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:22:12.377Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:23:31.116Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:23:32.246Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:24:41.249Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:24:42.244Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:25:27.486Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:25:28.448Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-04T17:35:13.656Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-04T17:35:14.820Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:25:59.192Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:01.085Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/question-topics"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:01.676Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:01.676Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/questions/all/papers/6318ea28-b8e5-4ef1-90d9-97009eacae9b"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:04.289Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:04.289Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:04.491Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:04.573Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:04.697Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:16.399Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-06-05T15:26:17.981Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-06-05T15:26:17.982Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error connect ETIMEDOUT",
+    "timestamp": "2025-06-05T15:26:17.984Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:18.000Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:18.001Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/questions/active/papers/6318ea28-b8e5-4ef1-90d9-97009eacae9b"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "connect ETIMEDOUT",
+    "timestamp": "2025-06-05T15:26:18.015Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/academic-paper-access/6318ea28-b8e5-4ef1-90d9-97009eacae9b/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:18.018Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:18.020Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/academic-papers/6318ea28-b8e5-4ef1-90d9-97009eacae9b"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:18.026Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-05T15:26:18.026Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/question-topics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-05T17:51:51.318Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-05T17:51:52.380Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-05T17:52:45.682Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-05T17:52:46.578Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-05T17:55:04.658Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-05T17:55:05.569Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-05T17:56:29.154Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-05T17:56:30.006Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:02:25.046Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:02:53.715Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:02:53.781Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:02:54.526Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:02:54.547Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:02:56.199Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-05T18:14:55.467Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-05T18:14:57.716Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-05T18:15:19.722Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-05T18:26:37.909Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-05T18:26:40.481Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T15:55:46.850Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T15:55:48.924Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:14:33.251Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:14:35.489Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:14:41.454Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:14:42.397Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:17:19.889Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:17:20.740Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:17:30.921Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:17:31.772Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:18:44.336Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:18:45.188Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:19:06.685Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:19:07.505Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:20:32.115Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:20:33.389Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:20:46.081Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:20:47.079Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:24:22.065Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:24:24.554Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:25:53.538Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:25:57.111Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:27:11.684Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:27:13.257Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:29:29.899Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:29:34.103Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:30:27.156Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:30:30.535Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:44:18.046Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:44:20.806Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:45:06.142Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:45:09.084Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:45:19.970Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:45:22.302Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:47:21.983Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:47:24.153Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:50:08.662Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:50:09.842Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:50:47.807Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:50:48.867Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:51:10.882Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:51:11.969Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:57:49.635Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:57:50.536Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:58:58.084Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:59:01.027Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T16:59:51.358Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T16:59:52.167Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:00:52.693Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:00:53.531Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:01:15.992Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:01:16.802Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:03:18.921Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:03:21.488Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:25:40.237Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:25:41.065Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:26:07.712Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:26:08.580Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:28:47.003Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:28:47.878Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:30:06.639Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:30:07.526Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:30:34.574Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:30:35.416Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:31:17.861Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:31:18.787Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:31:38.485Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:31:39.316Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:33:00.028Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:33:00.860Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:33:23.530Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:33:24.330Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:33:36.648Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:33:37.516Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:38:08.082Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:38:09.618Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-06T17:38:18.435Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-06T17:38:19.274Z",
+    "meta": {}
+}

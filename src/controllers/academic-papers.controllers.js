@@ -37,6 +37,11 @@ const deleteAcademicPaper = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "academic paper deleted successfully.", result)
 }
 
+const purchaseAcademicPaperByCoin = async (req, res) => {
+    const result = await academicPapersServices.purchaseAcademicPaperByCoin(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "academic paper purchased successfully.", result)
+}
+
 export const academicPapersControllers = {
     getAllAcademicPapers,
     getActiveAcademicPapers,
@@ -45,4 +50,5 @@ export const academicPapersControllers = {
     createAcademicPaper,
     updateAcademicPaper,
     deleteAcademicPaper, 
+    purchaseAcademicPaperByCoin
 }

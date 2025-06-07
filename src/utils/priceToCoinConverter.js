@@ -1,7 +1,7 @@
 export const convertPriceToCoins = (price, ratePerUnit = 10) => {
 
     if (price <= 0) {
-        return
+        return 0;
         // throw new Error('Invalid price value');
     }
 

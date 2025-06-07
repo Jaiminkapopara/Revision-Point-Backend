@@ -72,6 +72,7 @@ const createQuestion = async (req) => {
         time_limit: req.body.timeLimit,
         paper_id: req.body.paperId,
         topic_ids: req.body.topics,
+        marks: req.body.marks,
         status: req.body.status || 'active'
     }
 

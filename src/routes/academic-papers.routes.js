@@ -16,5 +16,6 @@ router.get('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(autho
 router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN)), upload.single('paper_image_path[]')], asyncHandler(academicPapersControllers.createAcademicPaper))
 router.put('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN)), upload.single('paper_image_path[]')], asyncHandler(academicPapersControllers.updateAcademicPaper))
 router.delete('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(academicPapersControllers.deleteAcademicPaper))
+router.post('/purchase/coin', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.STUDENTS, Roles.ADMIN))], asyncHandler(academicPapersControllers.purchaseAcademicPaperByCoin))
 
 export default router;

@@ -19,6 +19,9 @@ import revisionCoinsRoutes from './revision-coins.routes.js'
 import revisionCoinTransactionsRoutes from './revision-coin-transactions.routes.js'
 import purchaseHistoryRoutes from './purchase-history.routes.js'
 import paperAccessRoutes from './user-paper-group-access.routes.js'
+import academicPaperAccessRoutes from './user-academic-paper-access.routes.js'
+import userPaperAttemptsRoutes from './user-paper-attempts.routes.js'
+import userQuestionAnswersRoutes from './user-question-answers.routes.js'
 
 const router = express.Router();
 
@@ -45,5 +48,8 @@ router.use('/coins', revisionCoinsRoutes)
 router.use('/revision-coin-transactions', revisionCoinTransactionsRoutes)
 router.use('/purchase-history', purchaseHistoryRoutes)
 router.use('/paper-access', paperAccessRoutes)
+router.use('/academic-paper-access', academicPaperAccessRoutes)
+router.use('/user-paper-attempts', userPaperAttemptsRoutes)
+router.use('/user-question-answers', userQuestionAnswersRoutes)
 
 export default router;

@@ -16,6 +16,7 @@ import { userBookmarkQuestionsDao } from "./user-bookmark-questions.dao.js";
 //     question_image VARCHAR(255) NULL,
 //     question_type ENUM('mcq', 'fill_in_blank') NOT NULL,
 //     difficulty_level ENUM('easy', 'moderate', 'hard') NOT NULL DEFAULT 'moderate',
+//     marks INT NULL,
 //     time_limit INT NULL,
 //     paper_id VARCHAR(255) NOT NULL,
 //     topic_ids JSON,
@@ -104,6 +105,7 @@ const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
         questionObject.hint = question?.hint_text
         questionObject.options = question?.options
         questionObject.blanks = question?.blanks
+        questionObject.marks = question?.marks
 
         if (question?.question_image) {
             questionObject.questionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.question_image)
@@ -281,10 +283,11 @@ const createQuestion = async (questionData, userId) => {
     if (!questionData.difficulty_level) throw new Error("difficulty level is required to create a new question");
     if (!questionData.topic_ids) throw new Error("topic id is required to create a new question");
     if (!questionData.status) throw new Error("status is required to create a new question");
+    if (!questionData.marks) throw new Error("marks is required to create a new question");
     if (!userId) throw new Error("userId is required to create a new question.");
 
-    const sql = `INSERT INTO questions (question_id, created_by, question_text, question_image, question_type, difficulty_level, time_limit, paper_id, topic_ids, status) VALUES (?,?,?,?,?,?,?,?,?,?)`;
-    const result = await query(sql, [questionData.questionId, userId, questionData.question_text, questionData.question_image, questionData.question_type, questionData.difficulty_level, questionData.time_limit, questionData.paper_id, questionData.topic_ids, questionData.status]);
+    const sql = `INSERT INTO questions (question_id, created_by, question_text, question_image, question_type, difficulty_level, time_limit, paper_id, topic_ids, status, marks) VALUES (?,?,?,?,?,?,?,?,?,?,?)`;
+    const result = await query(sql, [questionData.questionId, userId, questionData.question_text, questionData.question_image, questionData.question_type, questionData.difficulty_level, questionData.time_limit, questionData.paper_id, questionData.topic_ids, questionData.status, questionData.marks]);
     return result;
 }
 
@@ -296,10 +299,11 @@ const updateQuestion = async (questionId, questionData, userId) => {
     if (!questionData.difficulty_level) throw new Error("difficulty level is required to update question");
     if (!questionData.topic_ids) throw new Error("topic id is required to update question");
     if (!questionData.status) throw new Error("status is required to update question.");
+    if (!questionData.marks) throw new Error("marks is required to update question.");
     if (!userId) throw new Error("userId is required to update question.");
 
-    const sql = `UPDATE questions SET question_text =?, question_image =?, question_type =?, difficulty_level =?, time_limit =?, topic_ids =?, updated_by =?, status =? WHERE question_id =?`;
-    const result = await query(sql, [questionData.question_text, questionData.question_image, questionData.question_type, questionData.difficulty_level, questionData.time_limit, JSON.stringify(questionData.topic_ids), userId, questionData.status, questionId]);
+    const sql = `UPDATE questions SET question_text =?, question_image =?, question_type =?, difficulty_level =?, time_limit =?, topic_ids =?, updated_by =?, status =?, marks =? WHERE question_id =?`;
+    const result = await query(sql, [questionData.question_text, questionData.question_image, questionData.question_type, questionData.difficulty_level, questionData.time_limit, JSON.stringify(questionData.topic_ids), userId, questionData.status, questionData.marks, questionId]);
 
     if (!result.affectedRows) throw new Error(`Question with ID ${questionId} not found`);
 

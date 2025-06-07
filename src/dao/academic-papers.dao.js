@@ -26,6 +26,7 @@ import { v4 as uuidv4 } from 'uuid';
 //     paper_group_id VARCHAR(255) NOT NULL,
 //     school_id VARCHAR(255) NULL,
 //     topics JSON NULL,
+//     price DECIMAL(10, 2), 
 
 //     CONSTRAINT fk_paper_board FOREIGN KEY (board_id) REFERENCES education_boards(education_board_id),
 //     -- CONSTRAINT fk_paper_subject FOREIGN KEY (subject_id) REFERENCES subjects(subject_id),
@@ -108,6 +109,7 @@ const getAcademicPaperById = async (paperId) => {
 
    const sql = `SELECT 
                     ap.*,
+                    ap.price as academic_paper_price,
                     eb.board_name,
                     pg.paper_group_title,
                     pg.price,
@@ -143,8 +145,8 @@ const createAcademicPaper = async (academicPaperData, userId) => {
    if (!academicPaperData.paper_group_id) throw new Error("paper group is required to create a new paper.")
    // if (!academicPaperData.school_id) throw new Error("school is required to create a new paper.")
 
-   const sql = `INSERT INTO academic_papers (paper_id, created_by, paper_title, paper_description, board_id, paper_year, difficulty_level, duration, total_marks, paper_image_path, is_premium, status, paper_group_id, school_id, topics) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-   const result = await query(sql, [academicPaperData.paper_id, userId, academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id || null, academicPaperData.paper_year || null, academicPaperData.difficulty_level, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, academicPaperData.paper_group_id, academicPaperData.school_id || null, JSON.stringify(academicPaperData.topics)]);
+   const sql = `INSERT INTO academic_papers (paper_id, created_by, paper_title, paper_description, board_id, paper_year, difficulty_level, duration, total_marks, paper_image_path, is_premium, status, paper_group_id, school_id, topics, price) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+   const result = await query(sql, [academicPaperData.paper_id, userId, academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id || null, academicPaperData.paper_year || null, academicPaperData.difficulty_level, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, academicPaperData.paper_group_id, academicPaperData.school_id || null, JSON.stringify(academicPaperData.topics), academicPaperData.price]);
    return result;
 }
 
@@ -162,8 +164,8 @@ const updateAcademicPaper = async (paperId, academicPaperData, userId) => {
    if (!academicPaperData.paper_group_id) throw new Error("paper group is required to update paper.")
    // if (!academicPaperData.school_id) throw new Error("school is required to update paper.")
 
-   const sql = `UPDATE academic_papers SET paper_title =?, paper_description =?, board_id =?, paper_year =?, difficulty_level =?, duration =?, total_marks =?, paper_image_path =?, is_premium =?, status =?, updated_by =?, paper_group_id =?, school_id =?, topics =? WHERE paper_id =?`;
-   const result = await query(sql, [academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id || null, academicPaperData.paper_year || null, academicPaperData.difficulty_level, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, userId, academicPaperData.paper_group_id, academicPaperData.school_id || null, JSON.stringify(academicPaperData.topics), paperId]);
+   const sql = `UPDATE academic_papers SET paper_title =?, paper_description =?, board_id =?, paper_year =?, difficulty_level =?, duration =?, total_marks =?, paper_image_path =?, is_premium =?, status =?, updated_by =?, paper_group_id =?, school_id =?, topics =?, price =? WHERE paper_id =?`;
+   const result = await query(sql, [academicPaperData.paper_title, academicPaperData.paper_description, academicPaperData.board_id || null, academicPaperData.paper_year || null, academicPaperData.difficulty_level, academicPaperData.duration, academicPaperData.total_marks, academicPaperData.paper_image_path, academicPaperData.is_premium, academicPaperData.status, userId, academicPaperData.paper_group_id, academicPaperData.school_id || null, JSON.stringify(academicPaperData.topics), academicPaperData.price, paperId]);
 
    if (!result.affectedRows) throw new Error(`paper with ${paperId} not found in updateAcademicPaper.`);
 

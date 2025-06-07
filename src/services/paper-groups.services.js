@@ -6,6 +6,7 @@ import { generateSignedUrl, uploadObject } from "./aws/s3.service.js";
 import { userPaperGroupAccessDao } from "../dao/user-paper-group-access.dao.js";
 import { convertPriceToCoins } from "../utils/priceToCoinConverter.js";
 import { revisionCoinsDao } from "../dao/revision-coins.dao.js";
+import { userAcademicPaperAccessDao } from "../dao/user-academic-paper-access.dao.js";
 
 const getAllPaperGroups = async (req) => {
     const paperGroups = await paperGroupDao.getAllPaperGroups();
@@ -14,9 +15,9 @@ const getAllPaperGroups = async (req) => {
 
 const getActivePaperGroups = async (req) => {
     const userId = req?.user?.user_id;
-    let finalResult = null
 
     const activePaperGroups = await paperGroupDao.getActivePaperGroups();
+    let finalResult = activePaperGroups;
 
     if (userId && activePaperGroups?.length > 0) {
         const paperGroupAccess = await userPaperGroupAccessDao.getUserPaperGroupAccess(userId);
@@ -26,17 +27,42 @@ const getActivePaperGroups = async (req) => {
                 if (currentPaperGroupAccess) {
                     return {
                         ...paper,
-                        is_purchased: true
+                        is_purchased: true //for paper group purchase (past paper)
                     }
                 } else {
-                    return paper
+                    return {
+                        ...paper,
+                        is_purchased: false
+                    }
                 }
             })
-        }else{
+        } else {
             finalResult = activePaperGroups
         }
     }
-    return userId ? finalResult : activePaperGroups;
+
+    if (userId && userAcademicPaperAccessDao) {
+        const academicPaperAccess = await userAcademicPaperAccessDao.getUserAcademicPaperAccess(userId);
+        if (academicPaperAccess?.length > 0) {
+            finalResult = finalResult.map(paper => {
+                const currentPaperGroupAccess = academicPaperAccess.find(access => access.paper_id === paper.paper_id)
+                if (currentPaperGroupAccess) {
+                    return {
+                        ...paper,
+                        is_academic_paper_purchased: true //for academic paper purchase (mock & assessment)
+                    }
+                } else {
+                    return {
+                        ...paper,
+                        is_academic_paper_purchased: false
+                    }
+                }
+            })
+        } else {
+            finalResult = finalResult
+        }
+    }
+    return finalResult;
 }
 
 const getPaperGroupById = async (req) => {
