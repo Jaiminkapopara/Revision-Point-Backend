@@ -220,6 +220,7 @@ const getActiveQuestionsByPaperId = async (paperId, userId) => {
         questionObject.hint = question?.hint_text
         questionObject.options = question?.options
         questionObject.blanks = question?.blanks
+        questionObject.marks = question?.marks
 
         if (question?.question_image) {
             questionObject.questionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.question_image)

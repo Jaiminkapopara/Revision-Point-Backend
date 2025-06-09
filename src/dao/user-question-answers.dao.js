@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 //     answer_id VARCHAR(255) PRIMARY KEY, 
 //     created_at DATETIME DEFAULT CURRENT_TIMESTAMP, 
 
+//     user_id VARCHAR(255) NOT NULL,
 //     attempt_id VARCHAR(255) NOT NULL,
 //     question_id VARCHAR(255) NOT NULL, 
 //     option_id VARCHAR(255) NULL,
@@ -12,7 +13,8 @@ import { v4 as uuidv4 } from 'uuid';
 //     is_correct TINYINT(1) DEFAULT 0,
 //     time_taken INT NULL,
 
-//     CONSTRAINT fk_answer_attempt FOREIGN KEY (attempt_id) REFERENCES user_question_attempts(attempt_id),
+//     CONSTRAINT fk_answer_user FOREIGN KEY (user_id) REFERENCES users(user_id),
+//     CONSTRAINT fk_answer_attempt FOREIGN KEY (attempt_id) REFERENCES user_paper_attempts(attempt_id),
 //     CONSTRAINT fk_user_answer_question FOREIGN KEY (question_id) REFERENCES questions(question_id), 
 //     CONSTRAINT fk_answer_option FOREIGN KEY (option_id) REFERENCES question_options(option_id)
 // );
@@ -37,8 +39,8 @@ const getUserQuestionAnswersByAttemptId = async (attemptId, userId) => {
 const createUserQuestionAnswer = async (questionAnswerData, userId) => {
     if (!questionAnswerData.attempt_id) throw new Error("attemptId is required to create a new question answer.");
     if (!questionAnswerData.question_id) throw new Error("questionId is required to create a new question answer.");
-    if (!questionAnswerData.option_id || !questionAnswerData.fill_in_blank_answer) throw new Error("optionId or fillInBlankAnswer is required to create a new question answer.");
-    if (!questionAnswerData.is_correct) throw new Error("isCorrect is required to create a new question answer.");
+    if (!questionAnswerData.option_id && !questionAnswerData.fill_in_blank_answer) throw new Error("optionId or fillInBlankAnswer is required to create a new question answer.");
+    if (questionAnswerData.is_correct === 0 && questionAnswerData.is_correct === 1) throw new Error("isCorrect is required to create a new question answer.");
     if (!questionAnswerData.time_taken) throw new Error("timeTaken is required to create a new question answer.");
     if (!userId) throw new Error("user id is required to create a new question answer.");
 

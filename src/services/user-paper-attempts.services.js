@@ -17,9 +17,16 @@ const getUserPaperAttemptsByPaperId = async (req) => {
 
 const createPaperAttempt = async (req) => {
     const userId = req.user.user_id;
-    const { paper_id } = req.body;
+    const { paperId } = req.params;
 
-    const userPaperAttempts = await userPaperAttemptsDao.createPaperAttempt({ paper_id }, userId);
+    const userPaperAttempts = await userPaperAttemptsDao.createPaperAttempt(paperId, userId);
+    return userPaperAttempts;
+}
+
+const getPaperAttemptAnalyticsByAttemptId = async (req) => {
+    const { attemptId } = req.params;
+
+    const userPaperAttempts = await userPaperAttemptsDao.getPaperAttemptAnalyticsByAttemptId(attemptId);
     return userPaperAttempts;
 }
 
@@ -27,4 +34,5 @@ export const userPaperAttemptsServices = {
     getUserPaperAttempts,
     getUserPaperAttemptsByPaperId,
     createPaperAttempt,
+    getPaperAttemptAnalyticsByAttemptId,
 }

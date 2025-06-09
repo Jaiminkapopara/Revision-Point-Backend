@@ -8044,3 +8044,977 @@
     "timestamp": "2025-06-06T17:38:19.274Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:06:54.054Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:06:55.172Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:07:26.560Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:07:27.500Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:08:04.282Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:08:05.235Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:08:45.046Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:08:46.024Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:12:14.071Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:12:14.994Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:12:24.802Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:12:25.638Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:12:36.045Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:12:36.964Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:17:04.464Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:17:05.336Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T07:17:34.658Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T07:17:35.539Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error optionId or fillInBlankAnswer is required to create a new question answer.",
+    "timestamp": "2025-06-08T10:28:35.762Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "optionId or fillInBlankAnswer is required to create a new question answer.",
+    "timestamp": "2025-06-08T10:28:35.763Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T10:31:14.833Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T10:31:15.931Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error isCorrect is required to create a new question answer.",
+    "timestamp": "2025-06-08T10:31:23.288Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "isCorrect is required to create a new question answer.",
+    "timestamp": "2025-06-08T10:31:23.291Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error isCorrect is required to create a new question answer.",
+    "timestamp": "2025-06-08T10:31:50.333Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "isCorrect is required to create a new question answer.",
+    "timestamp": "2025-06-08T10:31:50.333Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T10:32:35.672Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T10:32:36.566Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'user_id' in 'field list'",
+    "timestamp": "2025-06-08T10:32:43.125Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'user_id' in 'field list'",
+    "timestamp": "2025-06-08T10:32:43.126Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T10:35:14.300Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T10:35:15.755Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_attempt\" FOREIGN KEY (\"attempt_id\") REFERENCES \"user_question_attempts\" (\"attempt_id\"))",
+    "timestamp": "2025-06-08T10:37:59.983Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_attempt\" FOREIGN KEY (\"attempt_id\") REFERENCES \"user_question_attempts\" (\"attempt_id\"))",
+    "timestamp": "2025-06-08T10:37:59.985Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T10:41:19.458Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T10:41:20.322Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_attempt\" FOREIGN KEY (\"attempt_id\") REFERENCES \"user_question_attempts\" (\"attempt_id\"))",
+    "timestamp": "2025-06-08T10:41:26.006Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_attempt\" FOREIGN KEY (\"attempt_id\") REFERENCES \"user_question_attempts\" (\"attempt_id\"))",
+    "timestamp": "2025-06-08T10:41:26.008Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T10:42:12.520Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T10:42:13.419Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T10:43:04.465Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T10:43:05.318Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paper with a996eb67-07a1-4002-ab25-508c8823fdb6 not found in getAcademicPaperById ",
+    "timestamp": "2025-06-08T11:02:59.103Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paper with a996eb67-07a1-4002-ab25-508c8823fdb6 not found in getAcademicPaperById ",
+    "timestamp": "2025-06-08T11:02:59.104Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/academic-papers/a996eb67-07a1-4002-ab25-508c8823fdb6"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T16:58:07.122Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T16:58:09.134Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:03:57.474Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:03:58.391Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:04:36.218Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:04:45.703Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:18:53.818Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:18:56.386Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:27:35.498Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:27:36.374Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:28:12.577Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:28:13.478Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:28:58.053Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:28:59.192Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM user_question_answers WHERE attempt_id = 'e8795eb9-df9d-4237-a0c2-7102d3112' at line 5",
+    "timestamp": "2025-06-08T17:38:15.599Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM user_question_answers WHERE attempt_id = 'e8795eb9-df9d-4237-a0c2-7102d3112' at line 5",
+    "timestamp": "2025-06-08T17:38:15.600Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:39:54.554Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:39:57.374Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:39:58.709Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:39:58.711Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:40:53.959Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:40:53.960Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:43:25.387Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:43:26.225Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:43:51.860Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:43:51.862Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:44:16.567Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:44:17.549Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:44:24.055Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:44:24.057Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:45:22.994Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:45:23.948Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:45:34.546Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:45:34.547Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:47:10.888Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:47:11.813Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:47:22.745Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:47:23.588Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:47:30.485Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:47:30.487Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:48:22.623Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:48:23.591Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:48:27.975Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:48:31.044Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:48:37.043Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'revision_point.user_question_answers.answer_id'; this is incompatible with sql_mode=only_full_group_by",
+    "timestamp": "2025-06-08T17:48:37.045Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:50:01.626Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:50:02.546Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:51:22.165Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:51:23.075Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:51:30.036Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:51:30.843Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T17:53:59.543Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T17:54:00.398Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'jt.topic_name' in 'field list'",
+    "timestamp": "2025-06-08T17:54:05.322Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'jt.topic_name' in 'field list'",
+    "timestamp": "2025-06-08T17:54:05.324Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T18:16:05.505Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T18:16:06.548Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.topics' doesn't exist",
+    "timestamp": "2025-06-08T18:16:12.836Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.topics' doesn't exist",
+    "timestamp": "2025-06-08T18:16:12.841Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T18:16:46.139Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T18:16:47.003Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='",
+    "timestamp": "2025-06-08T18:16:54.062Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='",
+    "timestamp": "2025-06-08T18:16:54.064Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T18:18:08.738Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T18:18:09.568Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='",
+    "timestamp": "2025-06-08T18:18:17.121Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='",
+    "timestamp": "2025-06-08T18:18:17.123Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-08T18:20:47.334Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-08T18:20:48.272Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-08T18:37:33.904Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:12.004Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:12.385Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:12.598Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:12.599Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:15.299Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:15.300Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.023Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.023Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.124Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.683Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.683Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/questions/active/papers/6318ea28-b8e5-4ef1-90d9-97009eacae9b"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.831Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/e8795eb9-df9d-4237-a0c2-7102d31120a6/analytics"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.847Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.847Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/academic-papers/6318ea28-b8e5-4ef1-90d9-97009eacae9b"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.949Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-09T14:15:17.949Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/question-topics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-09T17:10:49.019Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-09T17:10:50.730Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-09T17:15:43.346Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-09T17:15:44.805Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-09T18:07:23.784Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-09T18:07:23.787Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_option\" FOREIGN KEY (\"option_id\") REFERENCES \"question_options\" (\"option_id\"))",
+    "timestamp": "2025-06-09T18:19:42.994Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_option\" FOREIGN KEY (\"option_id\") REFERENCES \"question_options\" (\"option_id\"))",
+    "timestamp": "2025-06-09T18:19:43.075Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_option\" FOREIGN KEY (\"option_id\") REFERENCES \"question_options\" (\"option_id\"))",
+    "timestamp": "2025-06-09T18:20:42.340Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Cannot add or update a child row: a foreign key constraint fails (\"revision_point\".\"user_question_answers\", CONSTRAINT \"fk_answer_option\" FOREIGN KEY (\"option_id\") REFERENCES \"question_options\" (\"option_id\"))",
+    "timestamp": "2025-06-09T18:20:42.340Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/user-question-answers"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-09T18:54:21.918Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-09T18:54:25.175Z",
+    "meta": {}
+}

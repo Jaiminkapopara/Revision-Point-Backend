@@ -8,7 +8,8 @@ const router = express.Router();
 
 router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.getUserPaperAttempts))
 router.get('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.getUserPaperAttemptsByPaperId))
-router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.createPaperAttempt))
+router.post('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.createPaperAttempt))
+router.get('/:attemptId/analytics', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.getPaperAttemptAnalyticsByAttemptId))
 
 
 export default router;
