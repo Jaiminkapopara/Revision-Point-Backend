@@ -15,7 +15,19 @@ import { v4 as uuidv4 } from 'uuid';
 const getUserPaperAttempts = async (userId) => {
     if (!userId) throw new Error("userId is required to get user paper attempts");
 
-    const sql = `SELECT * FROM user_paper_attempts WHERE user_id = ?`;
+    const sql = `SELECT 
+                  upa.*,
+                  ap.paper_title,
+                  ap.paper_description,
+                  ap.paper_id,
+                  pg.paper_group_id,
+                  pc.paper_category_id,
+                  pc.paper_type
+                FROM user_paper_attempts upa 
+                LEFT JOIN academic_papers ap ON upa.paper_id = ap.paper_id
+                LEFT JOIN paper_groups pg ON pg.paper_group_id = ap.paper_group_id
+                LEFT JOIN paper_categories pc ON pc.paper_category_id = pg.paper_category_id
+                WHERE upa.user_id = ?`;
     const result = await query(sql, [userId]);
     return result;
 }
@@ -125,7 +137,20 @@ const getPaperAttemptAnalyticsByAttemptId = async (attemptId) => {
                                             `
     const difficultyWiseGroupedAnalyticsResult = await query(difficultyWiseGroupedAnalytics, [attemptId]);
 
-    return { attemptResult, questionAnswerResult, topicWiseAnalyticsResult, difficultyWiseAnalyticsResult, overAllAnalyticsResult, difficultyWiseGroupedAnalyticsResult };
+    const scoredMarksAnalytics = `SELECT
+                                    SUM(q.marks) AS total_marks,
+                                    SUM(CASE WHEN uqa.is_correct = 1 THEN q.marks ELSE 0 END) AS scored_marks,
+                                    ROUND(
+                                      100.0 * SUM(CASE WHEN uqa.is_correct = 1 THEN q.marks ELSE 0 END) / SUM(q.marks),
+                                      2
+                                    ) AS percentage_score
+                                  FROM user_question_answers uqa
+                                  JOIN questions q ON uqa.question_id = q.question_id
+                                  WHERE uqa.attempt_id = ?;
+`
+    const scoredMarksAnalyticsResult = await query(scoredMarksAnalytics, [attemptId]);
+
+    return { attemptResult, questionAnswerResult, topicWiseAnalyticsResult, difficultyWiseAnalyticsResult, overAllAnalyticsResult, difficultyWiseGroupedAnalyticsResult, scoredMarksAnalyticsResult };
 }
 
 export const userPaperAttemptsDao = {

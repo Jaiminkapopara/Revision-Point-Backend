@@ -60,6 +60,13 @@ const getAcademicPaperById = async (req) => {
     return academicPaper;
 }
 
+const getPaperTypeByPaperId = async (req) => {
+    const { paperId } = req.params;
+
+    const paperType = await academicPapersDao.getPaperTypeByPaperId(paperId);
+    return paperType;
+}
+
 const createAcademicPaper = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
@@ -160,6 +167,7 @@ export const academicPapersServices = {
     getActiveAcademicPapers,
     getActiveAcademicPapersByGroupId,
     getAcademicPaperById,
+    getPaperTypeByPaperId,
     createAcademicPaper,
     updateAcademicPaper,
     deleteAcademicPaper,

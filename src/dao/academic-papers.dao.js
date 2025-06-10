@@ -132,7 +132,22 @@ const getAcademicPaperById = async (paperId) => {
    return result[0];
 }
 
-// TODO: attachment
+const getPaperTypeByPaperId = async (paperId) => {
+   if (!paperId) throw new Error("paperId is required to get paper type.");
+
+   const sql = `SELECT 
+                    pc.paper_type 
+                FROM academic_papers
+                LEFT JOIN paper_groups pg ON pg.paper_group_id = academic_papers.paper_group_id
+                LEFT JOIN paper_categories pc ON pc.paper_category_id = pg.paper_category_id
+                WHERE academic_papers.paper_id = ?`;
+   const result = await query(sql, [paperId]);
+
+   if (!result.length) throw new Error(`paper with ${paperId} not found in getPaperTypeByPaperId`);
+
+   return result[0].paper_type;
+}
+
 const createAcademicPaper = async (academicPaperData, userId) => {
    if (!academicPaperData.paper_title) throw new Error("paper title is required to create a new paper.");
    // if (!academicPaperData.board_id) throw new Error("boardId is required to create a new paper.");
@@ -150,7 +165,6 @@ const createAcademicPaper = async (academicPaperData, userId) => {
    return result;
 }
 
-// TODO: attachment
 const updateAcademicPaper = async (paperId, academicPaperData, userId) => {
    if (!paperId) throw new Error("paperId is required to update academicPaper.");
    if (!academicPaperData.paper_title) throw new Error("paper title is required to update academicPaper.");
@@ -190,6 +204,7 @@ export const academicPapersDao = {
    getActiveAcademicPapers,
    getActiveAcademicPapersByGroupId,
    getAcademicPaperById,
+   getPaperTypeByPaperId,
    createAcademicPaper,
    updateAcademicPaper,
    deleteAcademicPaper,
