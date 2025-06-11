@@ -64,11 +64,26 @@ const getPaperGroupById = async (paperGroupId) => {
   const result = await query(sql, [paperGroupId]);
 
   if (!result.length)
-    throw new Error(
-      `paper group with ${paperGroupId} not found in getPaperGroupById`
-    );
+    throw new Error(`paper group with ${paperGroupId} not found in getPaperGroupById`);
 
   return result[0];
+};
+
+const getPaperTypeByGroupId = async (paperGroupId) => {
+  if (!paperGroupId)
+    throw new Error("paperGroupId is required to get getPaperTypeByGroupId");
+
+  const sql = `SELECT 
+                    pc.paper_type
+                 FROM paper_groups pg
+                 LEFT JOIN paper_categories pc ON pc.paper_category_id = pg.paper_category_id
+                 WHERE pg.paper_group_id = ?`;
+  const result = await query(sql, [paperGroupId]);
+
+  if (!result.length)
+    throw new Error(`paper group with ${paperGroupId} not found in getPaperTypeByGroupId`);
+
+  return result[0].paper_type;
 };
 
 const createPaperGroup = async (groupData, useId) => {
@@ -146,6 +161,7 @@ export const paperGroupDao = {
   getAllPaperGroups,
   getActivePaperGroups,
   getPaperGroupById,
+  getPaperTypeByGroupId,
   createPaperGroup,
   updatePaperGroup,
   deletePaperGroup,

@@ -81,6 +81,17 @@ const getPaperGroupById = async (req) => {
     return paperGroup;
 }
 
+const getPaperTypeByGroupId = async (req) => {
+    const { paperGroupId } = req.params;
+
+    if (!paperGroupId) {
+        throw new Error("please provide a paperGroupId to get paper type by group id");
+    }
+
+    const paperType = await paperGroupDao.getPaperTypeByGroupId(paperGroupId);
+    return paperType;
+}
+
 const createPaperGroup = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
@@ -190,6 +201,7 @@ export const paperGroupsServices = {
     getAllPaperGroups,
     getActivePaperGroups,
     getPaperGroupById,
+    getPaperTypeByGroupId,
     createPaperGroup,
     updatePaperGroup,
     deletePaperGroup,

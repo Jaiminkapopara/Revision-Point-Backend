@@ -3,8 +3,8 @@ import { paperGroupsServices } from "../services/paper-groups.services.js"
 import { httpResponse } from "../utils/httpResponse.util.js"
 
 const getAllPaperGroups = async (req, res) => {
-    const result = await  paperGroupsServices.getAllPaperGroups(req)
-    httpResponse(req, res, HTTPStatusCode.Ok, "all paper group fetched successfully.", result)   
+    const result = await paperGroupsServices.getAllPaperGroups(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "all paper group fetched successfully.", result)
 }
 
 const getActivePaperGroups = async (req, res) => {
@@ -15,6 +15,11 @@ const getActivePaperGroups = async (req, res) => {
 const getPaperGroupById = async (req, res) => {
     const result = await paperGroupsServices.getPaperGroupById(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "paper group fetched successfully by paper group id.", result)
+}
+
+const getPaperTypeByGroupId = async (req, res) => {
+    const result = await paperGroupsServices.getPaperTypeByGroupId(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "paper type fetched successfully by paper group id.", result)
 }
 
 const createPaperGroup = async (req, res) => {
@@ -41,6 +46,7 @@ export const paperGroupsControllers = {
     getAllPaperGroups,
     getActivePaperGroups,
     getPaperGroupById,
+    getPaperTypeByGroupId,
     createPaperGroup,
     updatePaperGroup,
     deletePaperGroup,
