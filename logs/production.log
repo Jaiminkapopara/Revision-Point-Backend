@@ -9294,3 +9294,135 @@
     "timestamp": "2025-06-11T15:36:04.434Z",
     "meta": {}
 }
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-11T18:20:17.486Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-11T18:20:48.414Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-11T19:25:10.240Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-11T19:25:10.255Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-11T19:25:14.878Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-11T19:42:38.429Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-11T19:42:40.459Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-12T15:22:22.717Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-12T15:22:25.227Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-12T18:21:22.222Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-12T18:21:23.603Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-12T18:21:24.863Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-12T18:21:24.888Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-12T18:25:54.636Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-12T18:38:11.261Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-12T18:38:13.717Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error paperId is not defined",
+    "timestamp": "2025-06-12T18:38:32.888Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "paperId is not defined",
+    "timestamp": "2025-06-12T18:38:32.889Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/aa6b6583-584d-44f6-8c4c-ca7b5c20b13a/analytics"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-12T18:39:35.223Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-12T18:39:36.071Z",
+    "meta": {}
+}

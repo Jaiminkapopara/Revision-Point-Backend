@@ -27,7 +27,8 @@ const getUserPaperAttempts = async (userId) => {
                 LEFT JOIN academic_papers ap ON upa.paper_id = ap.paper_id
                 LEFT JOIN paper_groups pg ON pg.paper_group_id = ap.paper_group_id
                 LEFT JOIN paper_categories pc ON pc.paper_category_id = pg.paper_category_id
-                WHERE upa.user_id = ?`;
+                WHERE upa.user_id = ?
+                ORDER BY upa.created_at DESC`;
     const result = await query(sql, [userId]);
     return result;
 }
@@ -138,17 +139,18 @@ const getPaperAttemptAnalyticsByAttemptId = async (attemptId) => {
     const difficultyWiseGroupedAnalyticsResult = await query(difficultyWiseGroupedAnalytics, [attemptId]);
 
     const scoredMarksAnalytics = `SELECT
-                                    SUM(q.marks) AS total_marks,
-                                    SUM(CASE WHEN uqa.is_correct = 1 THEN q.marks ELSE 0 END) AS scored_marks,
-                                    ROUND(
-                                      100.0 * SUM(CASE WHEN uqa.is_correct = 1 THEN q.marks ELSE 0 END) / SUM(q.marks),
-                                      2
-                                    ) AS percentage_score
-                                  FROM user_question_answers uqa
-                                  JOIN questions q ON uqa.question_id = q.question_id
-                                  WHERE uqa.attempt_id = ?;
+                                  SUM(q.marks) AS total_marks,
+                                  SUM(CASE WHEN uqa.is_correct = 1 THEN q.marks ELSE 0 END) AS scored_marks,
+                                  ROUND(
+                                    100.0 * SUM(CASE WHEN uqa.is_correct = 1 THEN q.marks ELSE 0 END) /
+                                    NULLIF(SUM(q.marks), 0), 2
+                                  ) AS percentage_score
+                                FROM questions q
+                                LEFT JOIN user_question_answers uqa 
+                                  ON q.question_id = uqa.question_id AND uqa.attempt_id = ?
+                                WHERE q.paper_id = ?;  
 `
-    const scoredMarksAnalyticsResult = await query(scoredMarksAnalytics, [attemptId]);
+    const scoredMarksAnalyticsResult = await query(scoredMarksAnalytics, [attemptId, attemptResult[0].paper_id]);
 
     return { attemptResult, questionAnswerResult, topicWiseAnalyticsResult, difficultyWiseAnalyticsResult, overAllAnalyticsResult, difficultyWiseGroupedAnalyticsResult, scoredMarksAnalyticsResult };
 }
