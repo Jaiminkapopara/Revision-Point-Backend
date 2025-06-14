@@ -43,7 +43,7 @@ const getActiveAcademicPapersByGroupId = async (req) => {
         }
 
         const isPurchased = academicPaperAccess.find(access => access.paper_id === paper.paper_id)
-        if (isPurchased) {
+        if (isPurchased || Number(paper.price) === 0) {
             paper.is_academic_paper_purchased = true;
         } else {
             paper.is_academic_paper_purchased = false;
