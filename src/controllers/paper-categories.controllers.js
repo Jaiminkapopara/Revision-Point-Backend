@@ -22,6 +22,16 @@ const getPaperCategoryByPaperType = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "paper category fetched successfully by paper type.", result)
 }
 
+const getPaperCategoryByAgeGroup = async (req, res) => {
+    const result = await paperCategoriesServices.getPaperCategoryByAgeGroup(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "paper category fetched successfully by age group.", result)
+}
+
+const getAgeGroupPaperCategoryById = async (req, res) => {
+    const result = await paperCategoriesServices.getAgeGroupPaperCategoryById(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "paper category fetched successfully by age group id.", result)
+}
+
 const createPaperCategory = async (req, res) => {
     const result = await paperCategoriesServices.createPaperCategory(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "paper category created successfully", result)
@@ -42,6 +52,8 @@ export const paperCategoriesControllers = {
     getActivePaperCategories,
     getPaperCategoryById,
     getPaperCategoryByPaperType,
+    getPaperCategoryByAgeGroup,
+    getAgeGroupPaperCategoryById,
     createPaperCategory,
     updatePaperCategory,
     deletePaperCategory

@@ -52,6 +52,18 @@ const getPaperCategoryByPaperType = async (paperType) => {
     return result;
 }
 
+const getPaperCategoryByAgeGroup = async (ageGroup, paperType) => {
+    if (!ageGroup) throw new Error('ageGroup is required to get getPaperCategoryByAgeGroup')
+
+    let sql = `SELECT * FROM paper_categories WHERE age_group = ? AND status = 'active'`;
+    if (paperType) sql += ` AND paper_type = ?`;
+    const params = [ageGroup];
+    if (paperType) params.push(paperType);
+    const result = await query(sql, params);
+
+    return result;
+}
+
 const createPaperCategory = async (categoryData, useId) => {
     if (!categoryData.paper_category_title) throw new Error("paper category title is required to create a new paper category.");
     if (!categoryData.paper_type) throw new Error("paper type is required to create a new paper category.");
@@ -93,6 +105,7 @@ export const paperCategoriesDao = {
     getActivePaperCategories,
     getPaperCategoryById,
     getPaperCategoryByPaperType,
+    getPaperCategoryByAgeGroup,
     createPaperCategory,
     updatePaperCategory,
     deletePaperCategory,

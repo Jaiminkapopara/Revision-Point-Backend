@@ -6,10 +6,10 @@ import { v4 as uuidv4 } from 'uuid';
 
 const signUpService = async (req) => {
 
-    const { first_name, last_name, user_name, email, password, user_type, whatsapp_number } = req.body;
+    const { first_name, last_name, user_name, email, password, user_type, whatsapp_number, age_group } = req.body;
 
-    if (!first_name || !last_name || !user_name || !email || !password) {
-        throw new Error('firstName, lastName, username, email, and password are required');
+    if (!first_name || !last_name || !user_name || !email || !password || !age_group) {
+        throw new Error('firstName, lastName, username, email, age group and password are required');
     }
 
     // Check if user already exists with same mail
@@ -43,6 +43,7 @@ const signUpService = async (req) => {
         password: hashedPassword,
         user_type,
         whatsapp_number,
+        age_group,
         is_active: true,
     }
     const userResult = await userDao.createUser(updatedUser);

@@ -17,6 +17,7 @@ import { v4 as uuidv4 } from 'uuid';
 //     user_type ENUM('student', 'admin') NOT NULL DEFAULT 'student',
 //     status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',  
 //     whatsapp_number VARCHAR(20) UNIQUE,
+//     age_group ENUM('pre_11_+', '11_+', '13_+', '1_to_6') NOT NULL,
 
 //     CONSTRAINT uq_user_name UNIQUE (user_name), 
 //     CONSTRAINT uq_user_email UNIQUE (email),
@@ -57,12 +58,12 @@ const createUser = async (userData) => {
     if (!userData.userId) {
         throw new Error("user id is required to create user.");
     }
-    if (!userData.email || !userData.password || !userData.first_name || !userData.last_name || !userData.user_name || !userData.user_type) {
-        throw new Error("email, password, first name, and user name are required to create user.");
+    if (!userData.email || !userData.password || !userData.first_name || !userData.last_name || !userData.user_name || !userData.user_type || !userData.age_group) {
+        throw new Error("email, password, first name, last name, user name, user type and age group are required to create user.");
     }
 
-    const sql = `INSERT INTO users (user_id, email, password_hash, first_name, last_name, user_name, user_type, whatsapp_number) VALUES (?,?,?,?,?,?,?,?)`;
-    const result = await query(sql, [userId, userData.email, userData.password, userData.first_name, userData.last_name, userData.user_name, userData.user_type, userData.whatsapp_number]);
+    const sql = `INSERT INTO users (user_id, email, password_hash, first_name, last_name, user_name, user_type, whatsapp_number, age_group) VALUES (?,?,?,?,?,?,?,?,?)`;
+    const result = await query(sql, [userData.userId, userData.email, userData.password, userData.first_name, userData.last_name, userData.user_name, userData.user_type, userData.whatsapp_number, userData.age_group]);
     return result;
 }
 
