@@ -11166,3 +11166,279 @@
     "timestamp": "2025-06-22T16:06:06.292Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T13:26:33.445Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T13:26:34.621Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Incorrect date value: '' for column 'exam_date' at row 1",
+    "timestamp": "2025-06-23T14:38:36.275Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Incorrect date value: '' for column 'exam_date' at row 1",
+    "timestamp": "2025-06-23T14:38:36.348Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/schools/exam"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-23T16:11:34.365Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-23T16:11:56.516Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-23T16:12:19.856Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-23T16:12:37.418Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-23T16:12:39.122Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T16:18:05.441Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T16:18:08.450Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T16:18:09.418Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Assignment to constant variable.",
+    "timestamp": "2025-06-23T16:22:53.970Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Assignment to constant variable.",
+    "timestamp": "2025-06-23T16:22:53.971Z",
+    "meta": {
+        "ip": "::1",
+        "method": "PUT",
+        "url": "/api/schools/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Assignment to constant variable.",
+    "timestamp": "2025-06-23T16:23:47.225Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Assignment to constant variable.",
+    "timestamp": "2025-06-23T16:23:47.226Z",
+    "meta": {
+        "ip": "::1",
+        "method": "PUT",
+        "url": "/api/schools/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T16:25:21.993Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T16:25:24.152Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T16:27:53.904Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T16:27:54.830Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T16:29:07.783Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T16:29:08.680Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Error in generateSignedUrl:  Cannot read properties of null (reading 'includes')",
+    "timestamp": "2025-06-23T16:29:13.400Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:06:38.121Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:06:40.475Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Error in generateSignedUrl:  Cannot read properties of null (reading 'includes')",
+    "timestamp": "2025-06-23T17:06:49.631Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:10:09.832Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:10:10.665Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:10:14.391Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:10:15.993Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:11:00.282Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:11:01.189Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:12:10.699Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:12:11.618Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:12:53.502Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:12:54.585Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:14:08.044Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:14:08.902Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:35:04.359Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:35:05.344Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:37:04.622Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:37:05.429Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-23T17:37:27.479Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-23T17:37:28.368Z",
+    "meta": {}
+}

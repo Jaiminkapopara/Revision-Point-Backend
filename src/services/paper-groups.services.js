@@ -130,6 +130,8 @@ const updatePaperGroup = async (req) => {
 
     const existingPaperGroup = await paperGroupDao.getPaperGroupById(paperGroupId);
 
+    if (!existingPaperGroup) throw new Error(`Error while updating paper group.`);
+
     if (existingPaperGroup.paper_group_image_path) {
         paper_group_image_path = existingPaperGroup.paper_group_image_path
     }

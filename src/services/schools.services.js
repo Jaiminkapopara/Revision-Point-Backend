@@ -1,14 +1,32 @@
 import envKeys from "../config/env.config.js";
 import { schoolDao } from "../dao/schools.dao.js";
-import { uploadObject } from "./aws/s3.service.js";
+import { generateSignedUrl, uploadObject } from "./aws/s3.service.js";
 
 const getAllSchools = async (req) => {
     const schools = await schoolDao.getAllSchools();
+
+    if (schools?.length > 0) {
+        for (const school of schools) {
+            school.logo_url = school?.logo_path
+                ? await generateSignedUrl(envKeys.S3_BUCKET_NAME, school?.logo_path)
+                : null;
+        }
+    }
+
     return schools;
 }
 
 const getActiveSchools = async (req) => {
     const activeSchools = await schoolDao.getActiveSchools();
+
+    if (activeSchools?.length > 0) {
+        for (const school of activeSchools) {
+            school.logo_url = school?.logo_path
+                ? await generateSignedUrl(envKeys.S3_BUCKET_NAME, school?.logo_path)
+                : null;
+        }
+    }
+
     return activeSchools;
 }
 
@@ -52,12 +70,17 @@ const updateSchool = async (req) => {
     const userId = req.user.user_id;
     const file = req.file
     const { schoolId } = req.params;
-    const { school_name, school_description, logo_path, website_url, contact_number, contact_email, location, year_of_establishment, status } = req.body;
+    const { school_name, school_description, website_url, contact_number, contact_email, location, year_of_establishment, status } = req.body;
 
     if (!school_name || !status || !userId || !schoolId) {
         throw new Error("school title, status, school id and user id are required to update a school");
     }
 
+    const existingSchool = await schoolDao.getSchoolById(schoolId);
+
+    if (!existingSchool) throw new Error(`Error while updating school.`);
+
+    let temp_logo_path = existingSchool?.logo_path;
     if (file) {
         const fileName = file.originalname;
         const mimeType = file.mimetype;
@@ -65,10 +88,10 @@ const updateSchool = async (req) => {
         const key = `schools/${fileName}`;
 
         const uploadResult = await uploadObject(envKeys.S3_BUCKET_NAME, key, fileData);
-        logo_path = key;
+        temp_logo_path = key;
     }
 
-    const schoolData = { school_name, school_description, logo_path, website_url, contact_number, contact_email, location, year_of_establishment, status };
+    const schoolData = { school_name, school_description, logo_path: temp_logo_path, website_url, contact_number, contact_email, location, year_of_establishment, status };
     const result = await schoolDao.updateSchool(schoolId, schoolData, userId);
     return result;
 }
