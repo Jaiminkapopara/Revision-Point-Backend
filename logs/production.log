@@ -11442,3 +11442,695 @@
     "timestamp": "2025-06-23T17:37:28.368Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-24T03:59:10.615Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-24T03:59:14.976Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.136Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.137Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.233Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.235Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.248Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.250Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.473Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.473Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.477Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T04:24:29.481Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:50.745Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:50.746Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:50.746Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:50.751Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:53.877Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:54.275Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:54.276Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:54.278Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:54.278Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T14:18:54.279Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.408Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.409Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.508Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.509Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.509Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.515Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.515Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.517Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.520Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T15:42:42.521Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:14.244Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:16.074Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:17.582Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:17.582Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:17.603Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:17.603Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:18.132Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:18.132Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:18.203Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-24T17:28:18.204Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-25T16:09:20.731Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-25T16:09:22.737Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:34.197Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:34.199Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:34.635Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:34.636Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:35.300Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:35.301Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-25T18:02:51.509Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-25T18:02:51.510Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-25T18:02:51.511Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-25T18:02:51.513Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.523Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.524Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/exams/school/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.529Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.530Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.533Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.534Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/interview-tips/school/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.607Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:02:52.608Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/faqs/school/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-25T18:02:58.741Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:03:00.426Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-25T18:03:00.427Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-25T18:39:15.080Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-25T18:39:17.341Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-25T18:43:42.238Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-25T18:43:42.963Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T16:40:12.137Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T16:40:15.106Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T16:47:52.008Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T16:47:56.025Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T16:49:01.582Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T16:49:02.475Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:01:49.683Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:01:50.538Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:02:03.990Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:02:04.903Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:02:27.702Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:02:28.557Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:02:38.997Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:02:39.840Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:02:53.004Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:02:53.862Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:02:55.722Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:02:56.655Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:03:17.084Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:03:17.979Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-26T17:50:22.963Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'schools.school_name' in 'field list'",
+    "timestamp": "2025-06-26T17:52:06.711Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'schools.school_name' in 'field list'",
+    "timestamp": "2025-06-26T17:52:06.713Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/academic-papers/free/2082f000-69b3-45bd-ab12-fa0f07b10d0c/active"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T17:53:26.124Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T17:53:29.095Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-26T18:31:32.288Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-26T18:31:33.320Z",
+    "meta": {}
+}

@@ -28,7 +28,7 @@ const getActiveAcademicPapersByGroupId = async (req) => {
 
     const academicPaperAccess = await userAcademicPaperAccessDao.getUserAcademicPaperAccess(req.user.user_id)
 
-    for(const paper of activeAcademicPapers) {
+    for (const paper of activeAcademicPapers) {
         if (paper.paper_image_path) {
             paper.paper_image_path = await generateSignedUrl(envKeys.S3_BUCKET_NAME, paper.paper_image_path)
         }
@@ -65,6 +65,13 @@ const getPaperTypeByPaperId = async (req) => {
 
     const paperType = await academicPapersDao.getPaperTypeByPaperId(paperId);
     return paperType;
+}
+
+const getFreeActiveAcademicPapersBySchoolId = async (req) => {
+    const { schoolId } = req.params;
+
+    const freeActiveAcademicPapers = await academicPapersDao.getFreeActiveAcademicPapersBySchoolId(schoolId)
+    return freeActiveAcademicPapers;
 }
 
 const createAcademicPaper = async (req) => {
@@ -168,6 +175,7 @@ export const academicPapersServices = {
     getActiveAcademicPapersByGroupId,
     getAcademicPaperById,
     getPaperTypeByPaperId,
+    getFreeActiveAcademicPapersBySchoolId,
     createAcademicPaper,
     updateAcademicPaper,
     deleteAcademicPaper,

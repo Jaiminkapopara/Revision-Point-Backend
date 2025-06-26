@@ -148,6 +148,29 @@ const getPaperTypeByPaperId = async (paperId) => {
    return result[0].paper_type;
 }
 
+const getFreeActiveAcademicPapersBySchoolId = async (schoolId) => {
+   const sql = `SELECT 
+                    ap.*,
+                    eb.board_name,
+                    pg.paper_group_title,
+                    pg.paper_category_id,
+                    schools.school_name
+                 FROM academic_papers ap
+                 LEFT JOIN 
+                    education_boards eb 
+                    ON ap.board_id = eb.education_board_id
+                 LEFT JOIN 
+                    paper_groups pg
+                    ON pg.paper_group_id = ap.paper_group_id
+                 LEFT JOIN 
+                    schools
+                    ON schools.school_id = ap.school_id
+                 WHERE ap.school_id = ? AND ap.is_premium = 0
+                 ORDER BY ap.created_at DESC`;
+   const result = await query(sql, schoolId);
+   return result;
+}
+
 const createAcademicPaper = async (academicPaperData, userId) => {
    if (!academicPaperData.paper_title) throw new Error("paper title is required to create a new paper.");
    // if (!academicPaperData.board_id) throw new Error("boardId is required to create a new paper.");
@@ -205,6 +228,7 @@ export const academicPapersDao = {
    getActiveAcademicPapersByGroupId,
    getAcademicPaperById,
    getPaperTypeByPaperId,
+   getFreeActiveAcademicPapersBySchoolId,
    createAcademicPaper,
    updateAcademicPaper,
    deleteAcademicPaper,

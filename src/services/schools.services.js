@@ -38,6 +38,12 @@ const getSchoolById = async (req) => {
     }
 
     const school = await schoolDao.getSchoolById(schoolId);
+
+    if (school) {
+        school.logo_url = school?.logo_path
+            ? await generateSignedUrl(envKeys.S3_BUCKET_NAME, school?.logo_path)
+            : null;
+    }
     return school;
 }
 
