@@ -22,9 +22,21 @@ const getPaperAttemptAnalyticsByAttemptId = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "paper attempt analytics fetched successfully.", result)
 }
 
+const getLeaderBoard = async (req, res) => {
+    const result = await userPaperAttemptsServices.getLeaderBoard(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "leader board fetched successfully.", result)
+}
+
+const checkUserAlreadyAttemptedPaper = async (req, res) => {
+    const result = await userPaperAttemptsServices.checkUserAlreadyAttemptedPaper(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "user already attempted paper.", result)
+}
+
 export const userPaperAttemptsControllers = {
     getUserPaperAttempts,
     getUserPaperAttemptsByPaperId,
     createPaperAttempt,
     getPaperAttemptAnalyticsByAttemptId,
+    getLeaderBoard,
+    checkUserAlreadyAttemptedPaper
 }

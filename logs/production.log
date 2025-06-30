@@ -12134,3 +12134,725 @@
     "timestamp": "2025-06-26T18:31:33.320Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-27T16:03:31.671Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: Got timeout reading communication packets",
+    "timestamp": "2025-06-27T16:03:44.008Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-27T16:06:51.494Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-27T16:06:52.635Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.015Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.017Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.197Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.198Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.882Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.882Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.891Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.892Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.899Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.899Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/schools/exams/school/2082f000-69b3-45bd-ab12-fa0f07b10d0c"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.902Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-27T16:33:27.905Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-28T15:41:12.479Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-06-28T15:41:13.112Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-28T15:42:15.613Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-28T15:42:17.818Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-29T06:50:36.618Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-29T06:50:46.743Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-29T09:41:47.999Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-29T11:36:25.110Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-29T11:36:25.237Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-06-29T11:36:25.297Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error",
+    "timestamp": "2025-06-29T11:36:31.281Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error",
+    "timestamp": "2025-06-29T11:36:32.441Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "",
+    "timestamp": "2025-06-29T11:36:32.693Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error",
+    "timestamp": "2025-06-29T11:36:37.883Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "",
+    "timestamp": "2025-06-29T11:36:38.371Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "",
+    "timestamp": "2025-06-29T11:36:39.291Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:04.607Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:05.034Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-groups/active"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:05.237Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:06.260Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:06.260Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/paper-categories/paper-type/past_paper"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:06.594Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:06.594Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/coins/user"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "getaddrinfo ENOTFOUND mysql-19195b50-inveitro-7e11.i.aivencloud.com",
+    "timestamp": "2025-06-29T13:26:06.607Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/users/0ca63b93-4c0d-44ce-bab8-22a59b19247a"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:10:35.449Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:10:37.055Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:32:36.753Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:32:37.929Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:35:16.923Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:35:17.819Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:36:11.774Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:36:12.675Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:36:19.975Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:36:20.826Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:36:45.920Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:36:46.848Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:37:10.563Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:37:11.481Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-06-30T16:45:52.826Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'u.name' in 'field list'",
+    "timestamp": "2025-06-30T16:51:36.010Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'u.name' in 'field list'",
+    "timestamp": "2025-06-30T16:51:36.019Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:58:06.641Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "MySQL Connection Error: Error: connect ETIMEDOUT",
+    "timestamp": "2025-06-30T16:58:06.850Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T16:58:21.678Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T16:58:22.962Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:27:08.414Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:27:09.746Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank,\n                              u.user_id,\n                              u.u' at line 2",
+    "timestamp": "2025-06-30T17:27:52.180Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank,\n                              u.user_id,\n                              u.u' at line 2",
+    "timestamp": "2025-06-30T17:27:52.188Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:29:22.090Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:29:23.825Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\n                            FROM user_paper_attempts upa\n                  ' at line 11",
+    "timestamp": "2025-06-30T17:29:33.611Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\n                            FROM user_paper_attempts upa\n                  ' at line 11",
+    "timestamp": "2025-06-30T17:29:33.617Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:31:19.099Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:31:20.371Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:32:49.453Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:32:50.496Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Unknown column 'scored_marks' in 'window order by'",
+    "timestamp": "2025-06-30T17:33:09.394Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unknown column 'scored_marks' in 'window order by'",
+    "timestamp": "2025-06-30T17:33:09.397Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:34:12.555Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:34:13.694Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:35:10.470Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:35:11.576Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:35:31.850Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:35:33.042Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:46:46.469Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:46:49.148Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\nFROM (\n  SELECT\n    u.user_id,\n    u.user_name,\n    COUNT(*) AS total_attem' at line 8",
+    "timestamp": "2025-06-30T17:46:58.965Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\nFROM (\n  SELECT\n    u.user_id,\n    u.user_name,\n    COUNT(*) AS total_attem' at line 8",
+    "timestamp": "2025-06-30T17:46:58.969Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:49:05.120Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:49:08.921Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\nFROM (\n  SELECT\n    u.user_id,\n    u.user_name,\n    COUNT(*) AS total_attem' at line 8",
+    "timestamp": "2025-06-30T17:49:33.342Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\nFROM (\n  SELECT\n    u.user_id,\n    u.user_name,\n    COUNT(*) AS total_attem' at line 8",
+    "timestamp": "2025-06-30T17:49:33.344Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\nFROM (\n  SELECT\n    u.user_id,\n    u.user_name,\n    COUNT(*) AS total_attem' at line 8",
+    "timestamp": "2025-06-30T17:50:05.247Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank\nFROM (\n  SELECT\n    u.user_id,\n    u.user_name,\n    COUNT(*) AS total_attem' at line 8",
+    "timestamp": "2025-06-30T17:50:05.269Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/user-paper-attempts/9e0c3129-b5d2-4b44-99ef-6c0a9e1d991b/leader-board"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T17:50:33.261Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T17:50:34.334Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:17:03.585Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:17:04.983Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:17:25.455Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:17:26.476Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:17:43.935Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:17:44.921Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:17:53.047Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:17:54.120Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:18:03.253Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:18:04.141Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:18:26.177Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:18:27.179Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-06-30T18:18:39.010Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-06-30T18:18:40.336Z",
+    "meta": {}
+}

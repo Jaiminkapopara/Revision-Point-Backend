@@ -10,6 +10,7 @@ router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorization
 router.get('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.getUserPaperAttemptsByPaperId))
 router.post('/:paperId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.createPaperAttempt))
 router.get('/:attemptId/analytics', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.getPaperAttemptAnalyticsByAttemptId))
-
+router.get('/:paperId/leader-board', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.getLeaderBoard))
+router.get('/:paperId/check-user-already-attempted', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(userPaperAttemptsControllers.checkUserAlreadyAttemptedPaper))
 
 export default router;

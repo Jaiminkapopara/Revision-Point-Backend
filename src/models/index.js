@@ -363,3 +363,35 @@
 //     CONSTRAINT fk_response_pg FOREIGN KEY (paper_group_id) REFERENCES paper_groups(paper_group_id),
 //     CONSTRAINT fk_payment_response_user FOREIGN KEY (user_id) REFERENCES users(user_id)
 // );
+
+
+
+// COURSE ENROLLMENT RELATED
+
+// CREATE TABLE enrollments (
+//     enrollment_id    UUID PRIMARY KEY DEFAULT UUID(),
+//     user_id          UUID REFERENCES users(user_id),
+//     course_id        VARCHAR(100) NOT NULL,  -- from your JSON (e.g. "year5-sunday-2025")
+//     course_title     VARCHAR(255),           -- optional (duplicate from JSON for reporting)
+//     paid_amount      INT NOT NULL,           -- in cents/paisa
+//     currency         VARCHAR(10) DEFAULT 'GBP',
+//     zoom_link        TEXT,                   -- optional: add if dynamic
+//     enrolled_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+//     status           VARCHAR(20) DEFAULT 'success', -- success | failed | refunded
+//     payment_method   VARCHAR(50),            -- stripe/razorpay/paypal/etc
+//     transaction_id   VARCHAR(255),           -- from payment gateway
+//     notes            TEXT
+//   );
+  
+// CREATE TABLE payments (
+//     payment_id       UUID PRIMARY KEY DEFAULT UUID(),
+//     enrollment_id    UUID REFERENCES enrollments(enrollment_id),
+//     amount           INT NOT NULL,
+//     currency         VARCHAR(10) DEFAULT 'GBP',
+//     payment_method   VARCHAR(50),
+//     status           VARCHAR(20),  -- success | failed | refunded
+//     transaction_id   VARCHAR(255),
+//     paid_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+//     raw_response     JSONB           -- store Stripe/Razorpay raw response (optional)
+//   );
+  
