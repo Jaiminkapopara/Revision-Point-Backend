@@ -12856,3 +12856,253 @@
     "timestamp": "2025-06-30T18:18:40.336Z",
     "meta": {}
 }
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T17:19:31.404Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T17:19:33.645Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:09:28.227Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:09:29.599Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:10:41.884Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:10:42.899Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:11:18.010Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:11:22.063Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:11:23.035Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:11:49.825Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:11:50.801Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:12:19.137Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:12:20.013Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:12:27.764Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:12:28.704Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:12:59.178Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:13:00.450Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:13:28.246Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:13:29.197Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:14:01.504Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:14:03.813Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:14:39.256Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:14:40.180Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:14:59.062Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:14:59.932Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:15:19.058Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:15:20.296Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error first_name is required to create contact.",
+    "timestamp": "2025-07-01T18:18:36.234Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "first_name is required to create contact.",
+    "timestamp": "2025-07-01T18:18:36.237Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/contacts/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error first_name is required to create contact.",
+    "timestamp": "2025-07-01T18:19:14.898Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "first_name is required to create contact.",
+    "timestamp": "2025-07-01T18:19:14.898Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/contacts/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:20:17.807Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:20:20.954Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.contacts' doesn't exist",
+    "timestamp": "2025-07-01T18:20:33.033Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.contacts' doesn't exist",
+    "timestamp": "2025-07-01T18:20:33.035Z",
+    "meta": {
+        "ip": "::1",
+        "method": "POST",
+        "url": "/api/contacts/"
+    }
+}
+{
+    "level": "ERROR",
+    "message": "Unhandled Async Error Table 'revision_point.contacts' doesn't exist",
+    "timestamp": "2025-07-01T18:50:12.164Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Table 'revision_point.contacts' doesn't exist",
+    "timestamp": "2025-07-01T18:50:13.267Z",
+    "meta": {
+        "ip": "::1",
+        "method": "GET",
+        "url": "/api/contacts/"
+    }
+}
+{
+    "level": "INFO",
+    "message": "Server running on http://localhost:5000",
+    "timestamp": "2025-07-01T18:51:43.507Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "MySQL Database Connected Successfully!",
+    "timestamp": "2025-07-01T18:51:45.418Z",
+    "meta": {}
+}
