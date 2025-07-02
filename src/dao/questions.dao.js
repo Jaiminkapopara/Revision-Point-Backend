@@ -276,6 +276,115 @@ const getQuestionById = async (questionId) => {
     return result[0];
 }
 
+const getLastQuestion = async () => {
+
+    const sql = `SELECT 
+                     q.*,
+                     qs.solution_image,
+                     qe.equation_image,
+                     qh.hint_text,
+                     
+                     -- Subquery for Options JSON Array
+                     COALESCE((
+                         SELECT JSON_ARRAYAGG(
+                             JSON_OBJECT(
+                                 'option_id', qo.option_id,
+                                 'option_text', qo.option_text,
+                                 'option_image', qo.option_image,
+                                 'is_correct', qo.is_correct
+                             )
+                         ) 
+                         FROM question_options qo 
+                         WHERE qo.question_id = q.question_id
+                     ), null) AS options,
+                     
+                     -- Subquery for Blanks JSON Array
+                     COALESCE((
+                         SELECT JSON_ARRAYAGG(
+                             JSON_OBJECT(
+                                 'answer_id', qb.answer_id,
+                                 'answer_text', qb.answer_text,
+                                 'sequence_number', qb.sequence_number
+                             )
+                         ) 
+                         FROM fill_in_blank_answers qb 
+                         WHERE qb.question_id = q.question_id
+                     ), null) AS blanks
+                 
+                 FROM questions q
+                 LEFT JOIN question_solutions qs ON qs.question_id = q.question_id
+                 LEFT JOIN question_equations qe ON qe.question_id = q.question_id
+                 LEFT JOIN question_hints qh ON qh.question_id = q.question_id
+                 ORDER BY q.created_at DESC
+                 LIMIT 1
+                    `
+    const result = await query(sql);
+
+    if (!result.length) throw new Error("No questions available in getLastQuestion.");
+
+    const finalResult = []
+
+    for (const question of result) {
+        const questionObject = {}
+
+        questionObject.questionId = question?.question_id
+        questionObject.questionText = question?.question_text
+        questionObject.questionImage = question?.question_image
+        questionObject.questionType = question?.question_type
+        questionObject.questionFormat = 'text'
+        questionObject.questionLevel = question?.difficulty_level
+        questionObject.timeLimit = question?.time_limit
+        questionObject.paperId = question?.paper_id
+        questionObject.topics = question?.topic_ids
+        questionObject.status = question?.status
+        questionObject.solutionImage = question?.solution_image
+        questionObject.equation = question?.equation_image
+        questionObject.hint = question?.hint_text
+        questionObject.options = question?.options
+        questionObject.blanks = question?.blanks
+        questionObject.marks = question?.marks
+
+        if (question?.question_image) {
+            questionObject.questionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.question_image)
+            questionObject.questionFormat = 'image'
+        }
+
+        if (question?.solution_image) {
+            questionObject.solutionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.solution_image)
+        }
+
+        if (question?.equation_image) {
+            questionObject.equation = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.equation_image)
+        }
+
+        if (question?.options?.length > 0) {
+            await Promise.all(question.options.map(async (option) => {
+                if (option.option_image) {
+                    option.image = await generateSignedUrl(envKeys.S3_BUCKET_NAME, option.option_image)
+                    option.format = 'image'
+                } else {
+                    option.text = option.option_text
+                    option.format = 'text'
+                    option.isCorrect = option.is_correct
+                }
+                option.optionId = option.option_id
+            }))
+        }
+
+        if (question?.blanks?.length > 0) {
+            await Promise.all(question.blanks.map(async (blank) => {
+                blank.answerText = blank.answer_text
+                blank.sequenceNumber = blank.sequence_number
+                blank.answerId = blank.answer_id
+            }))
+        }
+
+        finalResult.push(questionObject)
+    }
+
+    return finalResult;
+}
+
 const createQuestion = async (questionData, userId) => {
     if (!questionData.questionId) throw new Error("questionId is required to create question")
     if (!questionData.question_text && !questionData.question_image) throw new Error("question text or image is required to create a new question");
@@ -341,6 +450,7 @@ export const questionsDao = {
     getActiveQuestionsByPaperId,
     getAllQuestionsWithDetailsByPaperId,
     getQuestionById,
+    getLastQuestion,
     createQuestion,
     updateQuestion,
     deleteQuestion,

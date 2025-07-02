@@ -58,6 +58,11 @@ const getQuestionById = async (req) => {
     return question;
 }
 
+const getLastQuestion = async (req) => {
+    const question = await questionsDao.getLastQuestion();
+    return question;
+}
+
 const createQuestion = async (req) => {
     const userId = req.user.user_id;
     const questionId = uuidv4();
@@ -186,6 +191,7 @@ export const questionsServices = {
     getActiveQuestionsByPaperId,
     getAllQuestionsWithDetailsByPaperId,
     getQuestionById,
+    getLastQuestion,
     createQuestion,
     updateQuestion,
     deleteQuestion,

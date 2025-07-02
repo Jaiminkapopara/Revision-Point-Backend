@@ -16,6 +16,7 @@ const router = express.Router();
 router.get("/papers/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getAllQuestionsByPaperId))
 router.get("/active/papers/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getActiveQuestionsByPaperId))
 router.get("/all/papers/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getAllQuestionsWithDetailsByPaperId))
+router.get("/last", asyncHandler(questionsControllers.getLastQuestion))
 router.get("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getQuestionById))
 router.post("/", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], upload.any(), asyncHandler(questionsControllers.createQuestion))
 router.put("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.updateQuestion))

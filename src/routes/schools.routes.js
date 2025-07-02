@@ -10,7 +10,7 @@ const upload = multer();
 const router = express.Router();
 
 router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(schoolsControllers.getAllSchools))
-router.get('/active', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(schoolsControllers.getActiveSchools))
+router.get('/active', asyncHandler(schoolsControllers.getActiveSchools))
 router.get('/:schoolId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(schoolsControllers.getSchoolById))
 router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN)), upload.single('logo_path[]')], asyncHandler(schoolsControllers.createSchool))
 router.put("/:schoolId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN)), upload.single('logo_path[]')], asyncHandler(schoolsControllers.updateSchool))

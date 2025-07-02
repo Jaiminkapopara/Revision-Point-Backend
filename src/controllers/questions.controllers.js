@@ -3,8 +3,8 @@ import { questionsServices } from "../services/questions.services.js"
 import { httpResponse } from "../utils/httpResponse.util.js"
 
 const getAllQuestionsByPaperId = async (req, res) => {
-    const result = await  questionsServices.getAllQuestionsByPaperId(req)
-    httpResponse(req, res, HTTPStatusCode.Ok, "all question fetched successfully.", result)   
+    const result = await questionsServices.getAllQuestionsByPaperId(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "all question fetched successfully.", result)
 }
 
 const getActiveQuestionsByPaperId = async (req, res) => {
@@ -20,6 +20,11 @@ const getAllQuestionsWithDetailsByPaperId = async (req, res) => {
 const getQuestionById = async (req, res) => {
     const result = await questionsServices.getQuestionById(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "question fetched successfully by id.", result)
+}
+
+const getLastQuestion = async (req, res) => {
+    const result = await questionsServices.getLastQuestion(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "last question fetched successfully.", result)
 }
 
 const createQuestion = async (req, res) => {
@@ -47,6 +52,7 @@ export const questionsControllers = {
     getActiveQuestionsByPaperId,
     getAllQuestionsWithDetailsByPaperId,
     getQuestionById,
+    getLastQuestion,
     createQuestion,
     updateQuestion,
     deleteQuestion,
