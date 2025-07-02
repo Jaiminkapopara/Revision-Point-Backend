@@ -6,8 +6,8 @@ import { questionTopicsControllers } from "../controllers/question-topics.contro
 
 const router = express.Router();
 
-router.get('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionTopicsControllers.getAllQuestionTopics))
-router.get('/active', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionTopicsControllers.getActiveQuestionTopics))
+router.get('/', asyncHandler(questionTopicsControllers.getAllQuestionTopics))
+router.get('/active', asyncHandler(questionTopicsControllers.getActiveQuestionTopics))
 router.get('/:topicId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionTopicsControllers.getQuestionTopicById))
 router.post('/', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionTopicsControllers.createQuestionTopic))
 router.put('/:topicId', [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionTopicsControllers.updateQuestionTopic))
