@@ -13250,3 +13250,27 @@
     "timestamp": "2025-07-02T16:28:01.754Z",
     "meta": {}
 }
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-07-02T17:33:43.950Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-07-02T17:33:45.169Z",
+    "meta": {}
+}
+{
+    "level": "ERROR",
+    "message": "Reconnecting to the database. Attempts remaining:",
+    "timestamp": "2025-07-02T17:34:01.022Z",
+    "meta": {}
+}
+{
+    "level": "INFO",
+    "message": "Generated JWT token for user Bro (jaiminkapopara.it20@scet.ac.in)",
+    "timestamp": "2025-07-02T17:44:48.598Z",
+    "meta": {}
+}

@@ -1,6 +1,19 @@
 import app from './app.js';
 import envKeys from './src/config/env.config.js';
+import query from './src/helpers/query.helper.js';
 import logger from './src/utils/logger.util.js';
+import cron from 'node-cron';
+
+// ✅ Cron job every 5 min
+cron.schedule("*/5 * * * *", async () => {
+    console.log("⏰ Cron job triggered:", new Date().toISOString());
+    try {
+      const [rows] = await query("SELECT 1");
+      console.log("✅ MySQL ping successful:", rows);
+    } catch (err) {
+      console.error("❌ MySQL ping failed:", err.message);
+    }
+  });
 
 //  🚀 Start Express Server
 const server = app.listen(envKeys.PORT, () => {
