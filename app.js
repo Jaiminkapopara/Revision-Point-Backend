@@ -13,7 +13,7 @@ const app = express();
 app.set('trust proxy', true);
 
 // CORS Setup
-const allowedOrigins = ['http://localhost:3000', 'https://revision-point.vercel.app'];
+const allowedOrigins = ['http://localhost:3000', 'https://revision-point.vercel.app', 'https://revisionpoint.com'];
 
 app.use(cors({
     origin: function (origin, callback) {
@@ -51,7 +51,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev')); // HTTP request logging
 // app.options('*', cors());
 app.options('*', cors({
-  origin: ['https://revision-point.vercel.app'],
+  origin: ['https://revision-point.vercel.app', 'https://revisionpoint.com'],
   credentials: true
 }));
 
