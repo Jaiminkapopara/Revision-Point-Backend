@@ -29,6 +29,7 @@ const getUserBookmarkQuestions = async (userId) => {
     const sql = `SELECT 
                          q.*,
                          qs.solution_image,
+                         qs.solution_text,
                          qe.equation_image,
                          qh.hint_text,
                          
@@ -83,6 +84,7 @@ const getUserBookmarkQuestions = async (userId) => {
             questionObject.topics = question?.topic_ids
             questionObject.status = question?.status
             questionObject.solutionImage = question?.solution_image
+            questionObject.solutionText = question?.solution_text            
             questionObject.equation = question?.equation_image
             questionObject.hint = question?.hint_text
             questionObject.options = question?.options

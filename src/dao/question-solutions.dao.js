@@ -10,7 +10,8 @@ import { v4 as uuidv4 } from 'uuid';
 //     updated_by VARCHAR(255) NULL,
 
 //     question_id VARCHAR(255) NOT NULL, 
-//     solution_image VARCHAR(255) NOT NULL,
+//     solution_image VARCHAR(255) NULL,
+//     solution_text TEXT NULL,
 
 //     CONSTRAINT fk_solution_created_by FOREIGN KEY (created_by) REFERENCES users(user_id),  
 //     CONSTRAINT fk_solution_updated_by FOREIGN KEY (updated_by) REFERENCES users(user_id),  
@@ -30,22 +31,22 @@ const getSolutionByQuestionId = async (questionId) => {
 
 const createSolution = async (solutionData, userId) => {
     if (!solutionData.question_id) throw new Error("questionId is required to create a solution.");
-    if (!solutionData.solution_image) throw new Error("solution image is required to create a solution.");
+    if (!solutionData.solution_image && !solutionData.solution_text) throw new Error("solution image or solution text is required to create a solution.");
     if (!userId) throw new Error("created by userId is required to create a solution.");
 
-    const sql = `INSERT INTO question_solutions (solution_id, question_id, solution_image, created_by) VALUES (?,?,?,?)`;
-    const result = await query(sql, [uuidv4(), solutionData.question_id, solutionData.solution_image, userId]);
+    const sql = `INSERT INTO question_solutions (solution_id, question_id, solution_image, solution_text, created_by) VALUES (?,?,?,?)`;
+    const result = await query(sql, [uuidv4(), solutionData.question_id, solutionData.solution_image, solutionData.solution_text, userId]);
     return result;
 }
 
 const updateSolution = async (solutionId, solutionData, userId) => {
     if (!solutionId) throw new Error("solutionId is required to update solution.");
     if (!solutionData.question_id) throw new Error("questionId is required to update a solution.");
-    if (!solutionData.solution_image) throw new Error("solution image is required to update a solution.");
+    if (!solutionData.solution_image && !solutionData.solution_text) throw new Error("solution image or solution text is required to update a solution.");
     if (!userId) throw new Error("updated by userId is required to update a solution.");
 
-    const sql = `UPDATE question_solutions SET question_id =?, solution_image =?, updated_by =? WHERE solution_id =?`;
-    const result = await query(sql, [solutionData.question_id, solutionData.solution_image, userId, solutionId]);
+    const sql = `UPDATE question_solutions SET question_id =?, solution_image =?, solution_text =?, updated_by =? WHERE solution_id =?`;
+    const result = await query(sql, [solutionData.question_id, solutionData.solution_image, solutionData.solution_text, userId, solutionId]);
 
     if (!result.affectedRows) throw new Error(`solution with ${solutionId} not found in updateSolution.`);
     
