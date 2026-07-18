@@ -8,6 +8,23 @@ import { userAccessPaper } from "../middlewares/user-access-paper.middleware.js"
 
 const upload = multer();
 
+// Dedicated uploader for CSV bulk import (kept in memory, capped at 5MB).
+const csvUpload = multer({ limits: { fileSize: 5 * 1024 * 1024 } });
+
+// Wrap multer so its errors become a friendly 400 instead of a generic 500.
+const csvUploadHandler = (req, res, next) => {
+    csvUpload.single("file")(req, res, (err) => {
+        if (err) {
+            const message =
+                err.code === "LIMIT_FILE_SIZE"
+                    ? "CSV file is too large (maximum 5MB)."
+                    : `File upload error: ${err.message}`;
+            return res.status(400).json({ success: false, message, errors: [], totalRows: 0 });
+        }
+        next();
+    });
+};
+
 const router = express.Router();
 
 // removed from first 3 routes
@@ -19,6 +36,7 @@ router.get("/all/papers/:paperId", [asyncHandler(authenticationHandler), asyncHa
 router.get("/last", asyncHandler(questionsControllers.getLastQuestion))
 router.get("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getQuestionById))
 router.post("/", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], upload.any(), asyncHandler(questionsControllers.createQuestion))
+router.post("/bulk/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], csvUploadHandler, asyncHandler(questionsControllers.bulkCreateQuestions))
 router.put("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.updateQuestion))
 router.delete("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.deleteQuestion))
 router.put("/:questionId/status", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.updateQuestionStatus))

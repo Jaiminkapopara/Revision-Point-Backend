@@ -47,6 +47,23 @@ const updateQuestionStatus = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "question status updated successfully", result)
 }
 
+const bulkCreateQuestions = async (req, res) => {
+    const result = await questionsServices.bulkCreateQuestions(req)
+
+    // Validation failure: respond with a structured 400 so the UI can render
+    // exactly what to fix. No questions were written to the database.
+    if (!result?.ok) {
+        return res.status(HTTPStatusCode.BadRequest).json({
+            success: false,
+            message: result?.message || "CSV validation failed. No questions were imported.",
+            errors: result?.errors || [],
+            totalRows: result?.totalRows ?? 0,
+        })
+    }
+
+    httpResponse(req, res, HTTPStatusCode.Ok, `${result.inserted} question(s) imported successfully.`, result)
+}
+
 export const questionsControllers = {
     getAllQuestionsByPaperId,
     getActiveQuestionsByPaperId,
@@ -56,5 +73,6 @@ export const questionsControllers = {
     createQuestion,
     updateQuestion,
     deleteQuestion,
-    updateQuestionStatus
+    updateQuestionStatus,
+    bulkCreateQuestions
 }

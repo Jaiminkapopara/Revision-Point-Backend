@@ -16,4 +16,32 @@ const query = async (sql, values, retries = 3) => {
     }
 }
 
+/**
+ * Run a set of queries inside a single transaction.
+ * The callback receives a dedicated connection; use `connection.query(sql, values)`
+ * for every statement so they share the same transaction. The transaction is
+ * committed if the callback resolves and rolled back if it throws.
+ *
+ * @param {(connection: import('mysql2/promise').PoolConnection) => Promise<any>} callback
+ * @returns {Promise<any>} whatever the callback returns
+ */
+export const withTransaction = async (callback) => {
+    const connection = await promisePool.getConnection();
+    try {
+        await connection.beginTransaction();
+        const result = await callback(connection);
+        await connection.commit();
+        return result;
+    } catch (error) {
+        try {
+            await connection.rollback();
+        } catch (rollbackError) {
+            logger.error("Error while rolling back transaction:", rollbackError);
+        }
+        throw error;
+    } finally {
+        connection.release();
+    }
+};
+
 export default query;

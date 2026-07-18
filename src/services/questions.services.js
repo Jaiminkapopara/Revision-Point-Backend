@@ -5,8 +5,13 @@ import { questionOptionsDao } from "../dao/question-options.dao.js";
 import { questionSolutionsDao } from "../dao/question-solutions.dao.js";
 import { questionsDao } from "../dao/questions.dao.js";
 import { fillInBlankDao } from "../dao/fill-in-blank-answers.dao.js";
+import { questionTopicsDao } from "../dao/question-topics.dao.js";
+import { academicPapersDao } from "../dao/academic-papers.dao.js";
 import { v4 as uuidv4 } from 'uuid';
 import { uploadObject } from "./aws/s3.service.js";
+import { parseCsvToObjects } from "../utils/csvParser.util.js";
+import { validateHeaders, validateQuestionCsv } from "../utils/questionCsvValidator.util.js";
+import logger from "../utils/logger.util.js";
 
 const getAllQuestionsByPaperId = async (req) => {
     const { paperId } = req.params;
@@ -191,6 +196,104 @@ const updateQuestionStatus = async (req) => {
     return updatedQuestionStatus;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Bulk question import from CSV
+// ─────────────────────────────────────────────────────────────────────────────
+
+const MAX_BULK_ROWS = 500;
+
+const fileLevelError = (message) => ({ ok: false, message, errors: [], totalRows: 0 });
+
+const bulkCreateQuestions = async (req) => {
+    const userId = req.user?.user_id;
+    const { paperId } = req.params;
+    const file = req.file;
+
+    if (!userId) throw new Error("userId is required to bulk create questions.");
+    if (!paperId) return fileLevelError("A paper is required to import questions into.");
+
+    if (!file) {
+        return fileLevelError("Please choose a CSV file to upload.");
+    }
+
+    const looksLikeCsv =
+        /\.csv$/i.test(file.originalname || "") ||
+        ["text/csv", "application/csv", "application/vnd.ms-excel", "text/plain"].includes(file.mimetype);
+    if (!looksLikeCsv) {
+        return fileLevelError("The uploaded file must be a .csv file.");
+    }
+
+    // Make sure the target paper actually exists before touching anything.
+    try {
+        await academicPapersDao.getAcademicPaperById(paperId);
+    } catch (error) {
+        return fileLevelError("The paper you are importing into could not be found.");
+    }
+
+    const csvText = file.buffer.toString("utf-8");
+    const parsed = parseCsvToObjects(csvText);
+
+    // Cheap structural checks before hitting the database.
+    const headerErrors = validateHeaders(parsed.headers);
+    if (headerErrors.length) {
+        return {
+            ok: false,
+            message: "Your CSV columns don't match the required format. Nothing was imported.",
+            errors: headerErrors,
+            totalRows: 0,
+        };
+    }
+    if (parsed.rows.length === 0) {
+        return fileLevelError("Your CSV has a header row but no question rows.");
+    }
+    if (parsed.rows.length > MAX_BULK_ROWS) {
+        return fileLevelError(`You can import up to ${MAX_BULK_ROWS} questions at a time. Your file has ${parsed.rows.length} rows.`);
+    }
+
+    // Build a case-insensitive topic-name -> topic-id lookup.
+    const topics = await questionTopicsDao.getAllQuestionTopics();
+    const topicMap = new Map();
+    topics.forEach((topic) => {
+        topicMap.set(String(topic.topic_name).trim().toLowerCase(), topic.topic_id);
+    });
+
+    // The manual form only allows multiple blanks for past papers; mirror that
+    // rule here when we can determine the paper type (fail open otherwise).
+    let paperType = null;
+    try {
+        paperType = await academicPapersDao.getPaperTypeByPaperId(paperId);
+    } catch (error) {
+        paperType = null;
+    }
+
+    // Validate the WHOLE file first and collect ALL problems, so the admin can
+    // fix everything in one pass. Nothing is written unless the file is clean.
+    const { questions, errors } = validateQuestionCsv(parsed, topicMap, { paperType });
+
+    if (errors.length) {
+        return {
+            ok: false,
+            message: `We found ${errors.length} problem${errors.length > 1 ? "s" : ""} in your CSV. Nothing was imported — please fix the row(s) below and upload again.`,
+            errors,
+            totalRows: parsed.rows.length,
+        };
+    }
+
+    // File is valid: insert everything in a single transaction.
+    const result = await questionsDao.bulkInsertQuestions(paperId, questions, userId);
+
+    // Best-effort: archive the original CSV to S3 for audit/history.
+    // A failure here must not fail the request — the questions are already saved.
+    try {
+        const archiveKey = `academic-papers/${paperId}/bulk-uploads/${uuidv4()}-${file.originalname}`;
+        await uploadObject(envKeys.S3_BUCKET_NAME, archiveKey, file.buffer, file.mimetype);
+    } catch (archiveError) {
+        logger.error("Bulk question CSV archive to S3 failed (questions were still imported):", archiveError);
+    }
+
+    return { ok: true, inserted: result.inserted, totalRows: parsed.rows.length };
+};
+
 export const questionsServices = {
     getAllQuestionsByPaperId,
     getActiveQuestionsByPaperId,
@@ -200,5 +303,6 @@ export const questionsServices = {
     createQuestion,
     updateQuestion,
     deleteQuestion,
-    updateQuestionStatus
+    updateQuestionStatus,
+    bulkCreateQuestions
 }

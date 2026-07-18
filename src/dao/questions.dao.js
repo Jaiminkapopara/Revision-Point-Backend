@@ -1,4 +1,4 @@
-import query from "../helpers/query.helper.js";
+import query, { withTransaction } from "../helpers/query.helper.js";
 import { v4 as uuidv4 } from 'uuid';
 import { generateSignedUrl } from "../services/aws/s3.service.js";
 import envKeys from "../config/env.config.js";
@@ -451,6 +451,78 @@ const updateQuestionStatus = async (questionId, status, userId) => {
     return result;
 }
 
+/**
+ * Insert many fully-validated questions (with their options / blanks / solution / hint)
+ * for a single paper inside one transaction. Either every question is created or none is.
+ *
+ * @param {string} paperId
+ * @param {Array<object>} questions - normalized question objects produced by the service layer
+ * @param {string} userId
+ * @returns {Promise<{ inserted: number, questionIds: string[] }>}
+ */
+const bulkInsertQuestions = async (paperId, questions, userId) => {
+    if (!paperId) throw new Error("paperId is required to bulk insert questions.");
+    if (!Array.isArray(questions) || questions.length === 0) throw new Error("questions are required to bulk insert questions.");
+    if (!userId) throw new Error("userId is required to bulk insert questions.");
+
+    return withTransaction(async (connection) => {
+        const questionIds = [];
+
+        for (const question of questions) {
+            const questionId = uuidv4();
+
+            await connection.query(
+                `INSERT INTO questions (question_id, created_by, question_text, question_image, question_type, difficulty_level, time_limit, paper_id, topic_ids, status, marks) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+                [
+                    questionId,
+                    userId,
+                    question.question_text,
+                    null,
+                    question.question_type,
+                    question.difficulty_level,
+                    question.time_limit,
+                    paperId,
+                    JSON.stringify(question.topic_ids || []),
+                    question.status || "active",
+                    question.marks,
+                ]
+            );
+
+            for (const option of question.options || []) {
+                await connection.query(
+                    `INSERT INTO question_options (option_id, created_by, question_id, option_text, option_image, is_correct) VALUES (?,?,?,?,?,?)`,
+                    [uuidv4(), userId, questionId, option.text, null, option.is_correct ? 1 : 0]
+                );
+            }
+
+            for (const answer of question.answers || []) {
+                await connection.query(
+                    `INSERT INTO fill_in_blank_answers (answer_id, created_by, question_id, answer_text, sequence_number) VALUES (?,?,?,?,?)`,
+                    [uuidv4(), userId, questionId, answer.answer_text, answer.sequence_number]
+                );
+            }
+
+            if (question.solution_text) {
+                await connection.query(
+                    `INSERT INTO question_solutions (solution_id, question_id, solution_image, solution_text, created_by) VALUES (?,?,?,?,?)`,
+                    [uuidv4(), questionId, null, question.solution_text, userId]
+                );
+            }
+
+            if (question.hint) {
+                await connection.query(
+                    `INSERT INTO question_hints (hint_id, created_by, question_id, hint_text) VALUES (?,?,?,?)`,
+                    [uuidv4(), userId, questionId, question.hint]
+                );
+            }
+
+            questionIds.push(questionId);
+        }
+
+        return { inserted: questionIds.length, questionIds };
+    });
+};
+
 export const questionsDao = {
     getAllQuestionsByPaperId,
     getActiveQuestionsByPaperId,
@@ -460,5 +532,6 @@ export const questionsDao = {
     createQuestion,
     updateQuestion,
     deleteQuestion,
-    updateQuestionStatus
+    updateQuestionStatus,
+    bulkInsertQuestions
 };
