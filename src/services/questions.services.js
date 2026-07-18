@@ -95,6 +95,8 @@ const createQuestion = async (req) => {
     const createdQuestion = await questionsDao.createQuestion({ ...questionData, question_image }, userId);
 
     const solutionImage = req.files.find(file => file.fieldname.startsWith("solutionImage"));
+    const solutionText = req.body.solutionText;
+    let solution_image;
     if (solutionImage) {
         const fileName = solutionImage.originalname;
         const mimeType = solutionImage.mimetype;
@@ -102,9 +104,10 @@ const createQuestion = async (req) => {
         const key = `academic-papers/${req.body.paperId}/${questionId}/solution-${fileName}`;
 
         const uploadResult = await uploadObject(envKeys.S3_BUCKET_NAME, key, fileData);
-        const solution_image = key;
-
-        const createSolution = await questionSolutionsDao.createSolution({ question_id: questionId, solution_image: solution_image }, userId)
+        solution_image = key;
+    }
+    if (solution_image || solutionText) {
+        const createSolution = await questionSolutionsDao.createSolution({ question_id: questionId, solution_image: solution_image, solution_text: solutionText }, userId)
     }
 
     const equation = req.files.find(file => file.fieldname.startsWith("equation"));
@@ -120,7 +123,7 @@ const createQuestion = async (req) => {
         const createSolution = await questionEquationsDao.createEquations({ question_id: questionId, equation_image: equation_image }, userId)
     }
 
-    await Promise.all(JSON.parse(req.body.options).map(async (option) => {
+    await Promise.all(JSON.parse(req.body.options || '[]').map(async (option) => {
         const optionImageKey = `option-image-${option.sequenceNumber}`
         const optionImage = req.files.find(file => file.fieldname.startsWith(optionImageKey))
 
@@ -140,11 +143,13 @@ const createQuestion = async (req) => {
 
     }))
 
-    await Promise.all(JSON.parse(req.body.fillInBlanks).map(async (fill) => {
+    await Promise.all(JSON.parse(req.body.fillInBlanks || '[]').map(async (fill) => {
         const createFillInBlank = await fillInBlankDao.createFillInBlank({ question_id: questionId, answer_text: fill.text, sequence_number: fill.sequenceNumber }, userId)
     }))
 
-    const createHint = await questionHintsDao.createHint({ question_id: questionId, hint_text: req.body.hint }, userId)
+    if (req.body.hint) {
+        const createHint = await questionHintsDao.createHint({ question_id: questionId, hint_text: req.body.hint }, userId)
+    }
 
     return createdQuestion;
 }

@@ -34,7 +34,7 @@ const createSolution = async (solutionData, userId) => {
     if (!solutionData.solution_image && !solutionData.solution_text) throw new Error("solution image or solution text is required to create a solution.");
     if (!userId) throw new Error("created by userId is required to create a solution.");
 
-    const sql = `INSERT INTO question_solutions (solution_id, question_id, solution_image, solution_text, created_by) VALUES (?,?,?,?)`;
+    const sql = `INSERT INTO question_solutions (solution_id, question_id, solution_image, solution_text, created_by) VALUES (?,?,?,?,?)`;
     const result = await query(sql, [uuidv4(), solutionData.question_id, solutionData.solution_image, solutionData.solution_text, userId]);
     return result;
 }

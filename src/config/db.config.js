@@ -8,6 +8,8 @@ const pool = mysql.createPool({
     connectionLimit: 10,
     supportBigNumbers: true,
     bigNumberStrings: true,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000,
 });
 // console.log("envKeys.DB_CONNECTION", envKeys.DB_CONNECTION)
 
