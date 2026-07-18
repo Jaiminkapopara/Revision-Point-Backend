@@ -7,27 +7,24 @@ import { verifyToken } from "../utils/jwt.util.js";
  */
 export const authenticationHandler = (req, res, next) => {
     try {
-        const token = req.cookies.token;
-        const user = req.cookies.user;
+        // Accept the token from the cookie (works when same-site) OR from the
+        // Authorization: Bearer header (works cross-site / in every browser).
+        // In production the app and API are on different sites, so the cookie is
+        // blocked and the header is what actually carries the token.
+        const cookieToken = req.cookies.token;
         const authHeader = req.headers['authorization'];
-        let finalToken;
+        let finalToken = cookieToken || null;
 
-        if (token || user) {
-            if (!token && !user) {
-                res.clearCookie('token');
-                res.clearCookie('user');
-                return res.status(401).json({ success: false, message: "No token provided." });
+        if (!finalToken && authHeader) {
+            const [bearer, headerToken] = authHeader.split(" ");
+            if (bearer?.toLowerCase() === "bearer" && headerToken) {
+                finalToken = headerToken;
             }
-            finalToken = token;
-        } else if (authHeader) {
-            const [bearer, token] = authHeader.split(" ");
-            if (!token || bearer.toLowerCase() !== "bearer") {
-                return res.status(401).json({ success: false, message: "Invalid token format." });
-            }
-            finalToken = token;
         }
 
         if (!finalToken) {
+            res.clearCookie('token');
+            res.clearCookie('user');
             return res.status(401).json({ success: false, message: "No token provided." });
         }
 

@@ -1,6 +1,24 @@
 import { HTTPStatusCode } from "../constant/httpsStatusCode.js"
 import { authServices } from "../services/auth.services.js"
 import { httpResponse } from "../utils/httpResponse.util.js"
+import envKeys from "../config/env.config.js"
+import { environment } from "../constant/environments.js"
+
+// In production the web app and API live on different sites over HTTPS, which
+// needs SameSite=None + Secure for the cookie to be sent cross-site.
+// In local dev everything is http://localhost (same-site, no HTTPS), where the
+// browser DROPS Secure/None cookies — so use Lax + non-secure there. Without
+// this, the auth cookie is never stored locally and the first request after
+// login fails with "No token provided", logging the user straight back out.
+const isProduction =
+    envKeys.ENV === environment.PRODUCTION || process.env.NODE_ENV === environment.PRODUCTION;
+
+const THIRTY_DAYS_MS = 1000 * 60 * 60 * 24 * 30;
+
+const authCookieOptions = {
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+};
 
 const userSignUp = async (req, res) => {
     const result = await authServices.signUpService(req)
@@ -23,52 +41,35 @@ const userSignIn = async (req, res) => {
     }
 
     res.cookie('token', token, {
+        ...authCookieOptions,
         httpOnly: true,
-        secure: true,
-        sameSite: 'none',
-        maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
+        maxAge: THIRTY_DAYS_MS, // 30 days
     });
 
     res.cookie('user', JSON.stringify(user), {
-        secure: true,
-        sameSite: "none",
-        maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
+        ...authCookieOptions, // not httpOnly so the frontend can read the user cookie
+        maxAge: THIRTY_DAYS_MS, // 30 days
     });
 
-    // res.cookie('token', token, {
-    //     httpOnly: true,
-    //     secure: true,
-    //     // sameSite: "strict", // CSRF protection
-    //     sameSite: "none", 
-    //     maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-    //     // domain: '.revision-point.vercel.app', // send cookie to specific domain
-    //     // path: "/", // Available across entire app
-    // });
-
-    // res.cookie('user', JSON.stringify(user), {
-    //     // httpOnly: true, (not httpOnly so frontend can read)
-    //     secure: true,
-    //     // sameSite: "strict", // CSRF protection
-    //     sameSite: "none", 
-    //     maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days
-    //     // domain: '.revision-point.vercel.app', // send cookie to specific domain
-    //     // path: "/", // Available across entire app
-    // });
-
-    httpResponse(req, res, HTTPStatusCode.Ok, "Sign in successful.", user)
+    // Also return the token in the body. The web app and API are on different
+    // sites in production (revisionpoint.com vs onrender.com), so the cookie is
+    // a third-party cookie that browsers block. The frontend stores this token
+    // and sends it as an Authorization: Bearer header, which is not subject to
+    // cookie policies and works in every browser.
+    httpResponse(req, res, HTTPStatusCode.Ok, "Sign in successful.", { ...user, token })
 }
 
 const userSignOut = async (req, res) => {
+    // Clearing options must match how the cookies were set, or the browser
+    // won't remove them.
     res.cookie('token', "", {
+        ...authCookieOptions,
         httpOnly: true,
-        secure: true,
-        sameSite: 'None',
         expires: new Date(0),
     });
 
     res.cookie('user', "", {
-        secure: true,
-        sameSite: "None",
+        ...authCookieOptions,
         expires: new Date(0),
     });
     httpResponse(req, res, HTTPStatusCode.Ok, "Sign out successful.")
