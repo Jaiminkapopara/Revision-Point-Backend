@@ -86,11 +86,45 @@ const MULTI_VALUE_SEPARATOR = "|";
 const MAX_TEXT_LENGTH = 255;
 const ALLOWED_IMAGE_EXTENSIONS = BULK_IMPORT_LIMITS.ALLOWED_IMAGE_EXTENSIONS;
 
-const splitMultiValue = (value) =>
-    String(value || "")
-        .split(MULTI_VALUE_SEPARATOR)
-        .map((part) => part.trim())
-        .filter((part) => part.length > 0);
+// Split on the multi-value separator '|', but treat any '|' inside a math span
+// (\( ... \) or \[ ... \]) as literal. '|' is valid LaTeX (absolute value /
+// norms, e.g. \(|x| = 5\)), so without this an answer like "\(|x|\)" would be
+// wrongly torn into separate values. Non-math strings (topics, option numbers,
+// plain answers) are unaffected — they contain no delimiters to skip over.
+export const splitMultiValue = (value) => {
+    const str = String(value || "");
+    const parts = [];
+    let buffer = "";
+    let mathClose = null; // closing delimiter we're waiting for, or null when outside math
+
+    for (let i = 0; i < str.length; i++) {
+        const pair = str.slice(i, i + 2);
+
+        if (!mathClose && (pair === "\\(" || pair === "\\[")) {
+            mathClose = pair === "\\(" ? "\\)" : "\\]";
+            buffer += pair;
+            i++; // consumed both delimiter chars
+            continue;
+        }
+        if (mathClose && pair === mathClose) {
+            mathClose = null;
+            buffer += pair;
+            i++;
+            continue;
+        }
+
+        const ch = str[i];
+        if (ch === MULTI_VALUE_SEPARATOR && !mathClose) {
+            parts.push(buffer);
+            buffer = "";
+            continue;
+        }
+        buffer += ch;
+    }
+    parts.push(buffer);
+
+    return parts.map((part) => part.trim()).filter((part) => part.length > 0);
+};
 
 // Basename of an admin-typed reference (they may include a folder path).
 const basenameOf = (value) => {
