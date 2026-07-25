@@ -130,8 +130,10 @@ const getAllQuestionsWithDetailsByPaperId = async (paperId, userId) => {
                 } else {
                     option.text = option.option_text
                     option.format = 'text'
-                    option.isCorrect = option.is_correct
                 }
+                // isCorrect must be set for BOTH text and image options, otherwise
+                // a correct image option is treated as wrong by review/grading.
+                option.isCorrect = option.is_correct
                 option.optionId = option.option_id
             }))
         }
@@ -247,8 +249,10 @@ const getActiveQuestionsByPaperId = async (paperId, userId) => {
                 } else {
                     option.text = option.option_text
                     option.format = 'text'
-                    option.isCorrect = option.is_correct
                 }
+                // isCorrect must be set for BOTH text and image options, otherwise
+                // a correct image option is treated as wrong by review/grading.
+                option.isCorrect = option.is_correct
                 option.optionId = option.option_id
             }))
         }
@@ -371,8 +375,10 @@ const getLastQuestion = async () => {
                 } else {
                     option.text = option.option_text
                     option.format = 'text'
-                    option.isCorrect = option.is_correct
                 }
+                // isCorrect must be set for BOTH text and image options, otherwise
+                // a correct image option is treated as wrong by review/grading.
+                option.isCorrect = option.is_correct
                 option.optionId = option.option_id
             }))
         }
@@ -464,20 +470,25 @@ const bulkInsertQuestions = async (paperId, questions, userId) => {
     if (!paperId) throw new Error("paperId is required to bulk insert questions.");
     if (!Array.isArray(questions) || questions.length === 0) throw new Error("questions are required to bulk insert questions.");
     if (!userId) throw new Error("userId is required to bulk insert questions.");
+    // The service assigns and pre-uploads images against these ids, so they must
+    // exist before we open the transaction (otherwise S3 keys and DB rows diverge).
+    for (const question of questions) {
+        if (!question.question_id) throw new Error("every question must have a question_id before bulk insert.");
+    }
 
     return withTransaction(async (connection) => {
         const questionIds = [];
 
         for (const question of questions) {
-            const questionId = uuidv4();
+            const questionId = question.question_id;
 
             await connection.query(
                 `INSERT INTO questions (question_id, created_by, question_text, question_image, question_type, difficulty_level, time_limit, paper_id, topic_ids, status, marks) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
                 [
                     questionId,
                     userId,
-                    question.question_text,
-                    null,
+                    question.question_text || null,
+                    question.question_image || null,
                     question.question_type,
                     question.difficulty_level,
                     question.time_limit,
@@ -491,7 +502,7 @@ const bulkInsertQuestions = async (paperId, questions, userId) => {
             for (const option of question.options || []) {
                 await connection.query(
                     `INSERT INTO question_options (option_id, created_by, question_id, option_text, option_image, is_correct) VALUES (?,?,?,?,?,?)`,
-                    [uuidv4(), userId, questionId, option.text, null, option.is_correct ? 1 : 0]
+                    [uuidv4(), userId, questionId, option.text || null, option.image || null, option.is_correct ? 1 : 0]
                 );
             }
 
@@ -502,10 +513,10 @@ const bulkInsertQuestions = async (paperId, questions, userId) => {
                 );
             }
 
-            if (question.solution_text) {
+            if (question.solution_text || question.solution_image) {
                 await connection.query(
                     `INSERT INTO question_solutions (solution_id, question_id, solution_image, solution_text, created_by) VALUES (?,?,?,?,?)`,
-                    [uuidv4(), questionId, null, question.solution_text, userId]
+                    [uuidv4(), questionId, question.solution_image || null, question.solution_text || null, userId]
                 );
             }
 

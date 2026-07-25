@@ -1,6 +1,5 @@
 import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { getSignedUrl as awsGetSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { PassThrough } from 'stream';
 import { s3Services } from '../../config/aws.config.js';
 import logger from "../../utils/logger.util.js";
 
@@ -35,16 +34,17 @@ export const getObject = async (bucketName, key) => {
 
 export const uploadObject = async (bucketName, key, body, mimetype) => {
     try {
-        const stream = new PassThrough();
-        stream.push(body);
-        stream.end();
+        // Pass the Buffer directly so ContentLength is exact. The previous
+        // PassThrough + stream.readableLength approach under-reported the length
+        // for larger buffers, which could truncate or hang the upload.
+        const buffer = Buffer.isBuffer(body) ? body : Buffer.from(body);
 
         const command = new PutObjectCommand({
             Bucket: bucketName,
             Key: key,
-            Body: stream,
-            ContentLength: stream.readableLength,
-            ContentType: mimetype,
+            Body: buffer,
+            ContentLength: buffer.length,
+            ...(mimetype ? { ContentType: mimetype } : {}),
         });
 
         const response = await s3Services.s3Client.send(command);
