@@ -458,6 +458,131 @@ const updateQuestionStatus = async (questionId, status, userId) => {
 }
 
 /**
+ * Transactionally update a question and reconcile every one of its child rows.
+ *
+ * Referential safety is the whole point of this function:
+ *   - `user_question_answers.option_id` and `user_question_attempts.selected_option_id`
+ *     are RESTRICT foreign keys onto `question_options`. So options are reconciled
+ *     BY option_id — existing options are UPDATED in place (their id, and therefore
+ *     every answer/attempt that points at it, survives), brand-new options are
+ *     INSERTED, and a removed option is DELETED only if nothing references it. A
+ *     removed-but-referenced option aborts the whole update with a clear message.
+ *   - Blanks have no external references, so they are replaced wholesale.
+ *   - Solution and hint are single optional rows: upserted, or deleted when cleared.
+ *   - The base `questions` row is only ever UPDATED, never deleted, so the question_id
+ *     (referenced by answers/attempts) is stable.
+ *
+ * Images are already resolved to their final S3 keys by the service BEFORE this runs;
+ * this function only writes those keys and never talks to S3. Either the whole update
+ * commits or nothing does.
+ *
+ * @param {string} questionId
+ * @param {object} data - { question, options[], blanks[], solution|null, hint|null }
+ * @param {string} userId
+ * @returns {Promise<{ ok: true }>}
+ */
+const updateQuestionWithDetails = async (questionId, data, userId) => {
+    if (!questionId) throw new Error("questionId is required to update question");
+    if (!userId) throw new Error("userId is required to update question.");
+
+    const q = data?.question;
+    if (!q) throw new Error("question data is required to update question.");
+    if (!q.paper_id) throw new Error("paperId is required to update question.");
+    if (!q.question_text && !q.question_image) throw new Error("question text or image is required to update question.");
+    if (!q.question_type) throw new Error("question type is required to update question.");
+    if (!q.difficulty_level) throw new Error("difficulty level is required to update question.");
+    if (!q.topic_ids) throw new Error("topic ids are required to update question.");
+    if (!q.status) throw new Error("status is required to update question.");
+    if (q.marks === undefined || q.marks === null || q.marks === "") throw new Error("marks are required to update question.");
+
+    return withTransaction(async (connection) => {
+        // Lock the question row and confirm it exists before touching anything.
+        const [existingRows] = await connection.query(`SELECT question_id FROM questions WHERE question_id = ? FOR UPDATE`, [questionId]);
+        if (!existingRows.length) throw new Error(`Question with ID ${questionId} not found`);
+
+        // 1) Base question row.
+        await connection.query(
+            `UPDATE questions SET question_text = ?, question_image = ?, question_type = ?, difficulty_level = ?, time_limit = ?, topic_ids = ?, updated_by = ?, status = ?, marks = ? WHERE question_id = ?`,
+            [q.question_text || null, q.question_image || null, q.question_type, q.difficulty_level, q.time_limit ?? null, q.topic_ids, userId, q.status, q.marks, questionId]
+        );
+
+        // 2) Options — reconcile by option_id so referenced rows are never deleted.
+        const [existingOptionRows] = await connection.query(`SELECT option_id FROM question_options WHERE question_id = ?`, [questionId]);
+        const existingOptionIds = new Set(existingOptionRows.map((row) => row.option_id));
+        const incomingOptions = Array.isArray(data.options) ? data.options : [];
+        const keptIds = new Set(incomingOptions.map((option) => option.option_id).filter((id) => id && existingOptionIds.has(id)));
+        const removedIds = [...existingOptionIds].filter((id) => !keptIds.has(id));
+
+        if (removedIds.length) {
+            const placeholders = removedIds.map(() => "?").join(",");
+            const [answerRefs] = await connection.query(`SELECT DISTINCT option_id AS id FROM user_question_answers WHERE option_id IN (${placeholders})`, removedIds);
+            const [attemptRefs] = await connection.query(`SELECT DISTINCT selected_option_id AS id FROM user_question_attempts WHERE selected_option_id IN (${placeholders})`, removedIds);
+            if (answerRefs.length || attemptRefs.length) {
+                throw new Error("An option can't be deleted because students have already answered it. You can edit its text/image or mark it incorrect, but options that have been answered can't be removed.");
+            }
+            await connection.query(`DELETE FROM question_options WHERE option_id IN (${placeholders})`, removedIds);
+        }
+
+        for (const option of incomingOptions) {
+            const isCorrect = option.is_correct ? 1 : 0;
+            if (option.option_id && existingOptionIds.has(option.option_id)) {
+                await connection.query(
+                    `UPDATE question_options SET option_text = ?, option_image = ?, is_correct = ?, updated_by = ? WHERE option_id = ?`,
+                    [option.option_text || null, option.option_image || null, isCorrect, userId, option.option_id]
+                );
+            } else {
+                await connection.query(
+                    `INSERT INTO question_options (option_id, created_by, question_id, option_text, option_image, is_correct) VALUES (?,?,?,?,?,?)`,
+                    [uuidv4(), userId, questionId, option.option_text || null, option.option_image || null, isCorrect]
+                );
+            }
+        }
+
+        // 3) Blanks — nothing references these, so replace them wholesale.
+        await connection.query(`DELETE FROM fill_in_blank_answers WHERE question_id = ?`, [questionId]);
+        for (const blank of (Array.isArray(data.blanks) ? data.blanks : [])) {
+            await connection.query(
+                `INSERT INTO fill_in_blank_answers (answer_id, created_by, question_id, answer_text, sequence_number) VALUES (?,?,?,?,?)`,
+                [uuidv4(), userId, questionId, blank.answer_text, blank.sequence_number]
+            );
+        }
+
+        // 4) Solution — one optional row: upsert, or delete when cleared.
+        const [existingSolution] = await connection.query(`SELECT solution_id FROM question_solutions WHERE question_id = ?`, [questionId]);
+        const wantSolution = data.solution && (data.solution.solution_text || data.solution.solution_image);
+        if (wantSolution) {
+            if (existingSolution.length) {
+                await connection.query(
+                    `UPDATE question_solutions SET solution_image = ?, solution_text = ?, updated_by = ? WHERE solution_id = ?`,
+                    [data.solution.solution_image || null, data.solution.solution_text || null, userId, existingSolution[0].solution_id]
+                );
+            } else {
+                await connection.query(
+                    `INSERT INTO question_solutions (solution_id, question_id, solution_image, solution_text, created_by) VALUES (?,?,?,?,?)`,
+                    [uuidv4(), questionId, data.solution.solution_image || null, data.solution.solution_text || null, userId]
+                );
+            }
+        } else if (existingSolution.length) {
+            await connection.query(`DELETE FROM question_solutions WHERE solution_id = ?`, [existingSolution[0].solution_id]);
+        }
+
+        // 5) Hint — one optional row: upsert, or delete when cleared.
+        const [existingHint] = await connection.query(`SELECT hint_id FROM question_hints WHERE question_id = ?`, [questionId]);
+        if (data.hint) {
+            if (existingHint.length) {
+                await connection.query(`UPDATE question_hints SET hint_text = ?, updated_by = ? WHERE hint_id = ?`, [data.hint, userId, existingHint[0].hint_id]);
+            } else {
+                await connection.query(`INSERT INTO question_hints (hint_id, created_by, question_id, hint_text) VALUES (?,?,?,?)`, [uuidv4(), userId, questionId, data.hint]);
+            }
+        } else if (existingHint.length) {
+            await connection.query(`DELETE FROM question_hints WHERE hint_id = ?`, [existingHint[0].hint_id]);
+        }
+
+        return { ok: true };
+    });
+};
+
+/**
  * Insert many fully-validated questions (with their options / blanks / solution / hint)
  * for a single paper inside one transaction. Either every question is created or none is.
  *
@@ -542,6 +667,7 @@ export const questionsDao = {
     getLastQuestion,
     createQuestion,
     updateQuestion,
+    updateQuestionWithDetails,
     deleteQuestion,
     updateQuestionStatus,
     bulkInsertQuestions

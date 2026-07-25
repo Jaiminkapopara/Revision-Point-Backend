@@ -163,13 +163,176 @@ const createQuestion = async (req) => {
     return createdQuestion;
 }
 
+// Parse a value that may be a JSON-encoded array or an actual array.
+const safeParseArray = (value) => {
+    if (Array.isArray(value)) return value;
+    if (typeof value === "string") {
+        try {
+            const parsed = JSON.parse(value);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+    return [];
+};
+
+// Build a unique, collision-free S3 key for a question asset uploaded during an
+// edit. The uuid segment guarantees a freshly uploaded file can never overwrite
+// an object we're deliberately preserving (e.g. an unchanged option image).
+const s3QuestionAssetKey = (paperId, questionId, prefix, originalName) =>
+    `academic-papers/${paperId}/${questionId}/${prefix}-${uuidv4().slice(0, 8)}-${s3ImageKeyName(originalName || "image")}`;
+
+// Full, production-grade edit of a question and all of its parts.
+//
+// Ordering guarantees no data is ever left half-written:
+//   1. Load the existing question + children so we know the OLD S3 keys.
+//   2. Upload every NEW image to S3 first, remembering their keys for rollback.
+//   3. Run one DB transaction that reconciles the base row + all child tables
+//      (see questionsDao.updateQuestionWithDetails — options are matched by id so
+//      answered options are never destroyed).
+//   4. On success, delete the now-orphaned OLD objects. On failure, delete the
+//      NEW objects we just uploaded and surface the error. S3 cleanup is always
+//      best-effort and never fails the request over storage.
 const updateQuestion = async (req) => {
-    const userId = req.user.user_id;
+    const userId = req.user?.user_id;
     const { questionId } = req.params;
 
-    const updatedQuestion = await questionsDao.updateQuestion(questionId, req.body, userId);
-    return updatedQuestion;
-}
+    if (!userId) throw new Error("userId is required to update a question.");
+    if (!questionId) throw new Error("questionId is required to update a question.");
+
+    const paperId = req.body.paperId;
+    if (!paperId) throw new Error("paperId is required to update a question.");
+
+    // 1) Load existing state (throws if the question doesn't exist).
+    const existingQuestion = await questionsDao.getQuestionById(questionId);
+    const existingOptions = await questionOptionsDao.getOptionsByQuestionId(questionId);
+    let existingSolution = null;
+    try {
+        const rows = await questionSolutionsDao.getSolutionByQuestionId(questionId);
+        existingSolution = rows?.[0] || null;
+    } catch {
+        existingSolution = null; // no solution row yet — not an error
+    }
+
+    const files = Array.isArray(req.files) ? req.files : [];
+    const findFile = (fieldPrefix) => files.find((file) => file.fieldname.startsWith(fieldPrefix));
+
+    const uploadedKeys = []; // new objects — deleted if the DB write fails
+    const orphanKeys = [];   // old objects replaced/removed — deleted after commit
+
+    // 2a) Question image.
+    const questionFormat = req.body.questionFormat;
+    let question_image = existingQuestion.question_image || null;
+    let question_text = null;
+
+    if (questionFormat === "text") {
+        question_text = req.body.questionText || null;
+        if (existingQuestion.question_image) orphanKeys.push(existingQuestion.question_image);
+        question_image = null;
+    } else {
+        const newQuestionImage = findFile("questionImage");
+        if (newQuestionImage) {
+            const key = s3QuestionAssetKey(paperId, questionId, "question", newQuestionImage.originalname);
+            uploadedKeys.push(key);
+            await uploadObject(envKeys.S3_BUCKET_NAME, key, newQuestionImage.buffer, newQuestionImage.mimetype);
+            if (existingQuestion.question_image) orphanKeys.push(existingQuestion.question_image);
+            question_image = key;
+        } else if (req.body.removeQuestionImage === "true") {
+            if (existingQuestion.question_image) orphanKeys.push(existingQuestion.question_image);
+            question_image = null;
+        }
+        // else: keep the existing question image as-is
+    }
+
+    // 2b) Solution image + text.
+    let solution_image = existingSolution?.solution_image || null;
+    const newSolutionImage = findFile("solutionImage");
+    if (newSolutionImage) {
+        const key = s3QuestionAssetKey(paperId, questionId, "solution", newSolutionImage.originalname);
+        uploadedKeys.push(key);
+        await uploadObject(envKeys.S3_BUCKET_NAME, key, newSolutionImage.buffer, newSolutionImage.mimetype);
+        if (existingSolution?.solution_image) orphanKeys.push(existingSolution.solution_image);
+        solution_image = key;
+    } else if (req.body.removeSolutionImage === "true") {
+        if (existingSolution?.solution_image) orphanKeys.push(existingSolution.solution_image);
+        solution_image = null;
+    }
+    const solution_text = req.body.solutionText || null;
+
+    // 2c) Options — resolve each to its final S3 key (new upload / preserved / none).
+    const existingOptionMap = new Map(existingOptions.map((option) => [option.option_id, option]));
+    const incomingOptions = safeParseArray(req.body.options);
+    const preservedOptionKeys = new Set();
+    const resolvedOptions = [];
+
+    for (const option of incomingOptions) {
+        const optionId = option.optionId && existingOptionMap.has(option.optionId) ? option.optionId : null;
+        const isCorrect = option.isCorrect ? 1 : 0;
+
+        if (option.format === "image") {
+            const newOptionImage = findFile(`option-image-${option.sequenceNumber}`);
+            if (newOptionImage) {
+                const key = s3QuestionAssetKey(paperId, questionId, "option", newOptionImage.originalname);
+                uploadedKeys.push(key);
+                await uploadObject(envKeys.S3_BUCKET_NAME, key, newOptionImage.buffer, newOptionImage.mimetype);
+                resolvedOptions.push({ option_id: optionId, option_text: null, option_image: key, is_correct: isCorrect });
+            } else if (option.keepImage && optionId && existingOptionMap.get(optionId)?.option_image) {
+                const oldKey = existingOptionMap.get(optionId).option_image;
+                preservedOptionKeys.add(oldKey);
+                resolvedOptions.push({ option_id: optionId, option_text: null, option_image: oldKey, is_correct: isCorrect });
+            } else {
+                await cleanupS3(uploadedKeys);
+                throw new Error("Every image option must have an image. Please upload an image or switch the option to text.");
+            }
+        } else {
+            resolvedOptions.push({ option_id: optionId, option_text: option.text || null, option_image: null, is_correct: isCorrect });
+        }
+    }
+
+    // Any existing option image that isn't being preserved (option deleted, image
+    // replaced, or option converted to text) becomes an orphan to clean up.
+    for (const option of existingOptions) {
+        if (option.option_image && !preservedOptionKeys.has(option.option_image)) orphanKeys.push(option.option_image);
+    }
+
+    // 2d) Fill-in-the-blanks (drop empties; sequence is 1-based by position).
+    const resolvedBlanks = safeParseArray(req.body.fillInBlanks)
+        .filter((blank) => blank.text && String(blank.text).trim() !== "")
+        .map((blank, index) => ({ answer_text: String(blank.text).trim(), sequence_number: Number(blank.sequenceNumber) || index + 1 }));
+
+    const questionType = req.body.questionType;
+    const questionData = {
+        question: {
+            paper_id: paperId,
+            question_text,
+            question_image,
+            question_type: questionType,
+            difficulty_level: req.body.questionLevel,
+            time_limit: req.body.timeLimit !== undefined && req.body.timeLimit !== "" ? Number(req.body.timeLimit) : null,
+            topic_ids: JSON.stringify(safeParseArray(req.body.topics)),
+            status: req.body.status || "active",
+            marks: req.body.marks !== undefined && req.body.marks !== "" ? Number(req.body.marks) : null,
+        },
+        options: questionType === "mcq" ? resolvedOptions : [],
+        blanks: questionType === "fill_in_blank" ? resolvedBlanks : [],
+        solution: (solution_text || solution_image) ? { solution_text, solution_image } : null,
+        hint: req.body.hint ? String(req.body.hint) : null,
+    };
+
+    // 3) One atomic DB write. On any failure, remove what we just uploaded.
+    try {
+        await questionsDao.updateQuestionWithDetails(questionId, questionData, userId);
+    } catch (error) {
+        await cleanupS3(uploadedKeys);
+        throw error;
+    }
+
+    // 4) Success — remove the old objects that were replaced or deleted.
+    await cleanupS3(orphanKeys);
+
+    return { questionId };
+};
 
 const deleteQuestion = async (req) => {
     const userId = req.user.user_id;
@@ -179,7 +342,33 @@ const deleteQuestion = async (req) => {
         throw new Error("questionId is required to delete a question");
     }
 
+    // Collect every S3 object this question owns BEFORE the row (and its cascaded
+    // children) are gone, so nothing is orphaned in storage afterwards.
+    const keys = [];
+    try {
+        const question = await questionsDao.getQuestionById(questionId);
+        if (question?.question_image) keys.push(question.question_image);
+    } catch {
+        // Question not found — the delete below will surface the real error.
+    }
+    try {
+        const options = await questionOptionsDao.getOptionsByQuestionId(questionId);
+        options.forEach((option) => { if (option.option_image) keys.push(option.option_image); });
+    } catch { /* ignore */ }
+    try {
+        const solutions = await questionSolutionsDao.getSolutionByQuestionId(questionId);
+        solutions.forEach((solution) => { if (solution.solution_image) keys.push(solution.solution_image); });
+    } catch { /* no solution */ }
+    try {
+        const equations = await questionEquationsDao.getEquationsByQuestionId(questionId);
+        equations.forEach((equation) => { if (equation.equation_image) keys.push(equation.equation_image); });
+    } catch { /* ignore */ }
+
     const deletedQuestion = await questionsDao.deleteQuestion(questionId, userId);
+
+    // Row is gone — best-effort removal of its objects (never fail over S3).
+    await cleanupS3(keys);
+
     return deletedQuestion;
 }
 

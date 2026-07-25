@@ -39,7 +39,7 @@ router.get("/last", asyncHandler(questionsControllers.getLastQuestion))
 router.get("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getQuestionById))
 router.post("/", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], upload.any(), asyncHandler(questionsControllers.createQuestion))
 router.post("/bulk/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], bulkUploadHandler, asyncHandler(questionsControllers.bulkCreateQuestions))
-router.put("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.updateQuestion))
+router.put("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], upload.any(), asyncHandler(questionsControllers.updateQuestion))
 router.delete("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.deleteQuestion))
 router.put("/:questionId/status", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], asyncHandler(questionsControllers.updateQuestionStatus))
 
