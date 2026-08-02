@@ -15,6 +15,7 @@ import { validateHeaders, validateQuestionCsv } from "../utils/questionCsvValida
 import { readCentralDirectory, inflateEntry, isJunkEntry, ZipError } from "../utils/zipReader.util.js";
 import { validateImage } from "../utils/imageValidator.util.js";
 import { BULK_IMPORT_LIMITS } from "../constant/bulkImportLimits.js";
+import { DAILY_QUESTIONS } from "../constant/applicationConstants.js";
 import logger from "../utils/logger.util.js";
 
 const getAllQuestionsByPaperId = async (req) => {
@@ -70,6 +71,27 @@ const getQuestionById = async (req) => {
 const getLastQuestion = async (req) => {
     const question = await questionsDao.getLastQuestion();
     return question;
+}
+
+// "Today" is resolved in the audience's timezone rather than the server's, so
+// the home page rotates at local midnight wherever the API happens to run.
+const getCurrentDateKey = () => {
+    // en-CA formats as YYYY-MM-DD, which is exactly the seed shape we want.
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: DAILY_QUESTIONS.TIMEZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+    }).format(new Date());
+}
+
+const getDailyQuestions = async (req) => {
+    const dateKey = getCurrentDateKey();
+    const questions = await questionsDao.getDailyQuestions(dateKey, DAILY_QUESTIONS.COUNT);
+
+    // `date` lets the client key its cache on the day and show "questions for
+    // <date>" without having to guess the server's timezone.
+    return { date: dateKey, questions };
 }
 
 const createQuestion = async (req) => {
@@ -685,6 +707,7 @@ export const questionsServices = {
     getAllQuestionsWithDetailsByPaperId,
     getQuestionById,
     getLastQuestion,
+    getDailyQuestions,
     createQuestion,
     updateQuestion,
     deleteQuestion,

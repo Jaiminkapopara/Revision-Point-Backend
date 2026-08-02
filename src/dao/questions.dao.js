@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { generateSignedUrl } from "../services/aws/s3.service.js";
 import envKeys from "../config/env.config.js";
 import { userBookmarkQuestionsDao } from "./user-bookmark-questions.dao.js";
+import { DAILY_QUESTIONS } from "../constant/applicationConstants.js";
 
 // CREATE TABLE questions (
 //     question_id VARCHAR(255) PRIMARY KEY,  
@@ -284,15 +285,15 @@ const getQuestionById = async (questionId) => {
     return result[0];
 }
 
-const getLastQuestion = async () => {
-
-    const sql = `SELECT 
+// Shared column list for the "one question with everything attached" queries.
+// Kept in one place so getLastQuestion and getDailyQuestions cannot drift apart.
+const QUESTION_DETAIL_COLUMNS = `
                      q.*,
                      qs.solution_image,
                      qs.solution_text,
                      qe.equation_image,
                      qh.hint_text,
-                     
+
                      -- Subquery for Options JSON Array
                      COALESCE((
                          SELECT JSON_ARRAYAGG(
@@ -302,11 +303,11 @@ const getLastQuestion = async () => {
                                  'option_image', qo.option_image,
                                  'is_correct', qo.is_correct
                              )
-                         ) 
-                         FROM question_options qo 
+                         )
+                         FROM question_options qo
                          WHERE qo.question_id = q.question_id
                      ), null) AS options,
-                     
+
                      -- Subquery for Blanks JSON Array
                      COALESCE((
                          SELECT JSON_ARRAYAGG(
@@ -315,15 +316,84 @@ const getLastQuestion = async () => {
                                  'answer_text', qb.answer_text,
                                  'sequence_number', qb.sequence_number
                              )
-                         ) 
-                         FROM fill_in_blank_answers qb 
+                         )
+                         FROM fill_in_blank_answers qb
                          WHERE qb.question_id = q.question_id
-                     ), null) AS blanks
-                 
-                 FROM questions q
+                     ), null) AS blanks`
+
+const QUESTION_DETAIL_JOINS = `
                  LEFT JOIN question_solutions qs ON qs.question_id = q.question_id
                  LEFT JOIN question_equations qe ON qe.question_id = q.question_id
-                 LEFT JOIN question_hints qh ON qh.question_id = q.question_id
+                 LEFT JOIN question_hints qh ON qh.question_id = q.question_id`
+
+// Turns a detail row (question + solution/equation/hint + options/blanks JSON)
+// into the camelCase shape the question card expects, signing every S3 key.
+const toQuestionResponse = async (question) => {
+    const questionObject = {}
+
+    questionObject.questionId = question?.question_id
+    questionObject.questionText = question?.question_text
+    questionObject.questionImage = question?.question_image
+    questionObject.questionType = question?.question_type
+    questionObject.questionFormat = 'text'
+    questionObject.questionLevel = question?.difficulty_level
+    questionObject.timeLimit = question?.time_limit
+    questionObject.paperId = question?.paper_id
+    questionObject.topics = question?.topic_ids
+    questionObject.status = question?.status
+    questionObject.solutionImage = question?.solution_image
+    questionObject.solutionText = question?.solution_text
+    questionObject.equation = question?.equation_image
+    questionObject.hint = question?.hint_text
+    questionObject.options = question?.options
+    questionObject.blanks = question?.blanks
+    questionObject.marks = question?.marks
+
+    if (question?.question_image) {
+        questionObject.questionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.question_image)
+        questionObject.questionFormat = 'image'
+    }
+
+    if (question?.solution_image) {
+        questionObject.solutionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.solution_image)
+    }
+
+    if (question?.equation_image) {
+        questionObject.equation = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.equation_image)
+    }
+
+    if (question?.options?.length > 0) {
+        await Promise.all(question.options.map(async (option) => {
+            if (option.option_image) {
+                option.image = await generateSignedUrl(envKeys.S3_BUCKET_NAME, option.option_image)
+                option.format = 'image'
+            } else {
+                option.text = option.option_text
+                option.format = 'text'
+            }
+            // isCorrect must be set for BOTH text and image options, otherwise
+            // a correct image option is treated as wrong by review/grading.
+            option.isCorrect = option.is_correct
+            option.optionId = option.option_id
+        }))
+    }
+
+    if (question?.blanks?.length > 0) {
+        await Promise.all(question.blanks.map(async (blank) => {
+            blank.answerText = blank.answer_text
+            blank.sequenceNumber = blank.sequence_number
+            blank.answerId = blank.answer_id
+        }))
+    }
+
+    return questionObject
+}
+
+const getLastQuestion = async () => {
+
+    const sql = `SELECT ${QUESTION_DETAIL_COLUMNS}
+                 FROM questions q
+                 ${QUESTION_DETAIL_JOINS}
                  ORDER BY q.created_at DESC
                  LIMIT 1
                     `
@@ -334,62 +404,139 @@ const getLastQuestion = async () => {
     const finalResult = []
 
     for (const question of result) {
-        const questionObject = {}
+        finalResult.push(await toQuestionResponse(question))
+    }
 
-        questionObject.questionId = question?.question_id
-        questionObject.questionText = question?.question_text
-        questionObject.questionImage = question?.question_image
-        questionObject.questionType = question?.question_type
-        questionObject.questionFormat = 'text'
-        questionObject.questionLevel = question?.difficulty_level
-        questionObject.timeLimit = question?.time_limit
-        questionObject.paperId = question?.paper_id
-        questionObject.topics = question?.topic_ids
-        questionObject.status = question?.status
-        questionObject.solutionImage = question?.solution_image
-        questionObject.solutionText = question?.solution_text
-        questionObject.equation = question?.equation_image
-        questionObject.hint = question?.hint_text
-        questionObject.options = question?.options
-        questionObject.blanks = question?.blanks
-        questionObject.marks = question?.marks
+    return finalResult;
+}
 
-        if (question?.question_image) {
-            questionObject.questionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.question_image)
-            questionObject.questionFormat = 'image'
+// topic_ids is a JSON column. mysql2 usually hands it back already parsed, but
+// legacy rows can still arrive as a JSON string (or plain text), so normalise.
+const parseTopicIds = (topicIds) => {
+    if (Array.isArray(topicIds)) return topicIds
+    if (typeof topicIds !== "string") return []
+
+    try {
+        const parsed = JSON.parse(topicIds)
+        return Array.isArray(parsed) ? parsed : []
+    } catch {
+        return []
+    }
+}
+
+// Papers are the reliable grouping in practice: academic_papers.subject_id is
+// nullable and is currently left empty, so falling back to the paper keeps the
+// daily set spread out instead of pulling everything from the one paper that
+// happens to hold most of the question bank.
+const getSubjectKey = (candidate) => candidate?.subject_id || `paper:${candidate?.paper_id}`
+
+// Picks `count` questions out of an already day-shuffled candidate list, biased
+// towards variety. Each pass relaxes one requirement, so a rich question bank
+// gets five different subjects and topics while a small one still comes back
+// with a full set rather than a short one.
+const pickDiverseQuestions = (candidates, count) => {
+    const pickedIds = []
+    const takenIds = new Set()
+    const usedSubjects = new Set()
+    const usedTopics = new Set()
+
+    const take = (candidate) => {
+        pickedIds.push(candidate.question_id)
+        takenIds.add(candidate.question_id)
+        usedSubjects.add(getSubjectKey(candidate))
+        parseTopicIds(candidate.topic_ids).forEach(topicId => usedTopics.add(topicId))
+    }
+
+    const collect = (isEligible) => {
+        for (const candidate of candidates) {
+            if (pickedIds.length >= count) return
+            if (takenIds.has(candidate.question_id)) continue
+            if (isEligible(candidate)) take(candidate)
         }
+    }
 
-        if (question?.solution_image) {
-            questionObject.solutionImage = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.solution_image)
-        }
+    const isNewSubject = (candidate) => !usedSubjects.has(getSubjectKey(candidate))
+    const isNewTopic = (candidate) => {
+        const topicIds = parseTopicIds(candidate.topic_ids)
+        // A question with no topics can't clash with anything already picked.
+        return !topicIds.some(topicId => usedTopics.has(topicId))
+    }
 
-        if (question?.equation_image) {
-            questionObject.equation = await generateSignedUrl(envKeys.S3_BUCKET_NAME, question.equation_image)
-        }
+    collect(candidate => isNewSubject(candidate) && isNewTopic(candidate))
+    collect(isNewSubject)
+    collect(isNewTopic)
+    collect(() => true)
 
-        if (question?.options?.length > 0) {
-            await Promise.all(question.options.map(async (option) => {
-                if (option.option_image) {
-                    option.image = await generateSignedUrl(envKeys.S3_BUCKET_NAME, option.option_image)
-                    option.format = 'image'
-                } else {
-                    option.text = option.option_text
-                    option.format = 'text'
-                }
-                // isCorrect must be set for BOTH text and image options, otherwise
-                // a correct image option is treated as wrong by review/grading.
-                option.isCorrect = option.is_correct
-                option.optionId = option.option_id
-            }))
-        }
+    return pickedIds
+}
 
-        if (question?.blanks?.length > 0) {
-            await Promise.all(question.blanks.map(async (blank) => {
-                blank.answerText = blank.answer_text
-                blank.sequenceNumber = blank.sequence_number
-                blank.answerId = blank.answer_id
-            }))
-        }
+// The home page shows a fresh set of questions every day. `dateKey` (YYYY-MM-DD)
+// is mixed into the sort hash, so the order is random-looking but identical for
+// every visitor on the same day and completely different the next day — no cron
+// job and no extra table needed.
+const getDailyQuestions = async (dateKey, count = DAILY_QUESTIONS.COUNT) => {
+    if (!dateKey) throw new Error("dateKey is required to get daily questions.");
+
+    const poolSize = Number.parseInt(DAILY_QUESTIONS.POOL_SIZE, 10) || 200
+
+    // Only questions that are actually answerable are eligible: an mcq without a
+    // correct option or a fill-in-the-blank without answers would render as an
+    // empty card on the public home page.
+    const candidateSql = `SELECT
+                              q.question_id,
+                              q.topic_ids,
+                              q.paper_id,
+                              ap.subject_id
+                          FROM questions q
+                          INNER JOIN academic_papers ap ON ap.paper_id = q.paper_id
+                          WHERE q.status = 'active'
+                            AND ap.status = 'active'
+                            AND (
+                                  (q.question_type = 'mcq' AND EXISTS (
+                                      SELECT 1 FROM question_options qo
+                                      WHERE qo.question_id = q.question_id AND qo.is_correct = 1
+                                  ))
+                               OR (q.question_type = 'fill_in_blank' AND EXISTS (
+                                      SELECT 1 FROM fill_in_blank_answers fb
+                                      WHERE fb.question_id = q.question_id
+                                  ))
+                            )
+                          ORDER BY MD5(CONCAT(q.question_id, ?))
+                          LIMIT ${poolSize}`
+
+    const candidates = await query(candidateSql, [dateKey]);
+
+    if (!candidates.length) return [];
+
+    const questionIds = pickDiverseQuestions(candidates, count)
+
+    if (!questionIds.length) return [];
+
+    const detailSql = `SELECT ${QUESTION_DETAIL_COLUMNS},
+                           ap.paper_title,
+                           ap.is_premium,
+                           s.subject_name
+                       FROM questions q
+                       ${QUESTION_DETAIL_JOINS}
+                       INNER JOIN academic_papers ap ON ap.paper_id = q.paper_id
+                       LEFT JOIN subjects s ON s.subject_id = ap.subject_id
+                       WHERE q.question_id IN (?)`
+
+    const rows = await query(detailSql, [questionIds]);
+
+    const rowsById = new Map(rows.map(row => [row.question_id, row]))
+
+    const finalResult = []
+
+    // Keep the order the picker produced so the carousel is stable for the day.
+    for (const questionId of questionIds) {
+        const row = rowsById.get(questionId)
+        if (!row) continue
+
+        const questionObject = await toQuestionResponse(row)
+        questionObject.subjectName = row?.subject_name
+        questionObject.paperTitle = row?.paper_title
+        questionObject.isPremium = row?.is_premium === 1
 
         finalResult.push(questionObject)
     }
@@ -665,6 +812,7 @@ export const questionsDao = {
     getAllQuestionsWithDetailsByPaperId,
     getQuestionById,
     getLastQuestion,
+    getDailyQuestions,
     createQuestion,
     updateQuestion,
     updateQuestionWithDetails,

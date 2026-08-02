@@ -36,6 +36,8 @@ router.get("/papers/:paperId", [asyncHandler(authenticationHandler), asyncHandle
 router.get("/active/papers/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getActiveQuestionsByPaperId))
 router.get("/all/papers/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getAllQuestionsWithDetailsByPaperId))
 router.get("/last", asyncHandler(questionsControllers.getLastQuestion))
+// Public: the home page shows these to logged-out visitors too.
+router.get("/daily", asyncHandler(questionsControllers.getDailyQuestions))
 router.get("/:questionId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN, Roles.STUDENTS))], asyncHandler(questionsControllers.getQuestionById))
 router.post("/", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], upload.any(), asyncHandler(questionsControllers.createQuestion))
 router.post("/bulk/:paperId", [asyncHandler(authenticationHandler), asyncHandler(authorizationHandler(Roles.ADMIN))], bulkUploadHandler, asyncHandler(questionsControllers.bulkCreateQuestions))

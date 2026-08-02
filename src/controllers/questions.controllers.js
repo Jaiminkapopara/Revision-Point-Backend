@@ -27,6 +27,11 @@ const getLastQuestion = async (req, res) => {
     httpResponse(req, res, HTTPStatusCode.Ok, "last question fetched successfully.", result)
 }
 
+const getDailyQuestions = async (req, res) => {
+    const result = await questionsServices.getDailyQuestions(req)
+    httpResponse(req, res, HTTPStatusCode.Ok, "daily questions fetched successfully.", result)
+}
+
 const createQuestion = async (req, res) => {
     const result = await questionsServices.createQuestion(req)
     httpResponse(req, res, HTTPStatusCode.Ok, "question created successfully", result)
@@ -70,6 +75,7 @@ export const questionsControllers = {
     getAllQuestionsWithDetailsByPaperId,
     getQuestionById,
     getLastQuestion,
+    getDailyQuestions,
     createQuestion,
     updateQuestion,
     deleteQuestion,
