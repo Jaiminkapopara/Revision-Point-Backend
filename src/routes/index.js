@@ -23,6 +23,7 @@ import academicPaperAccessRoutes from './user-academic-paper-access.routes.js'
 import userPaperAttemptsRoutes from './user-paper-attempts.routes.js'
 import userQuestionAnswersRoutes from './user-question-answers.routes.js'
 import contactsRoutes from './contacts.routes.js'
+import shareLinksRoutes from './share-links.routes.js'
 
 const router = express.Router();
 
@@ -53,5 +54,6 @@ router.use('/academic-paper-access', academicPaperAccessRoutes)
 router.use('/user-paper-attempts', userPaperAttemptsRoutes)
 router.use('/user-question-answers', userQuestionAnswersRoutes)
 router.use('/contacts', contactsRoutes)
+router.use('/shares', shareLinksRoutes)
 
 export default router;
