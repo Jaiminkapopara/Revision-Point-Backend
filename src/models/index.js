@@ -366,6 +366,45 @@
 
 
 
+// SHARING RELATED
+// Runnable version: migrations/2026-08-02-share-links.sql
+
+// CREATE TABLE share_links (
+//     share_id VARCHAR(255) PRIMARY KEY,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+//     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+//     share_token VARCHAR(64) NOT NULL,   -- public slug in /s/<share_token>
+//     resource_type ENUM('paper','question','paper_group','paper_category','attempt') NOT NULL,
+//     resource_id VARCHAR(255) NOT NULL,
+//     shared_by VARCHAR(255) NULL,
+//     status ENUM('active','revoked') NOT NULL DEFAULT 'active',
+//     expires_at DATETIME NULL,           -- NULL = never expires
+//     max_views INT NULL,                 -- NULL = unlimited
+//     view_count INT NOT NULL DEFAULT 0,
+//     unique_view_count INT NOT NULL DEFAULT 0,
+//     last_viewed_at DATETIME NULL,
+//     title VARCHAR(255) NULL,
+
+//     CONSTRAINT uq_share_token UNIQUE (share_token),
+//     CONSTRAINT fk_share_link_shared_by FOREIGN KEY (shared_by) REFERENCES users(user_id)
+// );
+
+// CREATE TABLE share_link_visits (
+//     visit_id VARCHAR(255) PRIMARY KEY,
+//     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+
+//     share_id VARCHAR(255) NOT NULL,
+//     visitor_user_id VARCHAR(255) NULL,       -- set when the viewer was signed in
+//     visitor_fingerprint VARCHAR(64) NULL,    -- sha256(ip + ua + token), never a raw IP
+//     referrer VARCHAR(512) NULL,
+//     event_type ENUM('view','signup','purchase') NOT NULL DEFAULT 'view',
+
+//     CONSTRAINT fk_share_visit_share FOREIGN KEY (share_id) REFERENCES share_links(share_id) ON DELETE CASCADE,
+//     CONSTRAINT fk_share_visit_user FOREIGN KEY (visitor_user_id) REFERENCES users(user_id)
+// );
+
+
 // COURSE ENROLLMENT RELATED
 
 // CREATE TABLE enrollments (
