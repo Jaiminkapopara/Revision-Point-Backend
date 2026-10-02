@@ -650,8 +650,18 @@ const runBulkImport = async ({ userId, paperId, file }) => {
         };
     }
 
-    // Everything is valid. Assign ids up front so S3 keys and DB rows agree.
-    for (const question of questions) question.question_id = uuidv4();
+    // Everything is valid. Assign ids and staggered created_at timestamps up front
+    // so S3 keys and DB rows agree. MySQL DATETIME has 1-second resolution and
+    // CURRENT_TIMESTAMP is fixed within a transaction, so all bulk-inserted rows
+    // would get the same created_at — making ORDER BY created_at non-deterministic.
+    // By explicitly setting created_at 1 second apart per row, the original CSV
+    // order is preserved naturally without any schema changes.
+    const baseTime = new Date();
+    for (let i = 0; i < questions.length; i++) {
+        questions[i].question_id = uuidv4();
+        const ts = new Date(baseTime.getTime() + i * 1000);
+        questions[i].created_at = ts.toISOString().slice(0, 19).replace('T', ' ');
+    }
 
     // 3) Upload each unique image once, tracking keys for rollback.
     const cleanupKeys = [];

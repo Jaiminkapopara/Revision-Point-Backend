@@ -755,10 +755,11 @@ const bulkInsertQuestions = async (paperId, questions, userId) => {
             const questionId = question.question_id;
 
             await connection.query(
-                `INSERT INTO questions (question_id, created_by, question_text, question_image, question_type, difficulty_level, time_limit, paper_id, topic_ids, status, marks) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+                `INSERT INTO questions (question_id, created_by, created_at, question_text, question_image, question_type, difficulty_level, time_limit, paper_id, topic_ids, status, marks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
                 [
                     questionId,
                     userId,
+                    question.created_at,
                     question.question_text || null,
                     question.question_image || null,
                     question.question_type,
