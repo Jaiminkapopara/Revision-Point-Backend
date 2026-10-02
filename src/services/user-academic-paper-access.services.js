@@ -1,7 +1,12 @@
 import { userAcademicPaperAccessDao } from "../dao/user-academic-paper-access.dao.js";
+import { academicPapersDao } from "../dao/academic-papers.dao.js";
 
 const getUserAcademicPaperAccess = async (req) => {
     const userId = req.user.user_id;
+
+    if (req.user?.user_type === "admin") {
+        return await academicPapersDao.getActiveAcademicPapers();
+    }
 
     const result = await userAcademicPaperAccessDao.getUserAcademicPaperAccess(userId);
     return result;
@@ -10,6 +15,10 @@ const getUserAcademicPaperAccess = async (req) => {
 const getUserAcademicPaperAccessByPaperId = async (req) => {
     const { paperId } = req.params;
     const userId = req.user.user_id;
+
+    if (req.user?.user_type === "admin") {
+        return { paper_id: paperId, user_id: userId, is_admin: true };
+    }
 
     const result = await userAcademicPaperAccessDao.getUserAcademicPaperAccessByPaperId(paperId, userId);
     return result;

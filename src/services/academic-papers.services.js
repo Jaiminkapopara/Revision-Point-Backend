@@ -28,6 +28,8 @@ const getActiveAcademicPapersByGroupId = async (req) => {
 
     const academicPaperAccess = await userAcademicPaperAccessDao.getUserAcademicPaperAccess(req.user.user_id)
 
+    const isAdmin = req.user?.user_type === "admin";
+
     for (const paper of activeAcademicPapers) {
         if (paper.paper_image_path) {
             paper.paper_image_path = await generateSignedUrl(envKeys.S3_BUCKET_NAME, paper.paper_image_path)
@@ -43,7 +45,7 @@ const getActiveAcademicPapersByGroupId = async (req) => {
         }
 
         const isPurchased = academicPaperAccess.find(access => access.paper_id === paper.paper_id)
-        if (isPurchased || Number(paper.price) === 0) {
+        if (isAdmin || isPurchased || Number(paper.price) === 0) {
             paper.is_academic_paper_purchased = true;
         } else {
             paper.is_academic_paper_purchased = false;

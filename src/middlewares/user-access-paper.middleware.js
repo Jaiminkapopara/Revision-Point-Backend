@@ -31,6 +31,12 @@ export const userAccessPaper = async (req, res, next) => {
 
     req.paperDetails = existingPaper;
 
+    // Admin users have full access to all papers without needing to purchase.
+    if (req.user?.user_type === "admin") {
+        next();
+        return;
+    }
+
     if (Number(existingPaper.price) === 0) {
         next();
         return

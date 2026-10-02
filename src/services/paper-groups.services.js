@@ -15,9 +15,19 @@ const getAllPaperGroups = async (req) => {
 
 const getActivePaperGroups = async (req) => {
     const userId = req?.user?.user_id;
+    const isAdmin = req?.user?.user_type === "admin";
 
     const activePaperGroups = await paperGroupDao.getActivePaperGroups();
     let finalResult = activePaperGroups;
+
+    // Admin users have full access to everything — mark all as purchased.
+    if (isAdmin) {
+        return activePaperGroups.map(paper => ({
+            ...paper,
+            is_purchased: true,
+            is_academic_paper_purchased: true
+        }));
+    }
 
     if (userId && activePaperGroups?.length > 0) {
         const paperGroupAccess = await userPaperGroupAccessDao.getUserPaperGroupAccess(userId);
